@@ -8,6 +8,8 @@
  * with the message already written.
  */
 
+import { fullPhone, isValidPhone } from "./phone";
+
 /** Subjects of the full form (D-075), in the order of the menu. */
 export const contactSubjects = ["renovation", "interior", "architecture", "other"] as const;
 export type ContactSubject = (typeof contactSubjects)[number];
@@ -18,6 +20,8 @@ export interface ContactValues {
   message: string;
   privacy: boolean;
   phone?: string;
+  /** Country of the phone prefix (D-124), "" while none is chosen. */
+  phonePrefix?: string;
   /** Only in the full form: "" while nothing is chosen. */
   subject?: string;
   subjectOther?: string;
@@ -32,6 +36,8 @@ export function invalidContactFields(values: ContactValues): ContactField[] {
   const invalid: ContactField[] = [];
   if (!values.name.trim()) invalid.push("name");
   if (!emailPattern.test(values.email.trim())) invalid.push("email");
+  // The phone is optional; once written it needs its prefix (D-124)
+  if (values.phone?.trim() && !isValidPhone(values.phonePrefix ?? "", values.phone)) invalid.push("phone");
   if (values.subject !== undefined) {
     if (!contactSubjects.includes(values.subject as ContactSubject)) invalid.push("subject");
     else if (values.subject === "other" && !values.subjectOther?.trim()) invalid.push("subjectOther");
@@ -44,6 +50,6 @@ export function invalidContactFields(values: ContactValues): ContactField[] {
 /** mailto: link to Sandra with subject and body already written. */
 export function contactMailtoHref(to: string, subject: string, values: ContactValues): string {
   const lines = [values.message.trim(), "", values.name.trim(), values.email.trim()];
-  if (values.phone?.trim()) lines.push(values.phone.trim());
+  if (values.phone?.trim()) lines.push(fullPhone(values.phonePrefix ?? "", values.phone));
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }

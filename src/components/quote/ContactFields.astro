@@ -1,19 +1,22 @@
 ---
 /**
  * Contact details of the quote builder (D-097): name, email, phone and the
- * preferred channel. The phone becomes required for phone and WhatsApp.
+ * preferred channel. The phone becomes required for phone and WhatsApp and
+ * always has its country prefix at its side (D-124).
  */
 import type { QuoteDictionary } from "../../i18n/quote";
 import { contactPreferences } from "../../lib/quote";
 import { choicePillClasses, fieldClasses } from "../classes";
+import PhonePrefix from "../PhonePrefix.astro";
 import QuoteIcon from "./QuoteIcon.astro";
 
 interface Props {
   text: QuoteDictionary;
   idPrefix: string;
+  locale: string;
 }
 
-const { text, idPrefix } = Astro.props;
+const { text, idPrefix, locale } = Astro.props;
 const id = `${idPrefix}-contact`;
 const inputs: {
   name: string;
@@ -76,17 +79,27 @@ const inputs: {
       >
         {input.label}
       </label>
-      <input
-        id={`${id}-${input.name}`}
-        name={input.name}
-        type={input.type}
-        autocomplete={input.autocomplete}
-        placeholder={input.placeholder}
-        maxlength={200}
-        required={input.name !== "phone"}
-        aria-describedby={`${id}-${input.name}-help`}
-        class:list={[fieldClasses.control, "tablet:max-w-md"]}
-      />
+      <div class="flex gap-2 tablet:max-w-md">
+        {input.name === "phone" && (
+          <PhonePrefix
+            id={`${id}-phonePrefix`}
+            locale={locale}
+            label={text.contact.phonePrefix}
+            placeholder={text.contact.phonePrefixPlaceholder}
+          />
+        )}
+        <input
+          id={`${id}-${input.name}`}
+          name={input.name}
+          type={input.type}
+          autocomplete={input.name === "phone" ? "tel-national" : input.autocomplete}
+          placeholder={input.placeholder}
+          maxlength={200}
+          required={input.name !== "phone"}
+          aria-describedby={`${id}-${input.name}-help`}
+          class:list={[fieldClasses.control, "min-w-0"]}
+        />
+      </div>
       <p id={`${id}-${input.name}-help`} class={fieldClasses.help} data-help>
         {input.help}
       </p>

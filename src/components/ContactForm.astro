@@ -5,7 +5,7 @@
  * (Contact page, Figma `07 · Contatti`, D-074, D-075): in a box with its
  * title, it adds the optional phone and the subject, where "Altro" asks to
  * specify it, and "Invia la richiesta"; errors are summed up above the
- * button. Labels always visible, help under each field, replaced by the
+ * button. The phone has its country prefix at its side (D-124). Labels always visible, help under each field, replaced by the
  * error. Sending: see src/lib/contact-form.ts.
  */
 import { contact } from "../data/contact";
@@ -13,6 +13,7 @@ import { pathFor, useTranslations, type Locale } from "../i18n";
 import type { UiKey } from "../i18n/ui/it";
 import { contactSubjects, type ContactSubject } from "../lib/contact-form";
 import { buttonClasses, fieldClasses } from "./classes";
+import PhonePrefix from "./PhonePrefix.astro";
 
 interface Props {
   locale: Locale;
@@ -69,7 +70,7 @@ const textFields: {
           label: t("contactForm.phone"),
           placeholder: t("contactForm.phonePlaceholder"),
           help: t("contactForm.phoneHelp"),
-          error: "",
+          error: t("contactForm.phoneError"),
           required: false,
         } as const,
       ]
@@ -106,17 +107,27 @@ const textFields: {
       <label for={`${id}-${field.name}`} class={fieldClasses.label}>
         {field.label}
       </label>
-      <input
-        id={`${id}-${field.name}`}
-        name={field.name}
-        type={field.type}
-        autocomplete={field.autocomplete}
-        placeholder={field.placeholder}
-        maxlength={200}
-        required={field.required}
-        aria-describedby={`${id}-${field.name}-help`}
-        class={fieldClasses.control}
-      />
+      <div class="flex gap-2">
+        {field.type === "tel" && (
+          <PhonePrefix
+            id={`${id}-phonePrefix`}
+            locale={locale}
+            label={t("contactForm.phonePrefix")}
+            placeholder={t("contactForm.phonePrefixPlaceholder")}
+          />
+        )}
+        <input
+          id={`${id}-${field.name}`}
+          name={field.name}
+          type={field.type}
+          autocomplete={field.type === "tel" ? "tel-national" : field.autocomplete}
+          placeholder={field.placeholder}
+          maxlength={200}
+          required={field.required}
+          aria-describedby={`${id}-${field.name}-help`}
+          class:list={[fieldClasses.control, "min-w-0"]}
+        />
+      </div>
       <p id={`${id}-${field.name}-help`} class={fieldClasses.help} data-help>
         {field.help}
       </p>

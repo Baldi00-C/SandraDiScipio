@@ -31,6 +31,17 @@ describe("invalidContactFields in the full form", () => {
   });
 });
 
+describe("invalidContactFields with a phone", () => {
+  it("accepts no phone, and a phone with its prefix", () => {
+    expect(invalidContactFields({ ...valid, phone: "" })).toEqual([]);
+    expect(invalidContactFields({ ...valid, phone: "333 1234567", phonePrefix: "IT" })).toEqual([]);
+  });
+
+  it("asks for the prefix once a number is written", () => {
+    expect(invalidContactFields({ ...valid, phone: "333 1234567", phonePrefix: "" })).toEqual(["phone"]);
+  });
+});
+
 describe("contactMailtoHref", () => {
   it("writes subject and body with the message, name and email", () => {
     const href = contactMailtoHref("sandra@example.com", "Request from Anna", valid);
@@ -39,7 +50,9 @@ describe("contactMailtoHref", () => {
     );
   });
 
-  it("adds the phone when there is one", () => {
-    expect(contactMailtoHref("s@example.com", "S", { ...valid, phone: "+39 333" })).toContain("%0A%2B39%20333");
+  it("adds the phone with its prefix when there is one", () => {
+    expect(contactMailtoHref("s@example.com", "S", { ...valid, phonePrefix: "IT", phone: "333 1234567" })).toContain(
+      "%0A%2B39%20333%201234567"
+    );
   });
 });

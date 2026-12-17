@@ -5,6 +5,7 @@
  * kept for the browser session and the "request sent" screen.
  * The `#turnkey` and `#design` anchors open a path; an empty hash shows the choice.
  */
+import { fullPhone, isValidPhone } from "../lib/phone";
 import { fill, isPhoneRequired, linkLabel, normalizeLink, pathFromHash, type QuotePath } from "../lib/quote";
 import { submitQuote } from "../lib/quote-submit";
 import { createUploads, type FilesText } from "./quote-files";
@@ -99,6 +100,8 @@ function createFlow(section: HTMLElement): Flow | null {
     const control = field.querySelector<HTMLInputElement | HTMLTextAreaElement>("input, textarea");
     const value = control?.value.trim() ?? "";
     if (kind === "counter") return value === "0" ? "" : value;
+    if (kind === "phone")
+      return fullPhone(field.querySelector<HTMLSelectElement>("[data-phone-prefix]")?.value ?? "", value);
     if (kind === "number" && value) return `${value} m²`;
     if (kind === "textarea" && value.length > 90) return `${value.slice(0, 89)}…`;
     return value;
@@ -308,8 +311,8 @@ function createFlow(section: HTMLElement): Flow | null {
     const errors = field.querySelectorAll<HTMLElement>("[data-error]");
     const error = errors[errors.length - 1];
     const help = field.querySelector<HTMLElement>("[data-help]");
-    const controls = field.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-      "input:not([type=hidden]), textarea"
+    const controls = field.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+      "input:not([type=hidden]), textarea, select"
     );
     if (error) {
       error.textContent = message;
@@ -341,8 +344,9 @@ function createFlow(section: HTMLElement): Flow | null {
       const value = control?.value.trim() ?? "";
       if (kind === "phone") {
         const preference = form.querySelector<HTMLInputElement>('input[name="preferredContact"]:checked')?.value;
-        const digits = value.replace(/\D/g, "");
-        valid = value ? digits.length >= 6 : !isPhoneRequired(preference);
+        const prefix = field.querySelector<HTMLSelectElement>("[data-phone-prefix]")?.value ?? "";
+        // Once written, the number needs its country prefix (D-124)
+        valid = value ? isValidPhone(prefix, value) : !isPhoneRequired(preference);
       } else if (kind === "email") {
         valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
       } else if (kind === "number") {
@@ -361,7 +365,7 @@ function createFlow(section: HTMLElement): Flow | null {
       if (!validateField(field) && !firstInvalid) firstInvalid = field;
     }
     if (firstInvalid && focusInvalid) {
-      firstInvalid.querySelector<HTMLElement>("input:not([type=hidden]), textarea")?.focus();
+      firstInvalid.querySelector<HTMLElement>("select, input:not([type=hidden]), textarea")?.focus();
     }
     return firstInvalid === null;
   };

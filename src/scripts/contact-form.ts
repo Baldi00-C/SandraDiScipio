@@ -13,13 +13,13 @@ function showErrors(form: HTMLFormElement, invalid: ContactField[]): void {
     const wrong = invalid.includes(field.dataset.field as ContactField);
     field.querySelector<HTMLElement>("[data-error]")?.toggleAttribute("hidden", !wrong);
     field.querySelector<HTMLElement>("[data-help]")?.toggleAttribute("hidden", wrong);
-    const control = field.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
-      "input, textarea, select"
-    );
-    if (!control) return;
-    control.setAttribute("aria-invalid", String(wrong));
     const message = field.querySelector<HTMLElement>(wrong ? "[data-error]" : "[data-help]");
-    if (message?.id) control.setAttribute("aria-describedby", message.id);
+    field
+      .querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input, textarea, select")
+      .forEach((control) => {
+        control.setAttribute("aria-invalid", String(wrong));
+        if (message?.id) control.setAttribute("aria-describedby", message.id);
+      });
   });
 }
 
@@ -55,6 +55,7 @@ function initForm(form: HTMLFormElement): void {
       ...(form.hasAttribute("data-full")
         ? {
             phone: String(data.get("phone") ?? ""),
+            phonePrefix: String(data.get("phonePrefix") ?? ""),
             subject: String(data.get("subject") ?? ""),
             subjectOther: String(data.get("subjectOther") ?? ""),
           }
@@ -65,7 +66,7 @@ function initForm(form: HTMLFormElement): void {
     showSummary(form, invalid.length);
     if (invalid.length > 0) {
       const first = `[data-field="${invalid[0]}"]`;
-      form.querySelector<HTMLElement>(`${first} input, ${first} textarea, ${first} select`)?.focus();
+      form.querySelector<HTMLElement>(`${first} select, ${first} input, ${first} textarea`)?.focus();
       return;
     }
 
