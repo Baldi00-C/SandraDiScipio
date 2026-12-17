@@ -116,12 +116,13 @@
 /* 09 / Pointer light that reveals (D-118): over the Home opening the photo
    fades to white behind the text; a ~360 px round light follows the pointer
    and shows the photo in full; 700 ms fade. Only for a fine pointer that can
-   hover: elsewhere the opening keeps its fade */
+   hover, on screens of the tablet size and up: elsewhere the opening keeps
+   its fade */
 .hero-reveal {
   display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 53.75rem) {
   html.js .hero-reveal {
     display: block;
     pointer-events: none;

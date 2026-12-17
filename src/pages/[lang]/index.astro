@@ -9,7 +9,7 @@
 import type { GetStaticPaths } from "astro";
 import { Image } from "astro:assets";
 
-import heroImage from "../../assets/home/hero-pink-curves.jpg";
+import heroImage from "../../assets/home/hero-rose-curves.jpg";
 import introMainImage from "../../assets/home/intro-pink-plaster.jpg";
 import introDetailImage from "../../assets/home/intro-rose-leaf-shadows.jpg";
 import Button from "../../components/Button.astro";
@@ -46,7 +46,7 @@ const heroBig = heroLine1.slice(heroSplit + 1);
        shows the photo in full. -->
   <section class="relative isolate overflow-hidden" data-pointer-light>
     <div class="absolute inset-0 -z-10">
-      <div class="absolute inset-x-0 bottom-0 aspect-[3/2] tablet:inset-0 tablet:aspect-auto overflow-hidden">
+      <div class="absolute inset-x-0 bottom-0 aspect-[4/3] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_35%)] tablet:inset-0 tablet:aspect-auto tablet:[mask-image:none]">
         <div class="hero-settle absolute inset-0">
           <Image
             src={heroImage}
@@ -59,14 +59,14 @@ const heroBig = heroLine1.slice(heroSplit + 1);
           />
         </div>
       </div>
-      <!-- Fade to white: on mobile the whole photo sits at the bottom and fades at its top; on larger screens it fills the opening and fades from the left -->
+      <!-- Fade to white: on narrow screens the whole photo sits under the text and its top fades out (mask, so no seam); on larger screens it fills the opening and fades from the left -->
       <div
         aria-hidden="true"
-        class="absolute inset-x-0 bottom-0 aspect-[3/2] tablet:inset-0 tablet:aspect-auto bg-linear-to-b from-paper via-paper/60 via-30% to-paper/0 to-60% tablet:bg-linear-to-r tablet:from-paper tablet:from-25% tablet:via-paper/75 tablet:via-50% tablet:to-paper/0 tablet:to-75%"
+        class="absolute inset-x-0 bottom-0 aspect-[4/3] tablet:inset-0 tablet:aspect-auto bg-linear-to-b from-paper/0 via-paper/40 via-35% to-paper/0 to-70% tablet:bg-linear-to-r tablet:from-paper tablet:from-25% tablet:via-paper/75 tablet:via-50% tablet:to-paper/0 tablet:to-75%"
       ></div>
       <!-- Pointer light: the same photo, unfaded, seen through a round mask -->
       <div aria-hidden="true" class="hero-reveal absolute inset-0">
-        <div class="absolute inset-x-0 bottom-0 aspect-[3/2] tablet:inset-0 tablet:aspect-auto overflow-hidden">
+        <div class="absolute inset-x-0 bottom-0 aspect-[4/3] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_35%)] tablet:inset-0 tablet:aspect-auto tablet:[mask-image:none]">
           <div class="hero-settle absolute inset-0">
             <Image
               src={heroImage}
@@ -84,7 +84,7 @@ const heroBig = heroLine1.slice(heroSplit + 1);
         class="absolute right-0 bottom-0 hidden h-[30%] w-[18%] bg-rose mix-blend-multiply tablet:block"
       ></div>
     </div>
-    <div class="container-site relative flex flex-col gap-8 pt-10 pb-[52vw] tablet:min-h-[51.5rem] tablet:pt-16 tablet:pb-16">
+    <div class="container-site relative flex flex-col gap-8 pt-10 pb-[calc(75vw-10rem)] tablet:min-h-[51.5rem] tablet:pt-16 tablet:pb-16">
       <div class="hero-fade flex items-center justify-between gap-6 border-b border-ink pb-3" style="--delay: 150ms">
         <p class={eyebrow}>{t("home.heroEyebrow")}</p>
         <span aria-hidden="true" class="type-eyebrow hidden tablet:block">
