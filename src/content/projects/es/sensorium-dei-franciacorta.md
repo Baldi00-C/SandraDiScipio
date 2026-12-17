@@ -2,7 +2,7 @@
 group: university
 order: 5
 title: Sensorium Dei
-lead: Un recorrido expositivo en la bodega Bellavista, donde cada sala cuenta una fase de la elaboración del espumoso.
+lead: Un recorrido expositivo en la bodega Bellavista, donde **cada sala cuenta** una fase de la elaboración del espumoso.
 location: Franciacorta (BS), Italia
 course: Workshop MID
 teamwork: true

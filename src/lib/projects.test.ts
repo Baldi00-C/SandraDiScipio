@@ -6,6 +6,7 @@ import { locales } from "../i18n/config";
 import {
   galleryRows,
   mediaAspect,
+  moodboardTile,
   nextProject,
   parseProjectId,
   projectDetails,
@@ -152,5 +153,17 @@ describe("projects collection files", () => {
         expect(sharedLines(locale, file), `${locale}/${file}`).toEqual(sharedLines("it", file));
       }
     }
+  });
+});
+
+describe("moodboardTile", () => {
+  it("makes the first and the fourth of every six cards large", () => {
+    const sizes = Array.from({ length: 8 }, (_, index) => moodboardTile(index).size);
+    expect(sizes).toEqual(["large", "small", "small", "large", "small", "small", "large", "small"]);
+  });
+
+  it("puts the second large card on the right", () => {
+    expect(moodboardTile(3).className).toContain("tablet:col-start-2");
+    expect(moodboardTile(0).className).not.toContain("col-start");
   });
 });

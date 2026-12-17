@@ -2,7 +2,7 @@
 group: professional
 order: 2
 title: Apartamento privado
-lead: Una nueva distribución para aprovechar cada rincón de la casa, con un diseño limpio y matices cálidos.
+lead: Una nueva distribución para aprovechar **cada rincón** de la casa, con un diseño limpio y matices cálidos.
 type: Reforma integral
 location: Milán (MI), Italia
 cover:

@@ -86,7 +86,14 @@ function createFlow(section: HTMLElement): Flow | null {
     const kind = field.dataset.kind;
     if (kind === "single" || kind === "multi") {
       return Array.from(field.querySelectorAll<HTMLInputElement>("input:checked"))
-        .map((input) => textOf(input.closest("label")?.querySelector("[data-option-label]") ?? null))
+        .map((input) => {
+          const label = textOf(input.closest("label")?.querySelector("[data-option-label]") ?? null);
+          // "Altro" with its free text (D-116)
+          const other = input.hasAttribute("data-other-option")
+            ? (field.querySelector<HTMLInputElement>("[data-other-input]")?.value.trim() ?? "")
+            : "";
+          return other ? `${label}: ${other}` : label;
+        })
         .join(", ");
     }
     const control = field.querySelector<HTMLInputElement | HTMLTextAreaElement>("input, textarea");

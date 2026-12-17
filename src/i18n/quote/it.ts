@@ -105,6 +105,11 @@ export const quoteIt = {
     ownership: { label: "Proprietà", summary: "Proprietà", placeholder: "" },
     intervention: { label: "Intervento", summary: "Intervento", placeholder: "" },
     rooms: { label: "Ambienti", summary: "Ambienti", placeholder: "" },
+    roomsOther: {
+      label: "Quali altri ambienti?",
+      summary: "Altri ambienti",
+      placeholder: "Es. taverna, mansarda, scala",
+    },
     systems: { label: "Impianti", summary: "Impianti", placeholder: "" },
     furniture: { label: "Arredi", summary: "Arredi", placeholder: "" },
     budgetTurnkey: { label: "Budget", summary: "Budget", placeholder: "" },
@@ -142,6 +147,10 @@ export const quoteIt = {
       bathroom: "Bagni",
       study: "Studio",
       outdoor: "Esterni",
+      entrance: "Ingresso e corridoi",
+      laundry: "Lavanderia",
+      walkIn: "Cabina armadio",
+      other: "Altro",
       whole: "Tutto",
     },
     systems: {

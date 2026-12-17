@@ -200,3 +200,32 @@ html:not(.js) .quote-nav {
   font-style: italic;
   color: var(--emphasis-color, var(--color-rose-deep));
 }
+
+/* Drop cap on the first paragraph of a project text (D-114) */
+@utility drop-cap {
+  & > p:first-child::first-letter {
+    float: left;
+    margin: 0.06em 0.12em 0 0;
+    font-family: var(--font-display);
+    font-size: 3.4em;
+    font-weight: 700;
+    line-height: 0.82;
+    color: var(--color-rose-deep);
+  }
+}
+
+/* Large project cards of the moodboard (D-115): on hover the rose veil lifts
+   and the photo shows its own colours, with a slow zoom */
+.project-card-large .media-rose img,
+.project-card-large .media-rose::after {
+  transition:
+    filter 700ms var(--ease-editorial),
+    opacity 700ms var(--ease-editorial),
+    transform var(--duration-reveal) var(--ease-editorial);
+}
+.project-card-large:is(:hover, :focus-visible) .media-rose img {
+  filter: none;
+}
+.project-card-large:is(:hover, :focus-visible) .media-rose::after {
+  opacity: 0;
+}

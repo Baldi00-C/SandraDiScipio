@@ -2,7 +2,7 @@
 group: professional
 order: 3
 title: Sala VIP
-lead: Una sala aeroportuaria de unos 170 m², con zonas de descanso, piano bar, sala de reuniones y un área dedicada a los niños.
+lead: Una **sala aeroportuaria** de unos 170 m², con zonas de descanso, piano bar, sala de reuniones y un área dedicada a los niños.
 type: Interiorismo
 location: Aeropuerto de Caracas, Venezuela
 area: unos 172 m²

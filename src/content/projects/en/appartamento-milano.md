@@ -2,7 +2,7 @@
 group: professional
 order: 2
 title: Private apartment
-lead: A new layout that makes the most of every corner of the home, with a clean design and warm touches.
+lead: A new layout that makes the most of **every corner** of the home, with a clean design and warm touches.
 type: Full renovation
 location: Milan (MI), Italy
 cover:

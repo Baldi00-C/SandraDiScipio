@@ -102,6 +102,7 @@ export const quoteEn: QuoteDictionary = {
     ownership: { label: "Ownership", summary: "Ownership", placeholder: "" },
     intervention: { label: "Works", summary: "Works", placeholder: "" },
     rooms: { label: "Rooms", summary: "Rooms", placeholder: "" },
+    roomsOther: { label: "Which other rooms?", summary: "Other rooms", placeholder: "E.g. cellar, attic, staircase" },
     systems: { label: "Systems", summary: "Systems", placeholder: "" },
     furniture: { label: "Furniture", summary: "Furniture", placeholder: "" },
     budgetTurnkey: { label: "Budget", summary: "Budget", placeholder: "" },
@@ -135,6 +136,10 @@ export const quoteEn: QuoteDictionary = {
       bathroom: "Bathrooms",
       study: "Study",
       outdoor: "Outdoor",
+      entrance: "Entrance and hallways",
+      laundry: "Laundry",
+      walkIn: "Walk-in closet",
+      other: "Other",
       whole: "All",
     },
     systems: {

@@ -2,7 +2,7 @@
 group: university
 order: 6
 title: Visionnaire Showroom
-lead: "A new image for the Visionnaire showroom: furniture displayed on natural materials, such as large blocks of marble."
+lead: "A new image for the Visionnaire showroom: furniture displayed on **natural materials**, such as large blocks of marble."
 location: Milan (MI), Italy
 course: MID Workshop
 teamwork: true

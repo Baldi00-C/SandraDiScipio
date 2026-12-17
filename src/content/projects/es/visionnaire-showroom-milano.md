@@ -2,7 +2,7 @@
 group: university
 order: 6
 title: Visionnaire Showroom
-lead: "Una nueva imagen para el showroom de Visionnaire: los muebles expuestos sobre materiales naturales, como grandes bloques de mármol."
+lead: "Una nueva imagen para el showroom de Visionnaire: los muebles expuestos sobre **materiales naturales**, como grandes bloques de mármol."
 location: Milán (MI), Italia
 course: Workshop MID
 teamwork: true

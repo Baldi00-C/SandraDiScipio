@@ -2,7 +2,7 @@
 group: professional
 order: 1
 title: Private villa
-lead: A country house in the Oltrepò Pavese rethought from the ground up, with exposed brick, light wood and warm light.
+lead: A country house in the Oltrepò Pavese **rethought from the ground up**, with exposed brick, light wood and warm light.
 type: Turnkey furnishing
 location: Oltrepò Pavese (PV), Italy
 area: about 95 m²

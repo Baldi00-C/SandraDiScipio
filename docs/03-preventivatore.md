@@ -65,7 +65,7 @@ Scopo: raccogliere i dati di un intervento completo, dal progetto alla realizzaz
 | | 3* | Quanti mq circa? | Numero |
 | | 4* | L'immobile è già tuo? | Sì, in acquisto, sto valutando |
 | 2 · L'intervento | 5* | Che tipo di intervento immagini? | Card: ristrutturazione completa, parziale, solo arredo |
-| | 6* | Quali ambienti sono coinvolti? | Multipla con icone: cucina, soggiorno, camere, bagni, studio, esterni, tutto |
+| | 6* | Quali ambienti sono coinvolti? | Multipla con icone: cucina, soggiorno, camere, bagni, ingresso e corridoi, lavanderia, cabina armadio, studio, esterni, altro (con campo libero, D-116), tutto |
 | | 7 | Ci sono lavori sugli impianti? | Multipla: elettrico, idraulico, riscaldamento o clima, nessuno, non so |
 | | 8* | Serve anche la fornitura degli arredi? | Sì, in parte, no |
 | 3 · Gusti e tempi | 9 | Moodboard | Vedi sopra |
@@ -84,7 +84,7 @@ Scopo: capire a fondo i desideri di chi vuole solo il progetto digitale (render,
 | Capitolo | Schermata | Contenuto |
 | --- | --- | --- |
 | 1 · Lo spazio | 1 | Che tipo di spazio è?* (card: casa, ufficio, negozio o locale, altro) e quanti mq circa (numero) |
-| | 2 | Quali ambienti vuoi progettare?* (multipla con icone: cucina, soggiorno, camere, bagni, studio, esterni, tutto) |
+| | 2 | Quali ambienti vuoi progettare?* (multipla con icone: cucina, soggiorno, camere, bagni, ingresso e corridoi, lavanderia, cabina armadio, studio, esterni, altro (con campo libero, D-116), tutto) |
 | 2 · Le esigenze | 3 | Cosa ti serve? (multipla: nuova distribuzione, render 3D, scelta arredi, materiali e colori, illuminazione) e chi vive lo spazio (contatori adulti e bambini, animali sì o no) |
 | | 4 | Raccontami il tuo spazio: un testo libero con spunti cliccabili (lavoro da casa, cucino spesso, ricevo ospiti, cosa non funziona oggi, cosa non può mancare, arredi da tenere) |
 | 3 · Il tuo moodboard | 5 | Moodboard (vedi sopra) |

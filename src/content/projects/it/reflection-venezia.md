@@ -2,7 +2,7 @@
 group: university
 order: 4
 title: Reflection
-lead: Una camera campione per un hotel al Lido di Venezia, ispirata al riflesso dell’acqua nei canali della città.
+lead: Una camera campione per un hotel al Lido di Venezia, ispirata al **riflesso dell’acqua** nei canali della città.
 location: Venezia (VE), Italia
 course: Workshop MID
 teamwork: true

@@ -2,7 +2,7 @@
 group: professional
 order: 2
 title: Appartamento privato
-lead: Una nuova distribuzione per sfruttare ogni angolo della casa, con un design pulito e sfumature calde.
+lead: Una nuova distribuzione per sfruttare **ogni angolo** della casa, con un design pulito e sfumature calde.
 type: Ristrutturazione completa
 location: Milano (MI), Italia
 cover:

@@ -2,7 +2,7 @@
 group: university
 order: 5
 title: Sensorium Dei
-lead: Un percorso espositivo nella cantina Bellavista, dove ogni sala racconta una fase della creazione dello spumante.
+lead: Un percorso espositivo nella cantina Bellavista, dove **ogni sala racconta** una fase della creazione dello spumante.
 location: Franciacorta (BS), Italia
 course: Workshop MID
 teamwork: true

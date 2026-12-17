@@ -3,7 +3,8 @@
  * Image of the project page with caption (Figma `Figure`). The whole image
  * opens the full-screen viewer (D-073) and shows the small "open" mark at the
  * top right. Drawings (plans, concept boards) are shown whole on white, in
- * black and white; photos and renders get the rose of the logo (D-107).
+ * black and white; photos and renders keep their own colours on the project
+ * page: the rose of the logo stays on the project cards (D-113).
  * `tag` = PRIMA / DOPO label at the top left (D-072).
  * `natural` keeps the image proportions instead of the grid box (moodboard, D-104).
  */
@@ -45,7 +46,7 @@ const full = await getImage({ src: image.src, width: Math.min(image.src.width, 2
     class:list={[
       "group relative block w-full cursor-zoom-in overflow-hidden",
       !natural && mediaAspect(image.kind, span),
-      drawing ? "media-plan border border-border-default bg-surface-default" : "media-rose bg-background-subtle",
+      drawing ? "media-plan border border-border-default bg-surface-default" : "bg-background-subtle",
     ]}
   >
     <Image

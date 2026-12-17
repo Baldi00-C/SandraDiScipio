@@ -2,7 +2,7 @@
 group: professional
 order: 3
 title: VIP lounge
-lead: An airport lounge of about 170 m², with relaxation areas, a piano bar, a meeting room and a space for children.
+lead: An **airport lounge** of about 170 m², with relaxation areas, a piano bar, a meeting room and a space for children.
 type: Interior design
 location: Caracas Airport, Venezuela
 area: about 172 m²
