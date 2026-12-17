@@ -113,31 +113,24 @@
   }
 }
 
-/* 09 / Pointer light that reveals (D-118): in the Home circle the photo sits
-   under a light veil; a ~340 px round light follows the pointer and shows
-   the photo as it is; 700 ms fade. Only for a fine pointer that can hover:
-   elsewhere the photo is shown without the veil */
-.hero-veil,
+/* 09 / Pointer light that reveals (D-118): over the Home opening the photo
+   fades to white behind the text; a ~360 px round light follows the pointer
+   and shows the photo in full; 700 ms fade. Only for a fine pointer that can
+   hover: elsewhere the opening keeps its fade */
 .hero-reveal {
   display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  html.js .hero-veil {
-    display: block;
-    background-color: rgb(252 247 247 / 0.82);
-    pointer-events: none;
-  }
-
   html.js .hero-reveal {
     display: block;
     pointer-events: none;
     opacity: 0;
     transition: opacity 700ms var(--ease-editorial);
     mask-image: radial-gradient(
-      circle 170px at var(--lx, 50%) var(--ly, 50%),
+      circle 180px at var(--lx, 50%) var(--ly, 50%),
       #000 0%,
-      rgb(0 0 0 / 0.85) 50%,
+      rgb(0 0 0 / 0.85) 45%,
       transparent 100%
     );
   }
