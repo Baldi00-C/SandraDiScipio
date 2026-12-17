@@ -1,18 +1,29 @@
 /**
- * Contact form of the Home (Figma `01 · Home`, D-122): name, email, message
- * and the privacy consent. Until `PUBLIC_CONTACT_ENDPOINT` is set (T-05.3:
- * email to Sandra and copy to the visitor with Resend, D-009, D-027), the
- * request opens the visitor's email app with the message already written.
+ * Contact form (Figma `01 · Home` and `07 · Contatti`, D-069, D-074, D-075,
+ * D-122, D-123). The short form of the Home asks name, email, message and
+ * the privacy consent; the full form of the Contact page adds the optional
+ * phone and the subject, with "Altro" asking to specify it. Until
+ * `PUBLIC_CONTACT_ENDPOINT` is set (T-05.3: email to Sandra and copy to the
+ * visitor with Resend, D-009, D-027), sending opens the visitor's email app
+ * with the message already written.
  */
+
+/** Subjects of the full form (D-075), in the order of the menu. */
+export const contactSubjects = ["renovation", "interior", "architecture", "other"] as const;
+export type ContactSubject = (typeof contactSubjects)[number];
 
 export interface ContactValues {
   name: string;
   email: string;
   message: string;
   privacy: boolean;
+  phone?: string;
+  /** Only in the full form: "" while nothing is chosen. */
+  subject?: string;
+  subjectOther?: string;
 }
 
-export type ContactField = keyof ContactValues;
+export type ContactField = "name" | "email" | "phone" | "subject" | "subjectOther" | "message" | "privacy";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -21,6 +32,10 @@ export function invalidContactFields(values: ContactValues): ContactField[] {
   const invalid: ContactField[] = [];
   if (!values.name.trim()) invalid.push("name");
   if (!emailPattern.test(values.email.trim())) invalid.push("email");
+  if (values.subject !== undefined) {
+    if (!contactSubjects.includes(values.subject as ContactSubject)) invalid.push("subject");
+    else if (values.subject === "other" && !values.subjectOther?.trim()) invalid.push("subjectOther");
+  }
   if (!values.message.trim()) invalid.push("message");
   if (!values.privacy) invalid.push("privacy");
   return invalid;
@@ -28,6 +43,7 @@ export function invalidContactFields(values: ContactValues): ContactField[] {
 
 /** mailto: link to Sandra with subject and body already written. */
 export function contactMailtoHref(to: string, subject: string, values: ContactValues): string {
-  const body = `${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`;
-  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const lines = [values.message.trim(), "", values.name.trim(), values.email.trim()];
+  if (values.phone?.trim()) lines.push(values.phone.trim());
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }

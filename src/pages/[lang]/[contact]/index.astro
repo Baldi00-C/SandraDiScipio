@@ -3,10 +3,12 @@
  * Contact page (T-05.2, Figma `07 · Contatti`, D-074, D-076): intro, then
  * the contact details in this order: WhatsApp with the pre-filled message,
  * email, phone. Values from the POC until Sandra confirms them (REQ-CONT-6).
- * The form of the right column arrives with T-05.3 (D-088).
+ * The right column holds the full contact form (D-123); its sending is
+ * connected with T-05.3.
  */
 import type { GetStaticPaths } from "astro";
 
+import ContactForm from "../../../components/ContactForm.astro";
 import Emphasis from "../../../components/Emphasis.astro";
 import { contact, emailHref, phoneHref, whatsappHref } from "../../../data/contact";
 import { locales, routes, useTranslations, type Locale } from "../../../i18n";
@@ -74,6 +76,9 @@ const channels = [
           </li>
         ))}
       </ul>
+    </div>
+    <div data-reveal style="--reveal-delay: 200ms">
+      <ContactForm locale={locale} id="contact-form" full />
     </div>
   </div>
 </PageLayout>

@@ -13,7 +13,9 @@ function showErrors(form: HTMLFormElement, invalid: ContactField[]): void {
     const wrong = invalid.includes(field.dataset.field as ContactField);
     field.querySelector<HTMLElement>("[data-error]")?.toggleAttribute("hidden", !wrong);
     field.querySelector<HTMLElement>("[data-help]")?.toggleAttribute("hidden", wrong);
-    const control = field.querySelector<HTMLInputElement | HTMLTextAreaElement>("input, textarea");
+    const control = field.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+      "input, textarea, select"
+    );
     if (!control) return;
     control.setAttribute("aria-invalid", String(wrong));
     const message = field.querySelector<HTMLElement>(wrong ? "[data-error]" : "[data-help]");
@@ -21,9 +23,27 @@ function showErrors(form: HTMLFormElement, invalid: ContactField[]): void {
   });
 }
 
+function showSummary(form: HTMLFormElement, count: number): void {
+  const summary = form.querySelector<HTMLElement>("[data-error-summary]");
+  if (!summary) return;
+  summary.hidden = count === 0;
+  const text = summary.querySelector<HTMLElement>("[data-error-count]");
+  if (text) {
+    text.textContent =
+      count === 1 ? (form.dataset.errorOne ?? "") : (form.dataset.errorMany ?? "").replace("{n}", String(count));
+  }
+}
+
 function initForm(form: HTMLFormElement): void {
   const status = form.querySelector<HTMLElement>("[data-status]");
   const submit = form.querySelector<HTMLButtonElement>("[data-submit]");
+  const subject = form.querySelector<HTMLSelectElement>("[data-subject-select]");
+  const subjectOther = form.querySelector<HTMLElement>("[data-subject-other]");
+  subject?.addEventListener("change", () => {
+    if (!subjectOther) return;
+    subjectOther.hidden = subject.value !== "other";
+    subjectOther.querySelector("input")?.toggleAttribute("required", subject.value === "other");
+  });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(form);
@@ -32,19 +52,26 @@ function initForm(form: HTMLFormElement): void {
       email: String(data.get("email") ?? ""),
       message: String(data.get("message") ?? ""),
       privacy: data.get("privacy") === "accepted",
+      ...(form.hasAttribute("data-full")
+        ? {
+            phone: String(data.get("phone") ?? ""),
+            subject: String(data.get("subject") ?? ""),
+            subjectOther: String(data.get("subjectOther") ?? ""),
+          }
+        : {}),
     };
     const invalid = invalidContactFields(values);
     showErrors(form, invalid);
+    showSummary(form, invalid.length);
     if (invalid.length > 0) {
-      form
-        .querySelector<HTMLElement>(`[data-field="${invalid[0]}"] input, [data-field="${invalid[0]}"] textarea`)
-        ?.focus();
+      const first = `[data-field="${invalid[0]}"]`;
+      form.querySelector<HTMLElement>(`${first} input, ${first} textarea, ${first} select`)?.focus();
       return;
     }
 
     if (!endpoint) {
-      const subject = (form.dataset.subject ?? "").replace("{name}", values.name.trim());
-      window.location.href = contactMailtoHref(form.dataset.to ?? "", subject, values);
+      const mailSubject = (form.dataset.subject ?? "").replace("{name}", values.name.trim());
+      window.location.href = contactMailtoHref(form.dataset.to ?? "", mailSubject, values);
       if (status) status.textContent = form.dataset.mailOpened ?? "";
       return;
     }

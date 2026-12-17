@@ -19,11 +19,27 @@ describe("invalidContactFields", () => {
   });
 });
 
+describe("invalidContactFields in the full form", () => {
+  it("asks for a subject", () => {
+    expect(invalidContactFields({ ...valid, subject: "" })).toEqual(["subject"]);
+  });
+
+  it("asks to specify the subject only for Other", () => {
+    expect(invalidContactFields({ ...valid, subject: "other", subjectOther: " " })).toEqual(["subjectOther"]);
+    expect(invalidContactFields({ ...valid, subject: "other", subjectOther: "Garden" })).toEqual([]);
+    expect(invalidContactFields({ ...valid, subject: "renovation" })).toEqual([]);
+  });
+});
+
 describe("contactMailtoHref", () => {
   it("writes subject and body with the message, name and email", () => {
     const href = contactMailtoHref("sandra@example.com", "Request from Anna", valid);
     expect(href).toBe(
       "mailto:sandra@example.com?subject=Request%20from%20Anna&body=A%20new%20kitchen%0A%0AAnna%0Aanna%40example.com"
     );
+  });
+
+  it("adds the phone when there is one", () => {
+    expect(contactMailtoHref("s@example.com", "S", { ...valid, phone: "+39 333" })).toContain("%0A%2B39%20333");
   });
 });
