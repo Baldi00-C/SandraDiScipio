@@ -16,7 +16,7 @@ Sandra è la PO; le decisioni quotidiane si prendono con l'utente. Non inventare
 | Percorso | Responsabilità |
 | --- | --- |
 | `src/pages/` | Pagine Astro; `/` porta alla lingua del visitatore (D-046) |
-| `src/pages/[lang]/index.astro` | Home (T-09.3, D-090): immagini di esempio in `src/assets/home/`, progetti in evidenza con `src/lib/home.ts` e `src/scripts/home-slider.ts` |
+| `src/pages/[lang]/index.astro` | Home (T-09.3, D-090, T-15.4): apertura, «Ogni spazio ha una storia» con link a preventivatore e servizi, contatti. Foto libere da Unsplash in `src/assets/home/` (D-108); progetti in evidenza e servizi tolti (D-109) |
 | `src/pages/[lang]/[projects]/index.astro` | Elenco dei progetti in una sola griglia (T-04.3, D-086, D-104) |
 | `src/pages/[lang]/[projects]/[project].astro` | Scheda progetto con visore delle immagini (T-04.4, D-087); `src/scripts/image-viewer.ts` e `src/lib/viewer.ts`. Tavole dei progetti del workshop a moodboard con `src/components/MoodboardGallery.astro` (D-104) |
 | `src/pages/[lang]/[about]/index.astro` | Pagina Chi sono (T-06.2, D-093): foto in `src/assets/about/`, testi `about.*` dai dizionari |
