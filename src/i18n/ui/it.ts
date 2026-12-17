@@ -31,17 +31,17 @@ export const it = {
   "services.s2Text":
     "Progettiamo ambienti che rispecchiano lo stile e la personalità di chi li vive, attraverso un’attenta selezione di materiali, colori, finiture e illuminazione.",
   "services.s2Items":
-    "Concept e moodboard\nStudio degli stili e delle palette cromatiche\nSelezione di materiali e rivestimenti\nProgettazione di arredi su misura\nStudio dell’illuminazione\nSelezione di complementi e accessori",
+    "Concept e moodboard\nStudio degli stili e delle palette cromatiche\nSelezione di materiali e rivestimenti\nProgettazione di arredi su misura\nSelezione di complementi e accessori",
   "services.s2Alt": "Nicchia ad arco con un vaso in ceramica (immagine di esempio)",
   "services.s3Title": "Ristrutturazioni",
   "services.s3Text":
     "Seguiamo il processo di trasformazione degli ambienti, coordinando le diverse fasi operative per garantire coerenza tra progetto, tempi e risultato finale.",
   "services.s3Items":
-    "Studio preliminare dell’intervento\nSviluppo del progetto di ristrutturazione\nComputo e analisi dei costi\nSelezione di materiali e fornitori\nCoordinamento delle lavorazioni e delle maestranze\nAssistenza e supervisione durante le fasi di realizzazione",
+    "Studio preliminare dell’intervento\nSviluppo del progetto di ristrutturazione\nSelezione di materiali e fornitori\nCoordinamento delle lavorazioni e delle maestranze\nAssistenza e supervisione durante le fasi di realizzazione",
   "services.s3Alt": "Soggiorno con divano curvo e porte ad arco (immagine di esempio)",
   "services.s4Title": "Arredamento e soluzioni chiavi in mano",
   "services.s4Text":
-    "Diamo continuità al progetto attraverso la selezione e la fornitura di arredi, collaborando con brand e aziende specializzate nel settore dell’arredamento e del design.",
+    "Diamo continuità a progetti già esistenti o da sviluppare, attraverso la selezione e la fornitura di arredi, collaborando con brand e aziende specializzate nel settore dell’arredamento e del design.",
   "services.s4Items":
     "Consulenza per la scelta degli arredi\nSelezione di brand e fornitori\nProposte d’arredo personalizzate\nRicerca e fornitura di mobili e complementi\nCoordinamento delle consegne e del montaggio\nGestione integrata del progetto fino alla realizzazione finale",
   "services.s4Alt": "Camera da letto con arco in muratura e tessili chiari (immagine di esempio)",
@@ -50,15 +50,13 @@ export const it = {
   "about.role": "Architetto | Interior Designer",
   "about.photoAlt": "Ritratto di Sandra Di Scipio seduta alla scrivania del suo studio",
   "about.text1":
-    "La passione per l’architettura e il design d’interni nasce dal desiderio di trasformare gli spazi in luoghi capaci di esprimere identità, emozioni e personalità.",
+    "La mia passione per l’architettura e l’interior design si traduce nella progettazione di spazi personalizzati, dove estetica, funzionalità e identità si incontrano.",
   "about.text2":
-    "Mi sono laureata in Architettura a Caracas, in Venezuela, nel 2016, e ho successivamente conseguito una specializzazione in Interior Design presso il Politecnico di Milano nel 2018.",
+    "Mi sono laureata in Architettura a Caracas, in Venezuela, nel 2016, e ho conseguito una specializzazione in Interior Design presso il Politecnico di Milano nel 2018.",
   "about.text3":
-    "Il mio percorso professionale mi ha permesso di sviluppare competenze nella progettazione, nella ristrutturazione degli ambienti e nella consulenza per la selezione di arredi e complementi, collaborando anche con importanti brand del settore dell’arredamento di alta gamma.",
+    "Ho maturato esperienza presso studi di architettura a Caracas e Milano e collaborato con prestigiosi brand italiani dell’arredamento di alta gamma, sviluppando competenze nella progettazione, nella ristrutturazione e nella consulenza d’arredo.",
   "about.text4":
-    "Credo che ogni progetto debba nascere dall’ascolto delle esigenze del cliente e svilupparsi attraverso soluzioni personalizzate, capaci di coniugare bellezza, comfort e funzionalità.",
-  "about.text5":
-    "Il mio obiettivo è accompagnare ogni cliente in un percorso creativo e progettuale, trasformando le sue idee in spazi concreti, armoniosi e senza tempo.",
+    "Ogni progetto nasce dall’ascolto delle esigenze del cliente e prende forma attraverso soluzioni curate nei dettagli, capaci di trasformare ogni ambiente in uno spazio unico, armonioso e senza tempo.",
   "about.studiesLabel": "Formazione",
   "about.study1": "Architettura\nCaracas, Venezuela",
   "about.study2": "Interior Design\nPolitecnico di Milano",

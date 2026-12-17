@@ -29,17 +29,17 @@ export const en: UiDictionary = {
   "services.s2Text":
     "We design spaces that reflect the style and personality of the people who live in them, through a careful choice of materials, colours, finishes and lighting.",
   "services.s2Items":
-    "Concept and moodboard\nStudy of styles and colour palettes\nChoice of materials and finishes\nBespoke furniture design\nLighting design\nChoice of accessories and decor",
+    "Concept and moodboard\nStudy of styles and colour palettes\nChoice of materials and finishes\nBespoke furniture design\nChoice of accessories and decor",
   "services.s2Alt": "Arched niche with a ceramic vase (sample image)",
   "services.s3Title": "Renovations",
   "services.s3Text":
     "We guide the transformation of your spaces, coordinating every stage of the works to keep project, timing and final result consistent.",
   "services.s3Items":
-    "Preliminary study of the works\nDevelopment of the renovation project\nBill of quantities and cost analysis\nChoice of materials and suppliers\nCoordination of works and trades\nAssistance and supervision during construction",
+    "Preliminary study of the works\nDevelopment of the renovation project\nChoice of materials and suppliers\nCoordination of works and trades\nAssistance and supervision during construction",
   "services.s3Alt": "Living room with a curved sofa and arched doors (sample image)",
   "services.s4Title": "Furnishing and turnkey solutions",
   "services.s4Text":
-    "We carry the project through with the selection and supply of furniture, working with brands and companies specialised in furniture and design.",
+    "We give continuity to existing projects or to those still to be developed, through the selection and supply of furniture, working with brands and companies specialised in furniture and design.",
   "services.s4Items":
     "Advice on choosing furniture\nSelection of brands and suppliers\nTailored furnishing proposals\nSourcing and supply of furniture and accessories\nCoordination of deliveries and assembly\nIntegrated management of the project up to completion",
   "services.s4Alt": "Bedroom with a masonry arch and light textiles (sample image)",
@@ -48,15 +48,13 @@ export const en: UiDictionary = {
   "about.role": "Architect | Interior Designer",
   "about.photoAlt": "Portrait of Sandra Di Scipio sitting at the desk of her studio",
   "about.text1":
-    "My passion for architecture and interior design comes from the wish to turn spaces into places that express identity, emotion and personality.",
+    "My passion for architecture and interior design translates into the design of tailored spaces, where aesthetics, functionality and identity meet.",
   "about.text2":
-    "I graduated in Architecture in Caracas, Venezuela, in 2016, and went on to complete a specialisation in Interior Design at the Politecnico di Milano in 2018.",
+    "I graduated in Architecture in Caracas, Venezuela, in 2016, and completed a specialisation in Interior Design at the Politecnico di Milano in 2018.",
   "about.text3":
-    "My career has allowed me to develop skills in design, in the renovation of spaces and in advising on the choice of furniture and accessories, also working with leading high-end furniture brands.",
+    "I gained experience in architecture studios in Caracas and Milan and worked with prestigious Italian high-end furniture brands, developing skills in design, renovation and furnishing advice.",
   "about.text4":
-    "I believe every project should start by listening to the client’s needs and grow through tailored solutions that combine beauty, comfort and functionality.",
-  "about.text5":
-    "My goal is to guide each client through a creative design journey, turning their ideas into real, harmonious and timeless spaces.",
+    "Every project starts by listening to the client’s needs and takes shape through carefully detailed solutions, able to turn every room into a unique, harmonious and timeless space.",
   "about.studiesLabel": "Education",
   "about.study1": "Architecture\nCaracas, Venezuela",
   "about.study2": "Interior Design\nPolitecnico di Milano",

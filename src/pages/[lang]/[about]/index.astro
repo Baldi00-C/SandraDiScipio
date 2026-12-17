@@ -20,7 +20,7 @@ export const getStaticPaths = (() =>
 const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 
-const paragraphs = [t("about.text1"), t("about.text2"), t("about.text3"), t("about.text4"), t("about.text5")];
+const paragraphs = [t("about.text1"), t("about.text2"), t("about.text3"), t("about.text4")];
 const studies = [
   { year: "2016", lines: t("about.study1").split("\n") },
   { year: "2018", lines: t("about.study2").split("\n") },
