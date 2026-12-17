@@ -8,7 +8,7 @@ export const en: UiDictionary = {
   "services.description":
     "Sandra Di Scipio's services: architecture and design, interior design, renovations, furnishing and turnkey solutions.",
   "services.eyebrow": "Our services",
-  "services.heading": "We give shape to your ideas,\nguiding you at every stage.",
+  "services.heading": "We give shape to your **ideas**,\nguiding you at every stage.",
   "services.lead":
     "Every project is different and deserves a tailored approach. That is why we offer different solutions, from a single consultation to managing the whole job.",
   "services.number": "Service",
@@ -60,11 +60,11 @@ export const en: UiDictionary = {
   "home.heroEyebrow": "Architecture · Interior design · Renovations",
   "home.heroLine1": "We design spaces,",
   "home.heroLine2": "we create",
-  "home.heroLine3": "emotions.",
+  "home.heroLine3": "**emotions.**",
   "home.heroLead": "We give shape to ideas, turning them into unique, functional spaces full of personality.",
   "home.heroAlt": "Pink building with curved lines against a pale sky",
   "home.introEyebrow": "A complete, tailored service",
-  "home.introTitle": "Every space has a story to tell",
+  "home.introTitle": "Every space has a **story** to tell",
   "home.introText1":
     "From the first consultation to the survey of the spaces, from architectural and interior design to site management, through to the selection and supply of furniture, materials and accessories.",
   "home.introText2":
@@ -74,7 +74,7 @@ export const en: UiDictionary = {
   "home.introAltDetail": "Leaf shadows on a pink wall in warm light",
   "home.introLink": "Discover our services",
   "home.contactEyebrow": "Contact",
-  "home.contactTitle": "Have a project\nin mind?\nLet’s talk!",
+  "home.contactTitle": "Have a project\nin mind?\n**Let’s talk!**",
   "home.contactLead": "Every great project starts with a first idea and a conversation.",
   "home.contactButton": "Write to me",
   "nav.language": "Language",
@@ -105,7 +105,7 @@ export const en: UiDictionary = {
   "footer.vatPending": "[to be provided]",
   "projects.description":
     "Architecture and interior design projects by Sandra Di Scipio: professional and university work.",
-  "projects.heading": "Our projects, our stories.",
+  "projects.heading": "Our projects, our **stories**.",
   "projects.lead": "A selection of works that tell our approach to design and planning.",
   "projects.ctaTitle": "Do you have a project in mind?",
   "projects.ctaText": "Every great project starts with a first idea and a conversation.",
@@ -140,7 +140,7 @@ export const en: UiDictionary = {
   "viewer.hint": "Double tap or pinch to zoom",
   "contactPage.description": "Contact Sandra Di Scipio, architect and interior designer: WhatsApp, email and phone.",
   "contactPage.heading": "Do you have a project in mind?",
-  "contactPage.headingSecond": "Let’s talk!",
+  "contactPage.headingSecond": "**Let’s talk!**",
   "contactPage.lead": "Every great project starts with a first idea and a conversation.",
   "contactPage.text":
     "Whether you are thinking of a full renovation, a new interior design project or simply refreshing your spaces, I will be happy to listen to your needs and guide you through your project.",

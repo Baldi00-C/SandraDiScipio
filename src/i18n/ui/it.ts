@@ -10,7 +10,7 @@ export const it = {
   "services.description":
     "I servizi di Sandra Di Scipio: architettura e progettazione, interior design, ristrutturazioni, arredamento e soluzioni chiavi in mano.",
   "services.eyebrow": "I nostri servizi",
-  "services.heading": "Diamo forma alle tue idee,\nseguendoti in ogni fase.",
+  "services.heading": "Diamo forma alle tue **idee**,\nseguendoti in ogni fase.",
   "services.lead":
     "Ogni progetto è diverso e merita un approccio personalizzato. Per questo offriamo diverse soluzioni, dalla singola consulenza alla gestione completa dell’intervento.",
   "services.number": "Servizio",
@@ -62,11 +62,11 @@ export const it = {
   "home.heroEyebrow": "Architettura · Interior design · Ristrutturazioni",
   "home.heroLine1": "Progettiamo spazi,",
   "home.heroLine2": "realizziamo",
-  "home.heroLine3": "emozioni.",
+  "home.heroLine3": "**emozioni.**",
   "home.heroLead": "Diamo forma alle idee, trasformandole in ambienti unici, funzionali e ricchi di personalità.",
   "home.heroAlt": "Edificio rosa dalle linee curve contro il cielo chiaro",
   "home.introEyebrow": "Servizio completo e personalizzato",
-  "home.introTitle": "Ogni spazio ha una storia da raccontare",
+  "home.introTitle": "Ogni spazio ha una **storia** da raccontare",
   "home.introText1":
     "Dalla prima consulenza al rilievo degli spazi, dalla progettazione architettonica e d’interni alla gestione del cantiere, fino alla selezione e alla fornitura di arredi, materiali e complementi.",
   "home.introText2":
@@ -76,7 +76,7 @@ export const it = {
   "home.introAltDetail": "Ombre di foglie su una parete rosa in luce calda",
   "home.introLink": "Scopri i nostri servizi",
   "home.contactEyebrow": "Contatti",
-  "home.contactTitle": "Hai un progetto\nda realizzare?\nParliamone!",
+  "home.contactTitle": "Hai un progetto\nda realizzare?\n**Parliamone!**",
   "home.contactLead": "Ogni grande progetto nasce da una prima idea e da una conversazione.",
   "home.contactButton": "Scrivimi",
   "nav.language": "Lingua",
@@ -107,7 +107,7 @@ export const it = {
   "footer.vatPending": "[da fornire]",
   "projects.description":
     "Progetti di architettura e interior design di Sandra Di Scipio: lavori professionali e universitari.",
-  "projects.heading": "I nostri progetti, le nostre storie.",
+  "projects.heading": "I nostri progetti, le nostre **storie**.",
   "projects.lead": "Una selezione di lavori che raccontano il nostro approccio alla progettazione e al design.",
   "projects.ctaTitle": "Hai un progetto da realizzare?",
   "projects.ctaText": "Ogni grande progetto nasce da una prima idea e da una conversazione.",
@@ -143,7 +143,7 @@ export const it = {
   "contactPage.description":
     "Contatti di Sandra Di Scipio, architetto e interior designer: WhatsApp, email e telefono.",
   "contactPage.heading": "Hai un progetto da realizzare?",
-  "contactPage.headingSecond": "Parliamone!",
+  "contactPage.headingSecond": "**Parliamone!**",
   "contactPage.lead": "Ogni grande progetto nasce da una prima idea e da una conversazione.",
   "contactPage.text":
     "Che tu stia pensando a una ristrutturazione completa, a un nuovo progetto d’interni o semplicemente a rinnovare i tuoi spazi, sarò felice di ascoltare le tue esigenze e accompagnarti nella realizzazione del tuo progetto.",

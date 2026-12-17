@@ -72,31 +72,32 @@
   /* Text styles Sandra/* (D-058): mobile values here (Figma mode Mobile),
      desktop values from the tablet breakpoint in section 4.
      Sizes and line heights in rem (16 px), letter spacing % → em */
-  /* Headings thin like the name in the logo (D-105) */
+  /* Headings in bold for a clear hierarchy (D-111); key words in bold
+     italic rose, see the emphasis utility in global.css */
   --text-display-hero: 2.75rem; /* 44 px */
   --text-display-hero--line-height: 3.125rem; /* 50 px */
-  --text-display-hero--letter-spacing: -0.01em;
-  --text-display-hero--font-weight: 200;
+  --text-display-hero--letter-spacing: -0.02em;
+  --text-display-hero--font-weight: 700;
 
   --text-display-large: 2.25rem; /* 36 px */
   --text-display-large--line-height: 2.75rem; /* 44 px */
-  --text-display-large--letter-spacing: -0.01em;
-  --text-display-large--font-weight: 200;
+  --text-display-large--letter-spacing: -0.02em;
+  --text-display-large--font-weight: 700;
 
   --text-h1: 1.875rem; /* 30 px */
   --text-h1--line-height: 2.375rem; /* 38 px */
   --text-h1--letter-spacing: -0.005em;
-  --text-h1--font-weight: 300;
+  --text-h1--font-weight: 700;
 
   --text-h2: 1.5rem; /* 24 px */
   --text-h2--line-height: 2rem; /* 32 px */
   --text-h2--letter-spacing: 0;
-  --text-h2--font-weight: 300;
+  --text-h2--font-weight: 700;
 
   --text-h3: 1.125rem; /* 18 px */
   --text-h3--line-height: 1.625rem; /* 26 px */
   --text-h3--letter-spacing: 0;
-  --text-h3--font-weight: 400;
+  --text-h3--font-weight: 700;
 
   --text-body-large: 1.0625rem; /* 17 px */
   --text-body-large--line-height: 1.75rem; /* 28 px */
@@ -113,12 +114,12 @@
   --text-eyebrow: 0.75rem; /* 12 px */
   --text-eyebrow--line-height: 1.125rem; /* 18 px */
   --text-eyebrow--letter-spacing: 0.16em;
-  --text-eyebrow--font-weight: 500;
+  --text-eyebrow--font-weight: 600;
 
   --text-link: 0.75rem; /* 12 px */
   --text-link--line-height: 1.25rem; /* 20 px */
   --text-link--letter-spacing: 0.16em;
-  --text-link--font-weight: 500;
+  --text-link--font-weight: 600;
 
   --text-control: 1rem; /* 16 px: no automatic zoom on iPhone */
   --text-control--line-height: 1.5rem; /* 24 px */

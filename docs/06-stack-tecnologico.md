@@ -111,7 +111,7 @@ Il POC, archiviato in `poc/` (D-050) (Astro 5 + Tailwind 4 + Resend + adapter No
 
 - Cloudflare Web Analytics: senza cookie, nessun dato personale.
 - Nessun banner: il sito non usa cookie di profilazione. Regole per restare così:
-  - font ospitato sul sito con Fontsource, niente Google Fonts da CDN: Plus Jakarta Sans, lo stesso del nome nel logo, licenza OFL 1.1, solo il sottoinsieme latino (→ D-105, prima D-057); il logo resta un SVG con il nome in tracciati (→ D-061);
+  - font ospitato sul sito con Fontsource, niente Google Fonts da CDN: Plus Jakarta Sans, lo stesso del nome nel logo, licenza OFL 1.1, solo il sottoinsieme latino, pesi 400, 500, 600, 700 e 700 corsivo (→ D-105, D-110, D-111, prima D-057); il logo resta un SVG con il nome in tracciati (→ D-061);
   - nessun contenuto esterno (Instagram, Google Maps, YouTube) caricato senza consenso;
   - se in futuro si aggiunge un servizio con cookie, serve il banner (nuova decisione).
 - Privacy policy e cookie policy generate con Iubenda in IT, EN, ES. Piano da scegliere all'acquisto in base alle lingue.

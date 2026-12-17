@@ -2,7 +2,7 @@
 group: professional
 order: 3
 title: Sala VIP
-lead: Una lounge aeroportuale di circa 170 mq, tra zone relax, piano bar, sala riunioni e un’area dedicata ai bambini.
+lead: Una **lounge aeroportuale** di circa 170 mq, tra zone relax, piano bar, sala riunioni e un’area dedicata ai bambini.
 type: Interior design
 location: Aeroporto di Caracas, Venezuela
 area: circa 172 mq

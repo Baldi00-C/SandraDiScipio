@@ -2,7 +2,7 @@
 group: professional
 order: 1
 title: Villa privata
-lead: Una casa di campagna nell’Oltrepò Pavese ripensata dalle fondamenta, tra mattone a vista, legno chiaro e luce calda.
+lead: Una casa di campagna nell’Oltrepò Pavese **ripensata dalle fondamenta**, tra mattone a vista, legno chiaro e luce calda.
 type: Arredamento chiavi in mano
 location: Oltrepò Pavese (PV), Italia
 area: circa 95 mq

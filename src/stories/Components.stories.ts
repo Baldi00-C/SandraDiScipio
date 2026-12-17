@@ -52,7 +52,7 @@ const card = (title: string, details: string, image?: string) => `
 export const ProjectCard: StoryObj = {
   render: () =>
     page(`
-      ${pageHeader("04 / COMPONENTS", "Project card.", "Figma <em>Project card</em> (D-068): 3:4 photo, H3 title, one line of details. Hover: photo zoom 4 %, title rose-deep underlined. Without material: blush placeholder (D-085).")}
+      ${pageHeader("04 / COMPONENTS", "Project card.", "Figma <em>Project card</em> (D-068): 3:4 photo, H3 title, one line of details. Hover: photo zoom 4 %, title rose-deep underlined. Without material: blush placeholder (D-085). In the projects list the cards form a moodboard of large and small cards (D-115).")}
       <div class="grid grid-cols-1 gap-10 tablet:grid-cols-3 tablet:gap-gutter">
         ${card("Villa privata a Castana", "Arredamento chiavi in mano · Castana (Pavia), 2020", villaCover)}
         ${card("[Titolo progetto universitario]", "[Corso] · [anno]")}

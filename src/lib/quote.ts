@@ -20,6 +20,8 @@ export interface QuoteField {
   options?: readonly string[];
   /** Option cards show an icon (`QuoteIcon` names). */
   icons?: boolean;
+  /** Option that opens a free text, sent as `<name>Other` ("Altro", D-116). */
+  otherOption?: string;
   /** Options that clear the others when chosen ("Tutto", "Nessuno", "Non so"). */
   exclusive?: readonly string[];
   /** Ready-made openings for a free text (D-098). */
@@ -50,7 +52,20 @@ const rooms: QuoteField = {
   kind: "multi",
   required: true,
   icons: true,
-  options: ["kitchen", "living", "bedroom", "bathroom", "study", "outdoor", "whole"],
+  options: [
+    "kitchen",
+    "living",
+    "bedroom",
+    "bathroom",
+    "entrance",
+    "laundry",
+    "walkIn",
+    "study",
+    "outdoor",
+    "other",
+    "whole",
+  ],
+  otherOption: "other",
   exclusive: ["whole"],
 };
 

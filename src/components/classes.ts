@@ -25,6 +25,14 @@ export const projectCardClasses = {
   root: "group flex flex-col",
   media: "relative aspect-3/4 overflow-hidden bg-background-subtle",
   image: "size-full object-cover transition-transform duration-base ease-editorial group-hover:scale-104",
+  /** Moodboard of the projects list (D-115): large card, 2 columns by 2 rows on desktop. */
+  rootLarge: "project-card-large group flex h-full flex-col",
+  mediaLarge:
+    "relative aspect-4/3 overflow-hidden bg-background-subtle tablet:aspect-auto tablet:min-h-0 tablet:flex-1",
+  imageLarge: "absolute inset-0 size-full object-cover group-hover:scale-105",
+  /** Small card: lifts a little on hover. */
+  mediaSmall:
+    "relative aspect-4/3 overflow-hidden bg-background-subtle transition-transform duration-base ease-editorial motion-safe:group-hover:-translate-y-2",
   text: "flex flex-col gap-1 pt-4",
   title:
     "type-h3 decoration-1 underline-offset-[0.2em] transition-colors duration-fast ease-editorial group-hover:text-action-hover group-hover:underline",

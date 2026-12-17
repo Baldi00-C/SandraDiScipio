@@ -4,7 +4,7 @@ import { page, pageHeader } from "./helpers";
 
 // Figma: Sandra/* text styles (12) and the "Sandra · Typography" collection
 const styles = [
-  { figma: "Display/Hero", cls: "type-display-hero", sample: "We design spaces." },
+  { figma: "Display/Hero", cls: "type-display-hero", sample: 'We design <strong class="emphasis">spaces</strong>.' },
   { figma: "Display/Large", cls: "type-display-large", sample: "Spaces with identity." },
   { figma: "Heading/H1", cls: "type-h1", sample: "Every space has a story" },
   { figma: "Heading/H2", cls: "type-h2", sample: "Warm neutrals. A deliberate accent." },
@@ -36,7 +36,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "One self-hosted font, Plus Jakarta Sans, the typeface of the name in the logo (D-105): thin headings, regular body text. Each Figma text style is a `type-*` utility (family, size, line height, letter spacing, weight).",
+          "One self-hosted font, Plus Jakarta Sans, the typeface of the name in the logo (D-105): bold headings with key words in bold italic rose (`emphasis`, D-111), regular body text, semibold labels. Each Figma text style is a `type-*` utility (family, size, line height, letter spacing, weight).",
       },
     },
   },
@@ -52,14 +52,14 @@ export const Families: Story = {
       <div class="grid gap-12 tablet:grid-cols-2">
         <section>
           <p class="type-eyebrow text-text-secondary">FONT/DISPLAY · <code>font-display</code></p>
-          <p class="mt-4 font-display text-[4rem] leading-none font-extralight">Plus Jakarta Sans</p>
-          <p class="type-body-small mt-4 text-text-secondary">A refined serif for expressive titles. Weights: 400, 500, 700.</p>
+          <p class="mt-4 font-display text-[4rem] leading-none font-bold">Plus Jakarta <span class="emphasis">Sans</span></p>
+          <p class="type-body-small mt-4 text-text-secondary">Headings in bold; key words in bold italic rose. Weights: 700, 700 italic.</p>
           <p class="mt-4 font-display text-2xl">Aa Bb Cc Dd Ee Ff Gg 0123456789 àèéìòù</p>
         </section>
         <section>
           <p class="type-eyebrow text-text-secondary">FONT/BODY · <code>font-body</code></p>
           <p class="mt-4 font-body text-[3rem] leading-none">Plus Jakarta Sans</p>
-          <p class="type-body-small mt-4 text-text-secondary">A clear sans-serif for everything that helps people act. Weights: 400, 500, 600.</p>
+          <p class="type-body-small mt-4 text-text-secondary">Body text and labels. Weights: 400, 500, 600.</p>
           <p class="mt-4 font-body text-xl">Aa Bb Cc Dd Ee Ff Gg 0123456789 àèéìòù</p>
         </section>
       </div>`),

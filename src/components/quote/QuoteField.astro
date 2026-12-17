@@ -4,7 +4,8 @@
  * number, free text with prompts, counter. When the field is the only one of
  * its screen, the screen title is its question and its label is visually hidden.
  * The browser script reads the `data-*` attributes to validate and to fill the
- * project sheet.
+ * project sheet. A choice with `otherOption` ("Altro", D-116) shows a text
+ * input for the missing answers while that option is chosen.
  */
 import type { QuoteDictionary } from "../../i18n/quote";
 import { fill, type QuoteField } from "../../lib/quote";
@@ -49,6 +50,10 @@ const dataAttributes = {
 const inputType = kind === "single" ? "radio" : "checkbox";
 const asCards = sole && (kind === "single" || kind === "multi");
 const help = !sole && required ? text.ui.required : "";
+const otherName = `${name}Other`;
+const otherText = field.otherOption
+  ? (text.fields as Record<string, { label: string; placeholder: string }>)[otherName]
+  : undefined;
 ---
 
 {(kind === "single" || kind === "multi") &&
@@ -70,6 +75,7 @@ const help = !sole && required ? text.ui.required : "";
               value={option}
               class={optionCardClasses.input}
               aria-describedby={errorId}
+              data-other-option={option === field.otherOption ? "" : undefined}
             />
             {field.icons ? (
               <span class={optionCardClasses.top}>
@@ -89,6 +95,22 @@ const help = !sole && required ? text.ui.required : "";
           </label>
         ))}
       </div>
+      {otherText && (
+        <div class="other-text flex-col gap-2">
+          <label for={`${id}-other`} class={fieldClasses.label}>
+            {otherText.label}
+          </label>
+          <input
+            id={`${id}-other`}
+            name={otherName}
+            type="text"
+            autocomplete="off"
+            placeholder={otherText.placeholder || undefined}
+            class:list={[fieldClasses.control, "tablet:max-w-md"]}
+            data-other-input
+          />
+        </div>
+      )}
       <p id={errorId} class={fieldClasses.error} data-error hidden />
     </div>
   ) : (
@@ -215,3 +237,13 @@ const help = !sole && required ? text.ui.required : "";
     </div>
   </div>
 )}
+
+<style>
+  /* Free text of "Altro": shown only while that option is chosen (D-116) */
+  .other-text {
+    display: none;
+  }
+  [data-field]:has([data-other-option]:checked) .other-text {
+    display: flex;
+  }
+</style>

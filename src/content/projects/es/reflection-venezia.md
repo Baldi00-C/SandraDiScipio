@@ -2,7 +2,7 @@
 group: university
 order: 4
 title: Reflection
-lead: Una habitación modelo para un hotel en el Lido de Venecia, inspirada en el reflejo del agua en los canales de la ciudad.
+lead: Una habitación modelo para un hotel en el Lido de Venecia, inspirada en el **reflejo del agua** en los canales de la ciudad.
 location: Venecia (VE), Italia
 course: Workshop MID
 teamwork: true

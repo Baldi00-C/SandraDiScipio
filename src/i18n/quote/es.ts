@@ -9,7 +9,7 @@ export const quoteEs: QuoteDictionary = {
   },
   choice: {
     eyebrow: "Presupuesto",
-    heading: "Tu proyecto empieza aquí.",
+    heading: "Tu **proyecto** empieza aquí.",
     lead: "¿Tienes una idea de reforma o quieres renovar tus espacios? Elige el recorrido más adecuado y responde a unas pocas preguntas sobre el inmueble, las obras y tus gustos: prepararé una propuesta a medida para ti.",
     pathLabel: "Recorrido",
     start: "Empezar el recorrido",
@@ -103,6 +103,11 @@ export const quoteEs: QuoteDictionary = {
     ownership: { label: "Propiedad", summary: "Propiedad", placeholder: "" },
     intervention: { label: "Intervención", summary: "Intervención", placeholder: "" },
     rooms: { label: "Espacios", summary: "Espacios", placeholder: "" },
+    roomsOther: {
+      label: "¿Qué otros espacios?",
+      summary: "Otros espacios",
+      placeholder: "Ej. bodega, buhardilla, escalera",
+    },
     systems: { label: "Instalaciones", summary: "Instalaciones", placeholder: "" },
     furniture: { label: "Mobiliario", summary: "Mobiliario", placeholder: "" },
     budgetTurnkey: { label: "Presupuesto", summary: "Presupuesto", placeholder: "" },
@@ -136,6 +141,10 @@ export const quoteEs: QuoteDictionary = {
       bathroom: "Baños",
       study: "Estudio",
       outdoor: "Exteriores",
+      entrance: "Entrada y pasillos",
+      laundry: "Lavadero",
+      walkIn: "Vestidor",
+      other: "Otro",
       whole: "Todo",
     },
     systems: {

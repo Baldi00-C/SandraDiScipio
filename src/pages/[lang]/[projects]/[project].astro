@@ -8,6 +8,8 @@
  * University (workshop): text, then the boards laid out as a moodboard.
  * Then the next project of the single list and the invitation to the quote.
  * Every image opens the full-screen viewer.
+ * Editorial typography (D-114): the lead as a large quote with key words in
+ * bold italic rose, big rose numbers on the solutions, a drop cap on the text.
  */
 import type { GetStaticPaths } from "astro";
 import { Image } from "astro:assets";
@@ -15,6 +17,7 @@ import { render } from "astro:content";
 
 import ContactCta from "../../../components/ContactCta.astro";
 import EditorialLink from "../../../components/EditorialLink.astro";
+import Emphasis from "../../../components/Emphasis.astro";
 import ImageViewer from "../../../components/ImageViewer.astro";
 import MoodboardGallery from "../../../components/MoodboardGallery.astro";
 import ProjectFigure from "../../../components/ProjectFigure.astro";
@@ -22,6 +25,7 @@ import ProjectGallery from "../../../components/ProjectGallery.astro";
 import SectionHeading from "../../../components/SectionHeading.astro";
 import { locales, pathFor, routes, useTranslations } from "../../../i18n";
 import PageLayout from "../../../layouts/PageLayout.astro";
+import { plainText } from "../../../lib/emphasis";
 import { getProjects, type LocalizedProject } from "../../../lib/project-entries";
 import { isDrawing, nextProject, projectTitle, sectionNumber } from "../../../lib/projects";
 
@@ -77,7 +81,7 @@ const nextImage = next && (next.entry.data.thumbnail ?? next.entry.data.cover);
 
 <PageLayout
   title={`${title} — ${t("site.name")}`}
-  description={data.seoDescription ?? data.lead}
+  description={data.seoDescription ?? plainText(data.lead)}
   locale={locale}
   route="projects"
   subpath={slug}
@@ -93,8 +97,8 @@ const nextImage = next && (next.entry.data.thumbnail ?? next.entry.data.cover);
       <h1 class="type-display-large" data-reveal style="--reveal-delay: 100ms">
         {title}
       </h1>
-      <p class="type-body-large max-w-[48.75rem]" data-reveal style="--reveal-delay: 200ms">
-        {data.lead}
+      <p class="type-h2 max-w-[56rem] font-normal! text-text-secondary" data-reveal style="--reveal-delay: 200ms">
+        <Emphasis text={data.lead} />
       </p>
     </div>
     <dl
@@ -122,15 +126,20 @@ const nextImage = next && (next.entry.data.thumbnail ?? next.entry.data.cover);
       {data.solutions.length > 0 && (
         <div class="flex flex-col gap-4 tablet:col-span-4" data-reveal>
           <h2 class="type-eyebrow text-text-label uppercase">{t("project.solutions")}</h2>
-          <ul>
-            {data.solutions.map((solution) => (
-              <li class="type-body border-b border-border-default py-3">{solution}</li>
+          <ol>
+            {data.solutions.map((solution, index) => (
+              <li class="flex items-baseline gap-4 border-b border-border-default py-3">
+                <span aria-hidden="true" class="type-h2 w-12 shrink-0 text-rose tabular-nums">
+                  {sectionNumber(index)}
+                </span>
+                <span class="type-body">{solution}</span>
+              </li>
             ))}
-          </ul>
+          </ol>
         </div>
       )}
       <div
-        class="type-body-large flex flex-col gap-4 tablet:col-span-7 tablet:col-start-6"
+        class="drop-cap type-body-large flex flex-col gap-4 tablet:col-span-7 tablet:col-start-6"
         data-reveal
         style="--reveal-delay: 100ms"
       >
@@ -201,7 +210,7 @@ const nextImage = next && (next.entry.data.thumbnail ?? next.entry.data.cover);
         data-reveal
       >
         {nextImage && (
-          <span class:list={["relative block shrink-0", isDrawing(nextImage.kind) ? "media-plan" : "media-rose"]}>
+          <span class:list={["relative block shrink-0", isDrawing(nextImage.kind) && "media-plan"]}>
             <Image
               src={nextImage.src}
               alt=""

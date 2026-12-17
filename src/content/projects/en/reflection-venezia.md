@@ -2,7 +2,7 @@
 group: university
 order: 4
 title: Reflection
-lead: A sample room for a hotel on the Lido of Venice, inspired by the reflection of water in the city’s canals.
+lead: A sample room for a hotel on the Lido of Venice, inspired by the **reflection of water** in the city’s canals.
 location: Venice (VE), Italy
 course: MID Workshop
 teamwork: true

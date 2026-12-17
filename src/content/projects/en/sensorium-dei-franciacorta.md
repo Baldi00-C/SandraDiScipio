@@ -2,7 +2,7 @@
 group: university
 order: 5
 title: Sensorium Dei
-lead: An exhibition route in the Bellavista winery, where each room tells one stage of how sparkling wine is made.
+lead: An exhibition route in the Bellavista winery, where **each room tells** one stage of how sparkling wine is made.
 location: Franciacorta (BS), Italy
 course: MID Workshop
 teamwork: true

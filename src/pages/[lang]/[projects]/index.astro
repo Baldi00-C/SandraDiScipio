@@ -1,18 +1,19 @@
 ---
 /**
  * Projects list (T-04.3, Figma `04 · Progetti`, D-071, D-104): intro, then
- * every project in one grid (3 per row on desktop, 1 on mobile), without
- * the split between professional and university projects, and the
- * invitation to the quote.
+ * every project in one list, without the split between professional and
+ * university projects, laid out as a moodboard of large and small cards
+ * (D-115; 1 per row on mobile), and the invitation to the quote.
  */
 import type { GetStaticPaths } from "astro";
 
 import ContactCta from "../../../components/ContactCta.astro";
+import Emphasis from "../../../components/Emphasis.astro";
 import ProjectCard from "../../../components/ProjectCard.astro";
 import { locales, pathFor, routes, useTranslations, type Locale } from "../../../i18n";
 import PageLayout from "../../../layouts/PageLayout.astro";
 import { getProjects } from "../../../lib/project-entries";
-import { isDrawing, projectDetails, projectTitle } from "../../../lib/projects";
+import { isDrawing, moodboardTile, projectDetails, projectTitle } from "../../../lib/projects";
 
 export const getStaticPaths = (() =>
   locales.map((lang) => ({ params: { lang, projects: routes.projects[lang] } }))) satisfies GetStaticPaths;
@@ -33,7 +34,7 @@ const projects = await getProjects(locale);
       {t("nav.projects")}
     </p>
     <h1 class="type-display-large" data-reveal style="--reveal-delay: 100ms">
-      {t("projects.heading")}
+      <Emphasis text={t("projects.heading")} />
     </h1>
     <p class="type-body-large max-w-[48.75rem]" data-reveal style="--reveal-delay: 200ms">
       {t("projects.lead")}
@@ -41,10 +42,11 @@ const projects = await getProjects(locale);
   </section>
 
   <section aria-label={t("nav.projects")} class="container-site pt-section pb-section">
-    <ul class="grid grid-cols-1 gap-10 tablet:grid-cols-3 tablet:gap-gutter">
+    <ul class="grid grid-cols-1 gap-10 tablet:grid-flow-dense tablet:grid-cols-3 tablet:gap-gutter">
       {projects.map(({ entry, ...project }, cardIndex) => (
-        <li data-reveal style={`--reveal-delay: ${(cardIndex % 3) * 100}ms`}>
+        <li class={moodboardTile(cardIndex).className} data-reveal style={`--reveal-delay: ${(cardIndex % 3) * 100}ms`}>
           <ProjectCard
+            size={moodboardTile(cardIndex).size}
             href={pathFor("projects", locale, project.slug)}
             title={projectTitle(project)}
             details={projectDetails(project)}

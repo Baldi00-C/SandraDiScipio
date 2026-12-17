@@ -12,7 +12,7 @@ export const quoteIt = {
   },
   choice: {
     eyebrow: "Preventivatore",
-    heading: "Il tuo progetto inizia da qui.",
+    heading: "Il tuo **progetto** inizia da qui.",
     lead: "Hai un’idea di ristrutturazione o desideri rinnovare i tuoi ambienti? Scegli il percorso più adatto e rispondi a poche domande sull’immobile, sugli interventi e sui tuoi gusti: preparerò una proposta su misura per te.",
     pathLabel: "Percorso",
     start: "Inizia il percorso",
@@ -105,6 +105,11 @@ export const quoteIt = {
     ownership: { label: "Proprietà", summary: "Proprietà", placeholder: "" },
     intervention: { label: "Intervento", summary: "Intervento", placeholder: "" },
     rooms: { label: "Ambienti", summary: "Ambienti", placeholder: "" },
+    roomsOther: {
+      label: "Quali altri ambienti?",
+      summary: "Altri ambienti",
+      placeholder: "Es. taverna, mansarda, scala",
+    },
     systems: { label: "Impianti", summary: "Impianti", placeholder: "" },
     furniture: { label: "Arredi", summary: "Arredi", placeholder: "" },
     budgetTurnkey: { label: "Budget", summary: "Budget", placeholder: "" },
@@ -142,6 +147,10 @@ export const quoteIt = {
       bathroom: "Bagni",
       study: "Studio",
       outdoor: "Esterni",
+      entrance: "Ingresso e corridoi",
+      laundry: "Lavanderia",
+      walkIn: "Cabina armadio",
+      other: "Altro",
       whole: "Tutto",
     },
     systems: {

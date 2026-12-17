@@ -119,3 +119,15 @@ export function mediaAspect(kind: ProjectImageKind, span: 4 | 6 | 8 | 12): strin
   if (!isDrawing(kind)) return "aspect-4/3";
   return span === 4 ? "aspect-7/8 tablet:aspect-[377/584]" : "aspect-7/8";
 }
+
+/**
+ * Size of a card in the moodboard of the projects list (D-115): in every
+ * group of six, the first and the fourth are large (two columns by two rows
+ * on desktop), the fourth placed on the right, so large and small alternate.
+ */
+export function moodboardTile(index: number): { size: "large" | "small"; className: string } {
+  const position = index % 6;
+  if (position === 0) return { size: "large", className: "tablet:col-span-2 tablet:row-span-2" };
+  if (position === 3) return { size: "large", className: "tablet:col-span-2 tablet:col-start-2 tablet:row-span-2" };
+  return { size: "small", className: "" };
+}
