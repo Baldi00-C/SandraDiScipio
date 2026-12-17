@@ -29,7 +29,7 @@ export const projectCardClasses = {
   rootLarge: "project-card-large group flex h-full flex-col",
   mediaLarge:
     "relative aspect-4/3 overflow-hidden bg-background-subtle tablet:aspect-auto tablet:min-h-0 tablet:flex-1",
-  imageLarge: "absolute inset-0 size-full object-cover group-hover:scale-105",
+  imageLarge: "absolute inset-0 size-full object-cover tablet:group-hover:scale-105",
   /** Small card: lifts a little on hover. */
   mediaSmall:
     "relative aspect-4/3 overflow-hidden bg-background-subtle transition-transform duration-base ease-editorial motion-safe:group-hover:-translate-y-2",
