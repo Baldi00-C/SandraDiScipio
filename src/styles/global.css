@@ -230,28 +230,6 @@ html:not(.js) .quote-nav {
   opacity: 0;
 }
 
-/* Rose filter with depth for the Home opening (D-117): the photo in a
-   contrasted black and white, tinted rose by multiplying, so light and
-   shadow stay readable instead of a flat rose */
-@utility media-rose-depth {
-  isolation: isolate;
-
-  & img {
-    filter: grayscale(1) contrast(1.35) brightness(1.08);
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-color: var(--color-rose);
-    mix-blend-mode: multiply;
-    opacity: 0.75;
-    pointer-events: none;
-  }
-}
-
 /* Outlined letters: a line of a large heading drawn only by its contour (D-117) */
 @utility text-outline {
   color: transparent;
