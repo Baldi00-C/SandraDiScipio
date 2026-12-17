@@ -1,7 +1,7 @@
 ---
 title: Requisiti business delle pagine (V.0)
 stato: DECISO (con punti rimandati indicati)
-ultimo_aggiornamento: 2026-11-23
+ultimo_aggiornamento: 2026-12-17
 ---
 
 # Requisiti business delle pagine
@@ -72,11 +72,11 @@ Scopo: riassumere tutto il sito e portare il visitatore verso un preventivo o un
 
 | ID | Requisito | Stato |
 | --- | --- | --- |
-| REQ-PROG-1 | Due gruppi: **Non conclusi** (universitari/accademici) e **Conclusi** (professionali). Sul sito: "Progetti universitari" e "Progetti professionali" (→ D-071) | DECISO |
-| REQ-PROG-2 | Scheda di un progetto non concluso: tavole, render, concept, breve descrizione, anno, corso | DECISO |
+| REQ-PROG-1 | Una sola sezione "Progetti" con tutti i lavori, senza divisione tra conclusi (professionali) e non conclusi (universitari, workshop). Titolo nella forma "Nome – Luogo", niente anno (→ D-104, supera D-071) | DECISO |
+| REQ-PROG-2 | Scheda di un progetto non concluso: tavole, render, concept impaginati come moodboard, breve descrizione, corso, lavoro in team e ruolo di Sandra (→ D-104) | DECISO |
 | REQ-PROG-3 | Scheda di un progetto concluso: **nella stessa scheda** prima la parte digitale (render, piante, concept), poi la parte interior (foto reali del lavoro finito) | DECISO (→ D-003) |
 | REQ-PROG-4 | Confronti prima/dopo quando esistono le foto dello stato di partenza, affiancati (→ D-072) | DECISO |
-| REQ-PROG-5 | Elenco e materiale dei progetti universitari forniti dall'utente in fase di sviluppo | RIMANDATO (→ D-013) |
+| REQ-PROG-5 | Elenco e materiale dei progetti universitari forniti dall'utente in fase di sviluppo: arrivati il 2026-12-14 (3 progetti del Workshop MID) | FATTO (→ D-013, D-104) |
 
 Progetti professionali già presenti nel POC (materiale riusabile, in `poc/src/content/projects/` e `poc/src/assets/projects/`, D-050): Villa privata a Castana (Pavia, 2020), Appartamento ai Magazzini Bracchi (Milano, 2024, solo render), Sala VIP aeroporto di Caracas (Venezuela, 2019).
 

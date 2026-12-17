@@ -19,7 +19,6 @@ export interface ProjectSummary {
   title: string;
   type?: string;
   location?: string;
-  year: string;
   course?: string;
 }
 
@@ -41,29 +40,33 @@ export function sortProjects<T extends Pick<ProjectSummary, "order" | "title">>(
 }
 
 /**
- * The project shown in "Next project" (D-072): the following one in the same
- * group, starting again from the first. None when the group has one project.
+ * The project shown in "Next project" (D-072): the following one in the single
+ * list (D-104), starting again from the first. None when there is one project.
  */
-export function nextProject<T extends Pick<ProjectSummary, "slug" | "group" | "order" | "title">>(
+export function nextProject<T extends Pick<ProjectSummary, "slug" | "order" | "title">>(
   projects: readonly T[],
   current: T
 ): T | undefined {
-  const group = sortProjects(projects.filter((project) => project.group === current.group));
-  if (group.length < 2) return undefined;
-  const index = group.findIndex((project) => project.slug === current.slug);
-  return group[(index + 1) % group.length];
+  const sorted = sortProjects(projects);
+  if (sorted.length < 2) return undefined;
+  const index = sorted.findIndex((project) => project.slug === current.slug);
+  return sorted[(index + 1) % sorted.length];
 }
 
 /**
- * One line of details under the card title (REQ-PROG-2, Figma `Project card`):
- * professional = "type · place, year", university = "course · year".
+ * Full title of a project (D-104): name and place, as in
+ * "Villa privata – Oltrepò Pavese (PV), Italia".
  */
-export function projectDetails(project: Omit<ProjectSummary, "slug" | "order" | "title">): string {
-  if (project.group === "university") {
-    return [project.course, project.year].filter(Boolean).join(" · ");
-  }
-  const placeAndYear = [project.location, project.year].filter(Boolean).join(", ");
-  return [project.type, placeAndYear].filter(Boolean).join(" · ");
+export function projectTitle(project: Pick<ProjectSummary, "title" | "location">): string {
+  return project.location ? `${project.title} – ${project.location}` : project.title;
+}
+
+/**
+ * One line of details under the card title (D-104): the type of work of a
+ * professional project, the course of a university one. No year.
+ */
+export function projectDetails(project: Pick<ProjectSummary, "group" | "type" | "course">): string {
+  return (project.group === "university" ? project.course : project.type) ?? "";
 }
 
 /** Two-digit section number: 1 → "01". */

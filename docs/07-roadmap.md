@@ -1,7 +1,7 @@
 ---
 title: Roadmap della V.0
 stato: DECISO
-ultimo_aggiornamento: 2026-11-27
+ultimo_aggiornamento: 2026-12-17
 ---
 
 # Roadmap della V.0
@@ -245,7 +245,13 @@ Regole:
 | --- | --- | --- | --- | --- | --- | --- |
 | **S-10** | **Contenuti reali** | F4 | contenuti | M1 | [#43](https://github.com/Baldi00-C/SandraDiScipio/issues/43) | DA FARE |
 | T-10.1 | Testi e foto di Chi sono nella pagina (materiale entro 2026-12-15) | F4 | contenuti | T-06.2 | [#44](https://github.com/Baldi00-C/SandraDiScipio/issues/44) | FATTO |
-| T-10.2 | Progetti universitari nella content collection (materiale entro 2026-12-15) | F4 | contenuti | T-04.2 | [#45](https://github.com/Baldi00-C/SandraDiScipio/issues/45) | DA FARE |
+| T-10.2 | Progetti universitari nella content collection (materiale entro 2026-12-15) | F4 | contenuti | T-04.2 | [#45](https://github.com/Baldi00-C/SandraDiScipio/issues/45) | FATTO (D-104: 3 progetti del Workshop MID) |
+| **S-15** | **Correzioni di Sandra di dicembre** (documento del 12/12 e commenti Figma, D-104 → D-109) | F4 | codice | M1 | [#93](https://github.com/Baldi00-C/SandraDiScipio/issues/93) | IN CORSO |
+| T-15.1 | Progetti: una sola sezione, titoli con il luogo, niente anno, progetti del workshop come moodboard (D-104) | F4 | codice | T-10.2 | [#94](https://github.com/Baldi00-C/SandraDiScipio/issues/94) | FATTO |
+| T-15.2 | Testi nuovi di Chi sono e Servizi | F4 | contenuti | — | [#95](https://github.com/Baldi00-C/SandraDiScipio/issues/95) | DA FARE |
+| T-15.3 | Stile: font del logo, palette nero e rosa, velatura rosa sulle foto, icone dei servizi, logo senza sottotitolo (D-105 → D-107, D-109), in Figma e nel codice | F4 | design | — | [#96](https://github.com/Baldi00-C/SandraDiScipio/issues/96) | DA FARE |
+| T-15.4 | Home: via due sezioni, link al preventivatore, sezione contatti, foto astratte libere (D-108, D-109) | F4 | codice | T-15.3 | [#97](https://github.com/Baldi00-C/SandraDiScipio/issues/97) | DA FARE |
+| T-15.5 | Preventivatore: caricare la foto della propria moodboard | F4 | codice | — | [#98](https://github.com/Baldi00-C/SandraDiScipio/issues/98) | DA FARE |
 | **S-11** | **Pagine fatte** (livello "Fatta", D-042: testi IT definitivi, EN/ES dall'AI, slug, SEO della pagina, rifinitura) | F4 | codice | S-10 | [#46](https://github.com/Baldi00-C/SandraDiScipio/issues/46) | DA FARE |
 | T-11.1 | Progetti fatta | F4 | codice | T-10.2 | [#47](https://github.com/Baldi00-C/SandraDiScipio/issues/47) | DA FARE |
 | T-11.2 | Contatti fatta | F4 | codice | S-05 | [#48](https://github.com/Baldi00-C/SandraDiScipio/issues/48) | DA FARE |

@@ -1,11 +1,10 @@
 ---
 group: professional
 order: 2
-title: Apartamento en los Magazzini Bracchi
+title: Apartamento privado
 lead: Una nueva distribución para aprovechar cada rincón de la casa, con un diseño limpio y matices cálidos.
 type: Reforma integral
-location: Milán
-year: "2024"
+location: Milán (MI), Italia
 cover:
   src: ../../../assets/projects/appartamento-milano/appartamento-milano-render-soggiorno.jpg
   alt: Render del salón con pared de ladrillo, cristalera de perfil negro y librería metálica hasta el techo

@@ -1,11 +1,10 @@
 ---
 group: professional
 order: 3
-title: VIP lounge, Caracas airport
+title: VIP lounge
 lead: An airport lounge of about 170 m², with relaxation areas, a piano bar, a meeting room and a space for children.
 type: Interior design
-location: Caracas, Venezuela
-year: "2019"
+location: Caracas Airport, Venezuela
 area: about 172 m²
 cover:
   src: ../../../assets/projects/sala-vip-caracas/sala-vip-caracas-concept-board.jpg

@@ -1,11 +1,10 @@
 ---
 group: professional
 order: 1
-title: Villa privada en Castana
+title: Villa privada
 lead: Una casa de campo en el Oltrepò Pavese repensada desde los cimientos, entre ladrillo visto, madera clara y luz cálida.
 type: Amueblamiento llave en mano
-location: Castana (Pavía)
-year: "2020"
+location: Oltrepò Pavese (PV), Italia
 area: unos 95 m²
 cover:
   src: ../../../assets/projects/villa-castana-pavia/villa-castana-pavia-render-soggiorno.jpg

@@ -36,9 +36,12 @@ const projects = defineCollection({
         type: z.string().optional(),
         location: z.string().optional(),
         area: z.string().optional(),
-        /** University projects: course (REQ-PROG-2). */
+        /** University projects: course (REQ-PROG-2), e.g. "Workshop MID". */
         course: z.string().optional(),
-        year: z.string(),
+        /** Project developed in a team (D-104): shown with Sandra's role. */
+        teamwork: z.boolean().default(false),
+        /** Sandra's part of the work, e.g. "Concept, moodboard e distribuzione degli spazi". */
+        role: z.string().optional(),
         cover: projectImage.optional(),
         /** Image of the project card and of "Next project", when it differs from the cover. */
         thumbnail: projectImage.optional(),
@@ -49,7 +52,7 @@ const projects = defineCollection({
         beforeAfter: z.array(z.object({ label: z.string(), before: projectImage, after: projectImage })).default([]),
         /** 03 Realisation: real photos of the finished work (REQ-PROG-3). */
         interior: z.array(projectImage).default([]),
-        /** University projects: boards, renders and concepts (REQ-PROG-2). */
+        /** University projects: boards, renders and concepts laid out as a moodboard (REQ-PROG-2, D-104). */
         boards: z.array(projectImage).default([]),
         seoDescription: z.string().max(170).optional(),
       })

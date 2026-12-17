@@ -1,11 +1,10 @@
 ---
 group: professional
 order: 2
-title: Appartamento ai Magazzini Bracchi
+title: Appartamento privato
 lead: Una nuova distribuzione per sfruttare ogni angolo della casa, con un design pulito e sfumature calde.
 type: Ristrutturazione completa
-location: Milano
-year: "2024"
+location: Milano (MI), Italia
 cover:
   src: ../../../assets/projects/appartamento-milano/appartamento-milano-render-soggiorno.jpg
   alt: Render del soggiorno con parete in mattoni, vetrata a telaio nero e libreria metallica a soffitto
