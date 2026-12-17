@@ -53,7 +53,7 @@ Fatto quando: l'utente approva la base comune in Figma.
 | --- | --- |
 | Variabili | 89 in 5 collezioni: `Sandra · Primitives`, `Sandra · Semantic` (Light e Dark), `Sandra · Typography` (Desktop e Mobile), `Sandra · Layout` (Desktop e Mobile), `Sandra · Motion` |
 | Colori base | ink `#1D1D1B`, stone `#989897` (solo logo), rose `#BA8484`, rose-deep `#8C5A5A`, blush `#F1E8E5`, paper `#FBF8F6`, line `#D9CBC7`, muted `#6B5855`, label `#5E4D4A`; error `#A03030`, success `#3D6650`, disabled `#E5DCD8` |
-| Font | Titoli Cormorant Garamond, testo Gothic A1, licenza OFL 1.1, ospitati con Fontsource (D-057) |
+| Font | Plus Jakarta Sans, il font del nome nel logo, per titoli e testo, licenza OFL 1.1, ospitato con Fontsource (D-105, prima Cormorant Garamond e Gothic A1 di D-057) |
 | Stili di testo | 12 stili `Sandra/*` legati alle variabili `type/*`, con modi Desktop e Mobile (D-058). Desktop/mobile in px: Hero 104 / 56, Display Large 76 / 44, H1 52 / 36, H2 40 / 30, H3 24 / 22, Body Large 18 / 17, Body 17 / 16, Body Small 14, Control 15 / 16, Link, Caption ed Eyebrow 12 |
 | Spaziature | Base 4 px: 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96, 120 (D-059). Margine pagina 24 / 20, spazio tra sezioni 120 / 72 |
 | Layout e griglia | Larghezza massima 1180 px, cambi di layout a 480 e 860 px. Stili `Sandra/Grid/Desktop` (1440 px, 12 colonne, spazio 24) e `Sandra/Grid/Mobile` (375 px, 4 colonne, margini 20, spazio 16) (D-060) |
@@ -249,7 +249,7 @@ Regole:
 | **S-15** | **Correzioni di Sandra di dicembre** (documento del 12/12 e commenti Figma, D-104 → D-109) | F4 | codice | M1 | [#93](https://github.com/Baldi00-C/SandraDiScipio/issues/93) | IN CORSO |
 | T-15.1 | Progetti: una sola sezione, titoli con il luogo, niente anno, progetti del workshop come moodboard (D-104) | F4 | codice | T-10.2 | [#94](https://github.com/Baldi00-C/SandraDiScipio/issues/94) | FATTO |
 | T-15.2 | Testi nuovi di Chi sono e Servizi | F4 | contenuti | — | [#95](https://github.com/Baldi00-C/SandraDiScipio/issues/95) | FATTO |
-| T-15.3 | Stile: font del logo, palette nero e rosa, velatura rosa sulle foto, icone dei servizi, logo senza sottotitolo (D-105 → D-107, D-109), in Figma e nel codice | F4 | design | — | [#96](https://github.com/Baldi00-C/SandraDiScipio/issues/96) | DA FARE |
+| T-15.3 | Stile: font del logo, palette nero e rosa, velatura rosa sulle foto, icone dei servizi, logo senza sottotitolo (D-105 → D-107, D-109), in Figma e nel codice | F4 | design | — | [#96](https://github.com/Baldi00-C/SandraDiScipio/issues/96) | FATTO nel codice; Figma da aggiornare (serve il Desktop Bridge aperto) |
 | T-15.4 | Home: via due sezioni, link al preventivatore, sezione contatti, foto astratte libere (D-108, D-109) | F4 | codice | T-15.3 | [#97](https://github.com/Baldi00-C/SandraDiScipio/issues/97) | DA FARE |
 | T-15.5 | Preventivatore: caricare la foto della propria moodboard | F4 | codice | — | [#98](https://github.com/Baldi00-C/SandraDiScipio/issues/98) | DA FARE |
 | **S-11** | **Pagine fatte** (livello "Fatta", D-042: testi IT definitivi, EN/ES dall'AI, slug, SEO della pagina, rifinitura) | F4 | codice | S-10 | [#46](https://github.com/Baldi00-C/SandraDiScipio/issues/46) | DA FARE |

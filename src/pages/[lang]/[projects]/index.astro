@@ -12,7 +12,7 @@ import ProjectCard from "../../../components/ProjectCard.astro";
 import { locales, pathFor, routes, useTranslations, type Locale } from "../../../i18n";
 import PageLayout from "../../../layouts/PageLayout.astro";
 import { getProjects } from "../../../lib/project-entries";
-import { projectDetails, projectTitle } from "../../../lib/projects";
+import { isDrawing, projectDetails, projectTitle } from "../../../lib/projects";
 
 export const getStaticPaths = (() =>
   locales.map((lang) => ({ params: { lang, projects: routes.projects[lang] } }))) satisfies GetStaticPaths;
@@ -50,6 +50,7 @@ const projects = await getProjects(locale);
             details={projectDetails(project)}
             image={(entry.data.thumbnail ?? entry.data.cover)?.src}
             alt={(entry.data.thumbnail ?? entry.data.cover)?.alt}
+            drawing={isDrawing((entry.data.thumbnail ?? entry.data.cover)?.kind ?? "photo")}
           />
         </li>
       ))}

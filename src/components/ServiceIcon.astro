@@ -1,0 +1,46 @@
+---
+/**
+ * Line icon of a service (D-109, Sandra's corrections): thin rose strokes in
+ * a circle, drawn in the style of the logo symbol. Decorative: the service
+ * title says what it is.
+ */
+import type { services } from "../data/services";
+
+interface Props {
+  id: (typeof services)[number]["id"];
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+
+/** Paths in a 64 × 64 box, inside the circle of radius 30. */
+const paths: Record<Props["id"], string> = {
+  // Set square and compass over a floor plan line
+  architecture:
+    '<path d="M18 44 L18 22 L40 44 Z"/><path d="M23 39 L23 33 L29 39 Z"/><path d="M44 18 L36 42 M44 18 L50 40"/><circle cx="44" cy="17" r="1.6"/><path d="M14 48 H50"/>',
+  // Pendant lamp over an armchair
+  interior:
+    '<path d="M32 10 V18"/><path d="M25 25 Q32 15 39 25 Z"/><path d="M20 40 V34 Q20 30 24 30 H40 Q44 30 44 34 V40"/><path d="M17 40 H47 V45 H17 Z"/><path d="M20 45 V49 M44 45 V49"/>',
+  // Brick wall with a trowel
+  renovation:
+    '<path d="M14 26 H40 M14 34 H40 M14 42 H40 M14 50 H40 M14 26 V50 M40 26 V50"/><path d="M27 26 V34 M20 34 V42 M33 34 V42 M27 42 V50"/><path d="M44 14 L52 22 L46 28 L38 20 Z"/><path d="M42 24 L36 30"/>',
+  // Key with a small chair
+  furnishing:
+    '<circle cx="22" cy="24" r="7"/><circle cx="22" cy="24" r="2.5"/><path d="M28 28 L46 46 M40 40 L44 36 M44 44 L48 40"/><path d="M14 52 V42 H24 V52 M14 46 H24 M24 42 V34"/>',
+};
+---
+
+<svg
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.1"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class:list={["text-rose", className]}
+>
+  <circle cx="32" cy="32" r="30.5" />
+  <Fragment set:html={paths[id]} />
+</svg>
