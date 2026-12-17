@@ -19,9 +19,11 @@ interface Props {
   id: string;
   /** Hide the label: the screen title already asks the question. */
   hideLabel?: boolean;
+  /** Text of the drop zone, when it differs from the generic one. */
+  drop?: string;
 }
 
-const { name, label, summary, text, id, hideLabel = false } = Astro.props;
+const { name, label, summary, text, id, hideLabel = false, drop = text.files.drop } = Astro.props;
 ---
 
 <div class={fieldClasses.root} data-uploader={name} data-summary={summary}>
@@ -33,7 +35,7 @@ const { name, label, summary, text, id, hideLabel = false } = Astro.props;
     data-dropzone
   >
     <QuoteIcon name="upload" class="size-6" />
-    <p class="type-body-small hidden tablet:block">{text.files.drop}</p>
+    <p class="type-body-small hidden tablet:block">{drop}</p>
     <label
       for={id}
       class={`${buttonClasses("secondary", "small")} cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-focus-ring`}

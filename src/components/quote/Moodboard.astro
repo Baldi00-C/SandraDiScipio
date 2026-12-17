@@ -2,7 +2,8 @@
 /**
  * Moodboard of both quote paths (D-099, Figma `T-08.2 · Preventivatore`):
  * atmospheres with sample images (D-101), a palette, materials and the
- * visitor's own references (links and images). Everything is optional.
+ * visitor's own references: links, and the photo of their own moodboard or
+ * other images (T-15.5). Everything is optional.
  */
 import { Image } from "astro:assets";
 
@@ -195,6 +196,7 @@ const id = `${idPrefix}-moodboard`;
       summary={text.moodboard.summaryImages}
       text={text}
       id={`${id}-files`}
+      drop={text.moodboard.imagesDrop}
     />
   </div>
 </div>
