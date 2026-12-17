@@ -1,6 +1,6 @@
 ---
 /**
- * Home (T-09.3, Figma `01 · Home`, D-090, D-109): hero, introduction with
+ * Home (T-09.3, Figma `01 · Home`, D-090, D-109, D-117): hero, introduction with
  * the links to services and quote, contacts. Featured projects and services
  * removed with Sandra's corrections (T-15.4). Hero and introduction use
  * abstract free photos in the rose of the logo from Unsplash, approved by
@@ -38,11 +38,10 @@ const lines = (text: string) => text.split("\n");
 <PageLayout title={t("home.title")} description={t("home.description")} locale={locale} route="home">
   <!-- Hero -->
   <section
-    class="relative isolate flex min-h-[38rem] items-center overflow-hidden text-text-inverse tablet:min-h-[51.5rem]"
-    style="--emphasis-color: var(--color-blush)"
+    class="relative isolate flex min-h-[38rem] items-center overflow-hidden text-text-primary tablet:min-h-[51.5rem]"
     data-pointer-light
   >
-    <div class="hero-settle media-rose absolute inset-0 -z-10">
+    <div class="hero-settle media-rose-depth absolute inset-0 -z-10">
       <Image
         src={heroImage}
         alt={t("home.heroAlt")}
@@ -53,11 +52,11 @@ const lines = (text: string) => text.split("\n");
         class="size-full object-cover"
       />
     </div>
-    <!-- Rose veil (D-110): deep rose behind the text, lighter rose on the right -->
-    <div class="absolute inset-0 -z-10 bg-linear-to-r from-rose-deep/95 via-rose-deep/92 via-60% to-rose/40"></div>
+    <!-- Light wash behind the text (D-117): the photo keeps its depth on the right -->
+    <div class="absolute inset-0 -z-10 bg-linear-to-r from-paper/80 via-paper/45 via-45% to-transparent to-75%"></div>
     <!-- 09 / Pointer-following light (D-091): brightened copy of the photo + warm glow -->
     <div aria-hidden="true" class="absolute inset-0 -z-10">
-      <div class="hero-settle light-photo media-rose absolute inset-0">
+      <div class="hero-settle light-photo media-rose-depth absolute inset-0">
         <Image
           src={heroImage}
           alt=""
@@ -78,7 +77,9 @@ const lines = (text: string) => text.split("\n");
           <span style="--delay: 300ms">{t("home.heroLine1")}</span>
         </span>
         <span class="hero-line tablet:pl-[16%]">
-          <span style="--delay: 500ms">{t("home.heroLine2")}</span>
+          <span class="text-outline" style="--delay: 500ms">
+            {t("home.heroLine2")}
+          </span>
         </span>
         <span class="hero-line tablet:pl-[8.5%]">
           <span style="--delay: 700ms">
@@ -93,7 +94,7 @@ const lines = (text: string) => text.split("\n");
         <a
           style="--delay: 1300ms"
           href={pathFor("quote", locale)}
-          class="hero-fade type-link inline-flex items-center gap-3 self-start border-b border-white pt-3 pb-2 uppercase transition-colors duration-fast ease-editorial hover:border-blush hover:text-blush"
+          class="hero-fade type-link inline-flex items-center gap-3 self-start border-b border-ink pt-3 pb-2 uppercase transition-colors duration-fast ease-editorial hover:border-rose-deep hover:text-rose-deep"
         >
           {t("cta.quote")}{" "}
           <span aria-hidden="true" class="motion-arrow">
