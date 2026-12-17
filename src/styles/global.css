@@ -94,6 +94,11 @@
   }
 }
 
+/* The header stays fixed at the top (D-119): anchors land below it */
+html {
+  scroll-padding-top: var(--spacing-header);
+}
+
 @layer components {
   /* Mobile language dropdown (D-063): opens under the header, aligned right */
   .language-panel {

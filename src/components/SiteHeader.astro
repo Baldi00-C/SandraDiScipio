@@ -5,6 +5,7 @@
  *   switcher, 80 px high.
  * - Below: compact logo, language dropdown and menu button, 68 px high. The
  *   menu opens full screen in a modal <dialog> (Esc, × or a link close it).
+ * - Stays fixed at the top of the window while the page scrolls (D-119).
  */
 import { contact, emailHref, phoneHref, whatsappHref } from "../data/contact";
 import { mainNav, pathFor, routeLabels, useTranslations, type Locale, type RouteKey } from "../i18n";
@@ -29,7 +30,7 @@ const quickContacts = [
 ];
 ---
 
-<header class="border-b border-border-default bg-background-canvas">
+<header class="sticky top-0 z-30 border-b border-border-default bg-background-canvas">
   <div class="container-site flex h-header items-center justify-between">
     <a href={homeHref} class="block shrink-0" aria-label={t("nav.homeLink")}>
       <Logo variant="compact" class="h-10 desktop:h-12" />
