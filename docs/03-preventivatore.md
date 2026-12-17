@@ -1,7 +1,7 @@
 ---
 title: Preventivatore — flusso e bozze dei questionari
 stato: flusso DECISO; domande APPROVATE dall'utente (T-08.1), da validare con Sandra
-ultimo_aggiornamento: 2026-11-27
+ultimo_aggiornamento: 2026-12-17
 ---
 
 # Preventivatore
@@ -18,7 +18,7 @@ ultimo_aggiornamento: 2026-11-27
 | REQ-PREV-6 | Tempi di risposta promessi all'utente nell'email di conferma: RIMANDATO | D-017 |
 | REQ-PREV-7 | La pagina spiega la differenza: Chiavi in mano segue tutto, dal progetto alla realizzazione; Solo progetto resta in digitale | — |
 | REQ-PREV-8 | Esperienza "Scheda progetto": capitoli, una schermata alla volta, scelte visive, scheda del progetto che si compone e si modifica, riepilogo prima dell'invio, accessibile e con "riduci movimento" | D-095 |
-| REQ-PREV-9 | Moodboard in tutti e due i percorsi: atmosfere, colori, materiali e reference del visitatore (link e immagini) | D-099 |
+| REQ-PREV-9 | Moodboard in tutti e due i percorsi: atmosfere, colori, materiali e reference del visitatore (link e immagini, compresa la foto della propria moodboard, T-15.5) | D-099 |
 
 ## Flusso
 

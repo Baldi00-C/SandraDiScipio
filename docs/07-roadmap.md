@@ -251,7 +251,7 @@ Regole:
 | T-15.2 | Testi nuovi di Chi sono e Servizi | F4 | contenuti | — | [#95](https://github.com/Baldi00-C/SandraDiScipio/issues/95) | FATTO |
 | T-15.3 | Stile: font del logo, palette nero e rosa, velatura rosa sulle foto, icone dei servizi, logo senza sottotitolo (D-105 → D-107, D-109), in Figma e nel codice | F4 | design | — | [#96](https://github.com/Baldi00-C/SandraDiScipio/issues/96) | FATTO nel codice; Figma da aggiornare (serve il Desktop Bridge aperto) |
 | T-15.4 | Home: via due sezioni, link al preventivatore, sezione contatti, foto astratte libere (D-108, D-109) | F4 | codice | T-15.3 | [#97](https://github.com/Baldi00-C/SandraDiScipio/issues/97) | FATTO |
-| T-15.5 | Preventivatore: caricare la foto della propria moodboard | F4 | codice | — | [#98](https://github.com/Baldi00-C/SandraDiScipio/issues/98) | DA FARE |
+| T-15.5 | Preventivatore: caricare la foto della propria moodboard (nel codice esplicito nel passo Moodboard; mockup Figma da aggiornare) | F4 | codice | — | [#98](https://github.com/Baldi00-C/SandraDiScipio/issues/98) | FATTO nel codice |
 | **S-11** | **Pagine fatte** (livello "Fatta", D-042: testi IT definitivi, EN/ES dall'AI, slug, SEO della pagina, rifinitura) | F4 | codice | S-10 | [#46](https://github.com/Baldi00-C/SandraDiScipio/issues/46) | DA FARE |
 | T-11.1 | Progetti fatta | F4 | codice | T-10.2 | [#47](https://github.com/Baldi00-C/SandraDiScipio/issues/47) | DA FARE |
 | T-11.2 | Contatti fatta | F4 | codice | S-05 | [#48](https://github.com/Baldi00-C/SandraDiScipio/issues/48) | DA FARE |
