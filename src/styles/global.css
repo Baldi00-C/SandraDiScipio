@@ -222,9 +222,9 @@ html:not(.js) .quote-nav {
 /* Large project cards of the moodboard (D-115, D-121): on hover the rose
    veil lifts and the photo shows its own colours. The colour comes back
    first under the veil, then the veil lifts, so the photo never passes
-   through grey; on leaving, the veil returns first. Only from the tablet
-   size up with a pointer that can hover: on narrow screens the cards stay
-   still while the page scrolls under the pointer */
+   through grey; on leaving, the veil returns first. Only with a pointer
+   that can hover, at every width; the slow zoom only from the tablet size
+   up */
 .project-card-large .media-rose img {
   transition:
     filter 500ms var(--ease-editorial) 200ms,
@@ -234,7 +234,7 @@ html:not(.js) .quote-nav {
   transition: opacity 500ms var(--ease-editorial);
 }
 
-@media (min-width: 53.75rem) and (hover: hover) {
+@media (hover: hover) {
   .project-card-large:is(:hover, :focus-visible) .media-rose img {
     filter: none;
     transition:
