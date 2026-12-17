@@ -457,6 +457,8 @@ function createFlow(section: HTMLElement): Flow | null {
             if (control.value === value) control.checked = true;
           } else if (!(control instanceof HTMLInputElement && control.type === "file")) {
             control.value = value;
+            // The prefix menu shows its value beside it (D-124)
+            if (control instanceof HTMLSelectElement) control.dispatchEvent(new Event("change", { bubbles: true }));
           }
         });
       }

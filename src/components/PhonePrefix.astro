@@ -4,8 +4,10 @@
  * The country is already chosen: first from the language of the page, then,
  * in the browser, from where the visitor is (their language settings and
  * time zone, see src/lib/phone.ts); the visitor can change it.
+ * Closed, the menu shows only the prefix ("+39"); the open list names the
+ * countries, so that +1 or +39 shared by two countries stay clear.
  */
-import { defaultPhoneCountry, phoneCountryOptions } from "../lib/phone";
+import { defaultPhoneCountry, dialCode, phoneCountryOptions } from "../lib/phone";
 import { fieldClasses } from "./classes";
 import SelectChevron from "./SelectChevron.astro";
 
@@ -20,12 +22,12 @@ const { id, locale, label } = Astro.props;
 const preset = defaultPhoneCountry(locale);
 ---
 
-<div class:list={[fieldClasses.selectWrap, "w-36 shrink-0 tablet:w-44"]}>
+<div class:list={[fieldClasses.selectWrap, "w-24 shrink-0"]}>
   <select
     id={id}
     name="phonePrefix"
     aria-label={label}
-    class:list={[fieldClasses.control, fieldClasses.select]}
+    class:list={[fieldClasses.control, fieldClasses.select, "text-transparent"]}
     data-phone-prefix
     data-preset={preset}
   >
@@ -35,20 +37,34 @@ const preset = defaultPhoneCountry(locale);
       </option>
     ))}
   </select>
+  <span
+    class="type-control pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-text-primary"
+    aria-hidden="true"
+    data-prefix-display
+  >
+    +{dialCode(preset)}
+  </span>
   <SelectChevron />
 </div>
 
 <script>
-  import { guessPhoneCountry } from "../lib/phone";
+  import { dialCode, guessPhoneCountry } from "../lib/phone";
 
-  // Where the visitor is: only while the menu still shows the preset of the page
   document.querySelectorAll<HTMLSelectElement>("[data-phone-prefix]").forEach((select) => {
-    if (select.value !== select.dataset.preset) return;
-    const country = guessPhoneCountry(
-      navigator.languages,
-      Intl.DateTimeFormat().resolvedOptions().timeZone,
-      select.dataset.preset ?? ""
-    );
-    if (country) select.value = country;
+    const display = select.parentElement?.querySelector<HTMLElement>("[data-prefix-display]");
+    const show = () => {
+      if (display) display.textContent = `+${dialCode(select.value)}`;
+    };
+    // Where the visitor is: only while the menu still shows the preset of the page
+    if (select.value === select.dataset.preset) {
+      const country = guessPhoneCountry(
+        navigator.languages,
+        Intl.DateTimeFormat().resolvedOptions().timeZone,
+        select.dataset.preset ?? ""
+      );
+      if (country) select.value = country;
+    }
+    show();
+    select.addEventListener("change", show);
   });
 </script>
