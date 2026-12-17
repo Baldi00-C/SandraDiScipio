@@ -8,6 +8,7 @@
 import type { GetStaticPaths } from "astro";
 
 import ContactCta from "../../../components/ContactCta.astro";
+import Emphasis from "../../../components/Emphasis.astro";
 import ProjectCard from "../../../components/ProjectCard.astro";
 import { locales, pathFor, routes, useTranslations, type Locale } from "../../../i18n";
 import PageLayout from "../../../layouts/PageLayout.astro";
@@ -33,7 +34,7 @@ const projects = await getProjects(locale);
       {t("nav.projects")}
     </p>
     <h1 class="type-display-large" data-reveal style="--reveal-delay: 100ms">
-      {t("projects.heading")}
+      <Emphasis text={t("projects.heading")} />
     </h1>
     <p class="type-body-large max-w-[48.75rem]" data-reveal style="--reveal-delay: 200ms">
       {t("projects.lead")}

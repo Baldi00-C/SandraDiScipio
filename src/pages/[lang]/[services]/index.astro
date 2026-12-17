@@ -9,6 +9,7 @@ import type { GetStaticPaths } from "astro";
 
 import ContactCta from "../../../components/ContactCta.astro";
 import EditorialLink from "../../../components/EditorialLink.astro";
+import Emphasis from "../../../components/Emphasis.astro";
 import ServiceIcon from "../../../components/ServiceIcon.astro";
 import { quoteHref, services } from "../../../data/services";
 import { locales, pathFor, routes, useTranslations, type Locale } from "../../../i18n";
@@ -47,7 +48,9 @@ const items = services.map((service) => ({
       {t("services.heading")
         .split("\n")
         .map((line) => (
-          <span class="block">{line}</span>
+          <span class="block">
+            <Emphasis text={line} />
+          </span>
         ))}
     </h1>
     <p class="type-body max-w-[65rem]" data-reveal style="--reveal-delay: 200ms">
@@ -68,7 +71,7 @@ const items = services.map((service) => ({
           <p class="type-eyebrow text-text-label uppercase" data-reveal>
             {item.label}
           </p>
-          <h2 id={`service-${item.id}`} class="type-h2" data-reveal>
+          <h2 id={`service-${item.id}`} class="type-h2 font-semibold" data-reveal>
             {item.title}
           </h2>
           <p class="type-body" data-reveal>

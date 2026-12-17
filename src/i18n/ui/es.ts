@@ -8,7 +8,7 @@ export const es: UiDictionary = {
   "services.description":
     "Los servicios de Sandra Di Scipio: arquitectura y proyecto, interiorismo, reformas, amueblamiento y soluciones llave en mano.",
   "services.eyebrow": "Nuestros servicios",
-  "services.heading": "Damos forma a tus ideas,\nacompañándote en cada fase.",
+  "services.heading": "Damos forma a tus **ideas**,\nacompañándote en cada fase.",
   "services.lead":
     "Cada proyecto es diferente y merece un enfoque personalizado. Por eso ofrecemos distintas soluciones, desde una consulta puntual hasta la gestión completa de la obra.",
   "services.number": "Servicio",
@@ -60,12 +60,12 @@ export const es: UiDictionary = {
   "home.heroEyebrow": "Arquitectura · Interiorismo · Reformas",
   "home.heroLine1": "Diseñamos espacios,",
   "home.heroLine2": "creamos",
-  "home.heroLine3": "emociones.",
+  "home.heroLine3": "**emociones.**",
   "home.heroLead":
     "Damos forma a las ideas y las convertimos en espacios únicos, funcionales y llenos de personalidad.",
   "home.heroAlt": "Edificio rosa de líneas curvas contra el cielo claro",
   "home.introEyebrow": "Un servicio completo y personalizado",
-  "home.introTitle": "Cada espacio tiene una historia que contar",
+  "home.introTitle": "Cada espacio tiene una **historia** que contar",
   "home.introText1":
     "Desde la primera consulta y la medición de los espacios, pasando por el proyecto arquitectónico y de interiores y la dirección de obra, hasta la selección y el suministro de muebles, materiales y complementos.",
   "home.introText2":
@@ -75,7 +75,7 @@ export const es: UiDictionary = {
   "home.introAltDetail": "Sombras de hojas sobre una pared rosa con luz cálida",
   "home.introLink": "Descubre nuestros servicios",
   "home.contactEyebrow": "Contacto",
-  "home.contactTitle": "¿Tienes un proyecto\nen mente?\n¡Hablemos!",
+  "home.contactTitle": "¿Tienes un proyecto\nen mente?\n**¡Hablemos!**",
   "home.contactLead": "Todo gran proyecto nace de una primera idea y de una conversación.",
   "home.contactButton": "Escríbeme",
   "nav.language": "Idioma",
@@ -106,7 +106,7 @@ export const es: UiDictionary = {
   "footer.vatPending": "[pendiente]",
   "projects.description":
     "Proyectos de arquitectura e interiorismo de Sandra Di Scipio: trabajos profesionales y universitarios.",
-  "projects.heading": "Nuestros proyectos, nuestras historias.",
+  "projects.heading": "Nuestros proyectos, nuestras **historias**.",
   "projects.lead": "Una selección de trabajos que cuentan nuestra forma de proyectar y diseñar.",
   "projects.ctaTitle": "¿Tienes un proyecto en mente?",
   "projects.ctaText": "Todo gran proyecto nace de una primera idea y de una conversación.",
@@ -141,7 +141,7 @@ export const es: UiDictionary = {
   "viewer.hint": "Toca dos veces o separa los dedos para ampliar",
   "contactPage.description": "Contacto de Sandra Di Scipio, arquitecta e interiorista: WhatsApp, email y teléfono.",
   "contactPage.heading": "¿Tienes un proyecto en mente?",
-  "contactPage.headingSecond": "¡Hablemos!",
+  "contactPage.headingSecond": "**¡Hablemos!**",
   "contactPage.lead": "Todo gran proyecto nace de una primera idea y de una conversación.",
   "contactPage.text":
     "Tanto si piensas en una reforma integral, en un nuevo proyecto de interiores o simplemente en renovar tus espacios, estaré encantada de escuchar tus necesidades y acompañarte en la realización de tu proyecto.",

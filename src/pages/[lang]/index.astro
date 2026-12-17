@@ -15,6 +15,7 @@ import introDetailImage from "../../assets/home/intro-rose-leaf-shadows.jpg";
 import Button from "../../components/Button.astro";
 import Curtain from "../../components/Curtain.astro";
 import EditorialLink from "../../components/EditorialLink.astro";
+import Emphasis from "../../components/Emphasis.astro";
 import { contact, emailHref, phoneHref, whatsappHref } from "../../data/contact";
 import { locales, pathFor, useTranslations, type Locale } from "../../i18n";
 import PageLayout from "../../layouts/PageLayout.astro";
@@ -40,7 +41,7 @@ const lines = (text: string) => text.split("\n");
     class="relative isolate flex min-h-[38rem] items-center overflow-hidden text-text-inverse tablet:min-h-[51.5rem]"
     data-pointer-light
   >
-    <div class="hero-settle absolute inset-0 -z-10">
+    <div class="hero-settle media-rose absolute inset-0 -z-10">
       <Image
         src={heroImage}
         alt={t("home.heroAlt")}
@@ -51,17 +52,18 @@ const lines = (text: string) => text.split("\n");
         class="size-full object-cover"
       />
     </div>
-    <div class="absolute inset-0 -z-10 bg-ink/55"></div>
+    <!-- Rose veil (D-110): deep rose behind the text, lighter rose on the right -->
+    <div class="absolute inset-0 -z-10 bg-linear-to-r from-rose-deep/95 via-rose-deep/92 via-60% to-rose/40"></div>
     <!-- 09 / Pointer-following light (D-091): brightened copy of the photo + warm glow -->
     <div aria-hidden="true" class="absolute inset-0 -z-10">
-      <div class="hero-settle absolute inset-0">
+      <div class="hero-settle light-photo media-rose absolute inset-0">
         <Image
           src={heroImage}
           alt=""
           widths={[640, 1024, 1440, 1920]}
           sizes="100vw"
           loading="eager"
-          class="light-photo size-full object-cover"
+          class="size-full object-cover"
         />
       </div>
       <div class="light-glow"></div>
@@ -78,7 +80,9 @@ const lines = (text: string) => text.split("\n");
           <span style="--delay: 500ms">{t("home.heroLine2")}</span>
         </span>
         <span class="hero-line tablet:pl-[8.5%]">
-          <span style="--delay: 700ms">{t("home.heroLine3")}</span>
+          <span style="--delay: 700ms">
+            <Emphasis text={t("home.heroLine3")} />
+          </span>
         </span>
       </h1>
       <div class="flex max-w-[30rem] flex-col gap-10 tablet:ml-[16%]">
@@ -137,7 +141,7 @@ const lines = (text: string) => text.split("\n");
         {t("home.introEyebrow")}
       </p>
       <h2 id="home-intro" class="type-h1" data-reveal style="--reveal-delay: 100ms">
-        {t("home.introTitle")}
+        <Emphasis text={t("home.introTitle")} />
       </h2>
       <p class="type-body" data-reveal style="--reveal-delay: 200ms">
         {t("home.introText1")}
@@ -162,7 +166,9 @@ const lines = (text: string) => text.split("\n");
         <p class:list={[eyebrow, "text-text-label"]}>{t("home.contactEyebrow")}</p>
         <h2 id="home-contact" class="type-display-large">
           {lines(t("home.contactTitle")).map((line) => (
-            <span class="block">{line}</span>
+            <span class="block">
+              <Emphasis text={line} />
+            </span>
           ))}
         </h2>
         <p class="type-body max-w-[33rem]">{t("home.contactLead")}</p>

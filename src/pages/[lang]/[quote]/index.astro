@@ -13,6 +13,7 @@ import designImage from "../../../assets/services/architecture-sample.jpg";
 import turnkeyImage from "../../../assets/services/renovation-sample.jpg";
 import { buttonClasses } from "../../../components/classes";
 import Curtain from "../../../components/Curtain.astro";
+import Emphasis from "../../../components/Emphasis.astro";
 import QuoteFlow from "../../../components/quote/QuoteFlow.astro";
 import { locales, routes, useTranslations, type Locale } from "../../../i18n";
 import { quoteText } from "../../../i18n/quote";
@@ -45,7 +46,7 @@ const images = { turnkey: turnkeyImage, design: designImage };
           {text.choice.eyebrow}
         </p>
         <h1 class="type-display-large max-w-4xl" data-reveal style="--reveal-delay: 100ms">
-          {text.choice.heading}
+          <Emphasis text={text.choice.heading} />
         </h1>
         <p class="type-body-large max-w-[45rem] text-text-secondary" data-reveal style="--reveal-delay: 200ms">
           {text.choice.lead}

@@ -1,0 +1,15 @@
+---
+/**
+ * Renders a heading text with its key words in bold (D-110): light display
+ * weights with **marked** words in 700. See `src/lib/emphasis.ts`.
+ */
+import { emphasisParts } from "../lib/emphasis";
+
+interface Props {
+  text: string;
+}
+
+const parts = emphasisParts(Astro.props.text);
+---
+
+{parts.map((part) => (part.strong ? <strong class="font-bold">{part.text}</strong> : part.text))}

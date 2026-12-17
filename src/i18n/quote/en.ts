@@ -9,7 +9,7 @@ export const quoteEn: QuoteDictionary = {
   },
   choice: {
     eyebrow: "Quote",
-    heading: "Your project starts here.",
+    heading: "Your **project** starts here.",
     lead: "Thinking of a renovation or wishing to refresh your rooms? Choose the path that suits you and answer a few questions about the property, the works and your taste: I will prepare a tailor-made proposal for you.",
     pathLabel: "Path",
     start: "Start this path",

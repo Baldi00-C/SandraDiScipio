@@ -12,7 +12,7 @@ export const quoteIt = {
   },
   choice: {
     eyebrow: "Preventivatore",
-    heading: "Il tuo progetto inizia da qui.",
+    heading: "Il tuo **progetto** inizia da qui.",
     lead: "Hai un’idea di ristrutturazione o desideri rinnovare i tuoi ambienti? Scegli il percorso più adatto e rispondi a poche domande sull’immobile, sugli interventi e sui tuoi gusti: preparerò una proposta su misura per te.",
     pathLabel: "Percorso",
     start: "Inizia il percorso",
