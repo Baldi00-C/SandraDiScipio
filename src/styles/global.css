@@ -94,6 +94,11 @@
   }
 }
 
+/* The header stays fixed at the top (D-119): anchors land below it */
+html {
+  scroll-padding-top: var(--spacing-header);
+}
+
 @layer components {
   /* Mobile language dropdown (D-063): opens under the header, aligned right */
   .language-panel {
@@ -214,18 +219,66 @@ html:not(.js) .quote-nav {
   }
 }
 
-/* Large project cards of the moodboard (D-115): on hover the rose veil lifts
-   and the photo shows its own colours, with a slow zoom */
-.project-card-large .media-rose img,
-.project-card-large .media-rose::after {
+/* Large project cards of the moodboard (D-115, D-121): on hover the rose
+   veil lifts and the photo shows its own colours. The colour comes back
+   first under the veil, then the veil lifts, so the photo never passes
+   through grey; on leaving, the veil returns first. Only with a pointer
+   that can hover, at every width; the slow zoom only from the tablet size
+   up */
+.project-card-large .media-rose img {
   transition:
-    filter 700ms var(--ease-editorial),
-    opacity 700ms var(--ease-editorial),
+    filter 500ms var(--ease-editorial) 200ms,
     transform var(--duration-reveal) var(--ease-editorial);
 }
-.project-card-large:is(:hover, :focus-visible) .media-rose img {
-  filter: none;
+.project-card-large .media-rose::after {
+  transition: opacity 500ms var(--ease-editorial);
 }
-.project-card-large:is(:hover, :focus-visible) .media-rose::after {
-  opacity: 0;
+
+@media (hover: hover) {
+  .project-card-large:is(:hover, :focus-visible) .media-rose img {
+    filter: none;
+    transition:
+      filter 500ms var(--ease-editorial),
+      transform var(--duration-reveal) var(--ease-editorial);
+  }
+  .project-card-large:is(:hover, :focus-visible) .media-rose::after {
+    opacity: 0;
+    transition: opacity 500ms var(--ease-editorial) 200ms;
+  }
+}
+
+/* Projects moodboard (D-120): rows of three cards with width weights (--g).
+   On hover the card grows to 2.1 times its weight and the others in the row
+   make room, 600 ms; the other cards dim a little. Only with a pointer that
+   can hover, from the tablet size up; on mobile the cards stack */
+@media (min-width: 53.75rem) {
+  .moodboard-item {
+    flex: var(--g) 1 0;
+    transition:
+      flex-grow 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 400ms var(--ease-editorial);
+  }
+}
+
+@media (min-width: 53.75rem) and (hover: hover) {
+  .moodboard-row:hover .moodboard-item:hover {
+    flex-grow: calc(var(--g) * 2.1);
+  }
+
+  .moodboard:hover .moodboard-item:not(:hover) {
+    filter: saturate(0.75) brightness(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moodboard-item {
+    transition: none;
+  }
+}
+
+/* Outlined letters: a line of a large heading drawn only by its contour (D-117) */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 0.025em currentColor;
+  -webkit-text-stroke-color: var(--color-ink);
 }

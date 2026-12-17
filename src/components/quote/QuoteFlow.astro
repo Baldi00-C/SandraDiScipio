@@ -109,7 +109,7 @@ const scriptText = {
                 field.kind === "moodboard" ? (
                   <Moodboard text={text} idPrefix={path} />
                 ) : field.kind === "contact" ? (
-                  <ContactFields text={text} idPrefix={path} />
+                  <ContactFields text={text} idPrefix={path} locale={locale} />
                 ) : field.kind === "files" ? (
                   <FileUpload
                     name={field.name}

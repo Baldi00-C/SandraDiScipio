@@ -6,7 +6,7 @@ import { locales } from "../i18n/config";
 import {
   galleryRows,
   mediaAspect,
-  moodboardTile,
+  moodboardRows,
   nextProject,
   parseProjectId,
   projectDetails,
@@ -156,14 +156,19 @@ describe("projects collection files", () => {
   });
 });
 
-describe("moodboardTile", () => {
-  it("makes the first and the fourth of every six cards large", () => {
-    const sizes = Array.from({ length: 8 }, (_, index) => moodboardTile(index).size);
-    expect(sizes).toEqual(["large", "small", "small", "large", "small", "small", "large", "small"]);
+describe("moodboardRows", () => {
+  it("splits the cards into rows of three", () => {
+    const rows = moodboardRows([1, 2, 3, 4, 5, 6, 7]);
+    expect(rows.map((row) => row.map(({ item }) => item))).toEqual([[1, 2, 3], [4, 5, 6], [7]]);
   });
 
-  it("puts the second large card on the right", () => {
-    expect(moodboardTile(3).className).toContain("tablet:col-start-2");
-    expect(moodboardTile(0).className).not.toContain("col-start");
+  it("alternates large and small widths from row to row", () => {
+    const rows = moodboardRows([1, 2, 3, 4, 5, 6]);
+    expect(rows[0].map(({ weight }) => weight)).toEqual([1.6, 1, 1.25]);
+    expect(rows[1].map(({ weight }) => weight)).toEqual([1, 1.35, 1.7]);
+  });
+
+  it("returns no rows without cards", () => {
+    expect(moodboardRows([])).toEqual([]);
   });
 });

@@ -1,6 +1,6 @@
 ---
 /**
- * Home (T-09.3, Figma `01 · Home`, D-090, D-109): hero, introduction with
+ * Home (T-09.3, Figma `01 · Home`, D-090, D-109, D-117, D-118): hero, introduction with
  * the links to services and quote, contacts. Featured projects and services
  * removed with Sandra's corrections (T-15.4). Hero and introduction use
  * abstract free photos in the rose of the logo from Unsplash, approved by
@@ -9,10 +9,10 @@
 import type { GetStaticPaths } from "astro";
 import { Image } from "astro:assets";
 
-import heroImage from "../../assets/home/hero-pink-curves.jpg";
+import heroImage from "../../assets/home/hero-rose-curves.jpg";
 import introMainImage from "../../assets/home/intro-pink-plaster.jpg";
 import introDetailImage from "../../assets/home/intro-rose-leaf-shadows.jpg";
-import Button from "../../components/Button.astro";
+import ContactForm from "../../components/ContactForm.astro";
 import Curtain from "../../components/Curtain.astro";
 import EditorialLink from "../../components/EditorialLink.astro";
 import Emphasis from "../../components/Emphasis.astro";
@@ -33,67 +33,92 @@ const quickContacts = [
 ];
 const eyebrow = "type-eyebrow uppercase";
 const lines = (text: string) => text.split("\n");
+// Hero title (D-118): the last word of the first line is set very large
+const heroLine1 = t("home.heroLine1");
+const heroSplit = heroLine1.lastIndexOf(" ");
+const heroLead = heroLine1.slice(0, heroSplit);
+const heroBig = heroLine1.slice(heroSplit + 1);
 ---
 
 <PageLayout title={t("home.title")} description={t("home.description")} locale={locale} route="home">
-  <!-- Hero -->
-  <section
-    class="relative isolate flex min-h-[38rem] items-center overflow-hidden text-text-inverse tablet:min-h-[51.5rem]"
-    style="--emphasis-color: var(--color-blush)"
-    data-pointer-light
-  >
-    <div class="hero-settle media-rose absolute inset-0 -z-10">
-      <Image
-        src={heroImage}
-        alt={t("home.heroAlt")}
-        widths={[640, 1024, 1440, 1920]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="size-full object-cover"
-      />
-    </div>
-    <!-- Rose veil (D-110): deep rose behind the text, lighter rose on the right -->
-    <div class="absolute inset-0 -z-10 bg-linear-to-r from-rose-deep/95 via-rose-deep/92 via-60% to-rose/40"></div>
-    <!-- 09 / Pointer-following light (D-091): brightened copy of the photo + warm glow -->
-    <div aria-hidden="true" class="absolute inset-0 -z-10">
-      <div class="hero-settle light-photo media-rose absolute inset-0">
-        <Image
-          src={heroImage}
-          alt=""
-          widths={[640, 1024, 1440, 1920]}
-          sizes="100vw"
-          loading="eager"
-          class="size-full object-cover"
-        />
+  <!-- Hero (D-118): Swiss layout over the whole photo, which fades to white
+       behind the text. With a fine pointer the light opens the fade and
+       shows the photo in full. -->
+  <section class="relative isolate overflow-hidden" data-pointer-light>
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute inset-x-0 bottom-0 aspect-[4/3] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_35%)] tablet:inset-0 tablet:aspect-auto tablet:[mask-image:none]">
+        <div class="hero-settle absolute inset-0">
+          <Image
+            src={heroImage}
+            alt={t("home.heroAlt")}
+            widths={[640, 1024, 1440, 1920, 2400]}
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="size-full object-cover object-[70%_50%]"
+          />
+        </div>
       </div>
-      <div class="light-glow"></div>
+      <!-- Fade to white: on narrow screens the whole photo sits under the text and its top fades out (mask, so no seam); on larger screens it fills the opening and fades from the left -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-x-0 bottom-0 aspect-[4/3] tablet:inset-0 tablet:aspect-auto bg-linear-to-b from-paper/0 via-paper/40 via-35% to-paper/0 to-70% tablet:bg-linear-to-r tablet:from-paper tablet:from-25% tablet:via-paper/75 tablet:via-50% tablet:to-paper/0 tablet:to-75%"
+      ></div>
+      <!-- Pointer light: the same photo, unfaded, seen through a round mask -->
+      <div aria-hidden="true" class="hero-reveal absolute inset-0">
+        <div class="absolute inset-x-0 bottom-0 aspect-[4/3] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_35%)] tablet:inset-0 tablet:aspect-auto tablet:[mask-image:none]">
+          <div class="hero-settle absolute inset-0">
+            <Image
+              src={heroImage}
+              alt=""
+              widths={[640, 1024, 1440, 1920, 2400]}
+              sizes="100vw"
+              loading="eager"
+              class="size-full object-cover object-[70%_50%]"
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        aria-hidden="true"
+        class="absolute right-0 bottom-0 hidden h-[30%] w-[18%] bg-rose mix-blend-multiply tablet:block"
+      ></div>
     </div>
-    <div class="container-site flex flex-col gap-8 py-16 tablet:py-24">
-      <p class:list={[eyebrow, "hero-fade"]} style="--delay: 150ms">
-        {t("home.heroEyebrow")}
-      </p>
-      <h1 class="type-h1 uppercase tablet:type-display-hero">
-        <span class="hero-line">
-          <span style="--delay: 300ms">{t("home.heroLine1")}</span>
+    <div class="container-site relative flex flex-col gap-8 pt-10 pb-[calc(75vw-10rem)] tablet:min-h-[51.5rem] tablet:pt-16 tablet:pb-16">
+      <div class="hero-fade flex items-center justify-between gap-6 border-b border-ink pb-3" style="--delay: 150ms">
+        <p class={eyebrow}>{t("home.heroEyebrow")}</p>
+        <span aria-hidden="true" class="type-eyebrow hidden tablet:block">
+          01
         </span>
-        <span class="hero-line tablet:pl-[16%]">
-          <span style="--delay: 500ms">{t("home.heroLine2")}</span>
+      </div>
+
+      <h1 class="relative flex flex-col">
+        <span class="hero-line type-h2 font-normal!">
+          <span style="--delay: 300ms">{heroLead}</span>
         </span>
-        <span class="hero-line tablet:pl-[8.5%]">
-          <span style="--delay: 700ms">
+        <span class="hero-line text-[clamp(4rem,12vw,13rem)] leading-[0.9] font-bold tracking-[-0.05em] uppercase">
+          <span style="--delay: 450ms">{heroBig}</span>
+        </span>
+        <span class="hero-line type-h2 mt-4 font-normal!">
+          <span style="--delay: 600ms">{t("home.heroLine2")}</span>
+        </span>
+        <span class="hero-line text-[clamp(3rem,6.5vw,6rem)] leading-none tracking-[-0.03em]">
+          <span style="--delay: 750ms">
             <Emphasis text={t("home.heroLine3")} />
           </span>
         </span>
       </h1>
-      <div class="flex max-w-[30rem] flex-col gap-10 tablet:ml-[16%]">
-        <p class="type-body-large hero-fade" style="--delay: 1100ms">
+
+      <div class="relative flex max-w-[22rem] flex-col gap-8 tablet:mt-auto">
+        <p class="type-body hero-fade" style="--delay: 1100ms">
           {t("home.heroLead")}
         </p>
+      </div>
+      <div class="relative border-t border-ink pt-4 tablet:w-[calc(100%-22%)]">
         <a
           style="--delay: 1300ms"
           href={pathFor("quote", locale)}
-          class="hero-fade type-link inline-flex items-center gap-3 self-start border-b border-white pt-3 pb-2 uppercase transition-colors duration-fast ease-editorial hover:border-blush hover:text-blush"
+          class="hero-fade type-link inline-flex items-center gap-3 uppercase transition-colors duration-fast ease-editorial hover:text-rose-deep"
         >
           {t("cta.quote")}{" "}
           <span aria-hidden="true" class="motion-arrow">
@@ -160,10 +185,11 @@ const lines = (text: string) => text.split("\n");
     </div>
   </section>
 
-  <!-- Contacts (D-090: links instead of the form until T-05.3) -->
+  <!-- Contacts (Figma `01 · Home`, D-122): title, lead and direct contacts
+       on the left, the contact form on the right -->
   <section aria-labelledby="home-contact" class="bg-background-subtle py-section">
     <div class="container-site grid gap-12 tablet:grid-cols-12 tablet:gap-gutter">
-      <div class="flex flex-col gap-8 tablet:col-span-6" data-reveal>
+      <div class="flex flex-col gap-8 tablet:col-span-5" data-reveal>
         <p class:list={[eyebrow, "text-text-label"]}>{t("home.contactEyebrow")}</p>
         <h2 id="home-contact" class="type-display-large">
           {lines(t("home.contactTitle")).map((line) => (
@@ -173,34 +199,23 @@ const lines = (text: string) => text.split("\n");
           ))}
         </h2>
         <p class="type-body max-w-[33rem]">{t("home.contactLead")}</p>
-      </div>
-      <div
-        class="flex flex-col justify-center gap-8 tablet:col-span-5 tablet:col-start-8"
-        data-reveal
-        style="--reveal-delay: 100ms"
-      >
-        <ul class="flex flex-col border-t border-border-default">
+        <ul class="flex flex-col gap-2">
           {quickContacts.map(({ label, href, external }) => (
-            <li class="border-b border-border-default">
+            <li>
               <a
                 href={href}
-                class="type-h3 flex min-h-16 items-center justify-between gap-4 py-4 transition-colors duration-fast ease-editorial hover:text-action-hover"
+                class="link-underline type-body text-text-secondary"
                 {...(external ? { target: "_blank", rel: "noopener" } : {})}
               >
-                <span>
-                  {label}
-                  {external && <span class="sr-only"> ({newTab})</span>}
-                </span>
-                <span aria-hidden="true" class="type-link">
-                  →
-                </span>
+                {label}
+                {external && <span class="sr-only"> ({newTab})</span>}
               </a>
             </li>
           ))}
         </ul>
-        <Button href={pathFor("contact", locale)} block>
-          {t("home.contactButton")}
-        </Button>
+      </div>
+      <div class="tablet:col-span-6 tablet:col-start-7" data-reveal style="--reveal-delay: 100ms">
+        <ContactForm locale={locale} id="home-contact-form" />
       </div>
     </div>
   </section>

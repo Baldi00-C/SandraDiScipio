@@ -1,0 +1,252 @@
+---
+/**
+ * Contact form (D-069, D-122, D-123). Short (Home, Figma `01 · Home`): name,
+ * email, message, the privacy consent and "Richiedi una consulenza". Full
+ * (Contact page, Figma `07 · Contatti`, D-074, D-075): in a box with its
+ * title, it adds the optional phone and the subject, where "Altro" asks to
+ * specify it, and "Invia la richiesta"; errors are summed up above the
+ * button. The phone has its country prefix at its side (D-124). Labels always visible, help under each field, replaced by the
+ * error. Sending: see src/lib/contact-form.ts.
+ */
+import { contact } from "../data/contact";
+import { pathFor, useTranslations, type Locale } from "../i18n";
+import type { UiKey } from "../i18n/ui/it";
+import { contactSubjects, type ContactSubject } from "../lib/contact-form";
+import { buttonClasses, fieldClasses } from "./classes";
+import PhonePrefix from "./PhonePrefix.astro";
+import SelectChevron from "./SelectChevron.astro";
+
+interface Props {
+  locale: Locale;
+  id: string;
+  /** Full form of the Contact page. */
+  full?: boolean;
+}
+
+const { locale, id, full = false } = Astro.props;
+const t = useTranslations(locale);
+const [privacyBefore, privacyAfter] = t("contactForm.privacy").split("{link}");
+const subjectLabels: Record<ContactSubject, UiKey> = {
+  renovation: "contactForm.subjectRenovation",
+  interior: "contactForm.subjectInterior",
+  architecture: "contactForm.subjectArchitecture",
+  other: "contactForm.subjectOtherOption",
+};
+const textFields: {
+  name: string;
+  type: "text" | "email" | "tel";
+  autocomplete: "name" | "email" | "tel";
+  label: string;
+  placeholder: string;
+  help: string;
+  error: string;
+  required: boolean;
+}[] = [
+  {
+    name: "name",
+    type: "text",
+    autocomplete: "name",
+    label: t("contactForm.name"),
+    placeholder: t("contactForm.namePlaceholder"),
+    help: t("contactForm.nameHelp"),
+    error: t("contactForm.nameError"),
+    required: true,
+  },
+  {
+    name: "email",
+    type: "email",
+    autocomplete: "email",
+    label: t("contactForm.email"),
+    placeholder: t("contactForm.emailPlaceholder"),
+    help: t("contactForm.emailHelp"),
+    error: t("contactForm.emailError"),
+    required: true,
+  },
+  ...(full
+    ? [
+        {
+          name: "phone",
+          type: "tel",
+          autocomplete: "tel",
+          label: t("contactForm.phone"),
+          placeholder: t("contactForm.phonePlaceholder"),
+          help: t("contactForm.phoneHelp"),
+          error: t("contactForm.phoneError"),
+          required: false,
+        } as const,
+      ]
+    : []),
+];
+---
+
+<form
+  class:list={["flex flex-col gap-6", full && "border border-border-default bg-surface-default p-6 tablet:p-10"]}
+  novalidate
+  aria-labelledby={full ? `${id}-title` : undefined}
+  data-contact-form
+  data-full={full ? "" : undefined}
+  data-to={contact.email}
+  data-subject={t("contactForm.mailSubject")}
+  data-sending={t("contactForm.sending")}
+  data-sent={t("contactForm.sent")}
+  data-failed={t("contactForm.failed").replace("{email}", contact.email)}
+  data-mail-opened={t("contactForm.mailOpened")}
+  data-error-one={t("contactForm.errorCountOne")}
+  data-error-many={t("contactForm.errorCountMany")}
+>
+  {full && (
+    <div class="flex flex-col gap-2">
+      <h2 id={`${id}-title`} class="type-h2">
+        {t("contactForm.title")}
+      </h2>
+      <p class="type-body text-text-secondary">{t("contactForm.lead")}</p>
+    </div>
+  )}
+
+  {textFields.map((field) => (
+    <div class={fieldClasses.root} data-field={field.name}>
+      <label for={`${id}-${field.name}`} class={fieldClasses.label}>
+        {field.label}
+      </label>
+      <div class="flex gap-2">
+        {field.type === "tel" && (
+          <PhonePrefix id={`${id}-phonePrefix`} locale={locale} label={t("contactForm.phonePrefix")} />
+        )}
+        <input
+          id={`${id}-${field.name}`}
+          name={field.name}
+          type={field.type}
+          autocomplete={field.type === "tel" ? "tel-national" : field.autocomplete}
+          placeholder={field.placeholder}
+          maxlength={200}
+          required={field.required}
+          aria-describedby={`${id}-${field.name}-help`}
+          class:list={[fieldClasses.control, "min-w-0"]}
+        />
+      </div>
+      <p id={`${id}-${field.name}-help`} class={fieldClasses.help} data-help>
+        {field.help}
+      </p>
+      {field.error && (
+        <p id={`${id}-${field.name}-error`} class={fieldClasses.error} data-error hidden>
+          {field.error}
+        </p>
+      )}
+    </div>
+  ))}
+
+  {full && (
+    <>
+      <div class={fieldClasses.root} data-field="subject">
+        <label for={`${id}-subject`} class={fieldClasses.label}>
+          {t("contactForm.subject")}
+        </label>
+        <div class={fieldClasses.selectWrap}>
+          <select
+            id={`${id}-subject`}
+            name="subject"
+            required
+            aria-describedby={`${id}-subject-help`}
+            class:list={[fieldClasses.control, fieldClasses.select]}
+            data-subject-select
+          >
+            <option value="" selected disabled>
+              {t("contactForm.subjectPlaceholder")}
+            </option>
+            {contactSubjects.map((subject) => (
+              <option value={subject}>{t(subjectLabels[subject])}</option>
+            ))}
+          </select>
+          <SelectChevron />
+        </div>
+        <p id={`${id}-subject-help`} class={fieldClasses.help} data-help>
+          {t("contactForm.subjectHelp")}
+        </p>
+        <p id={`${id}-subject-error`} class={fieldClasses.error} data-error hidden>
+          {t("contactForm.subjectError")}
+        </p>
+      </div>
+      <div class={fieldClasses.root} data-field="subjectOther" data-subject-other hidden>
+        <label for={`${id}-subjectOther`} class={fieldClasses.label}>
+          {t("contactForm.subjectOther")}
+        </label>
+        <input
+          id={`${id}-subjectOther`}
+          name="subjectOther"
+          type="text"
+          maxlength={200}
+          placeholder={t("contactForm.subjectOtherPlaceholder")}
+          aria-describedby={`${id}-subjectOther-help`}
+          class={fieldClasses.control}
+        />
+        <p id={`${id}-subjectOther-help`} class={fieldClasses.help} data-help>
+          {t("contactForm.subjectOtherHelp")}
+        </p>
+        <p id={`${id}-subjectOther-error`} class={fieldClasses.error} data-error hidden>
+          {t("contactForm.subjectOtherError")}
+        </p>
+      </div>
+    </>
+  )}
+
+  <div class={fieldClasses.root} data-field="message">
+    <label for={`${id}-message`} class={fieldClasses.label}>
+      {t("contactForm.message")}
+    </label>
+    <textarea
+      id={`${id}-message`}
+      name="message"
+      rows="5"
+      maxlength={4000}
+      required
+      placeholder={t("contactForm.messagePlaceholder")}
+      aria-describedby={`${id}-message-help`}
+      class={fieldClasses.textarea}
+    ></textarea>
+    <p id={`${id}-message-help`} class={fieldClasses.help} data-help>
+      {t("contactForm.messageHelp")}
+    </p>
+    <p id={`${id}-message-error`} class={fieldClasses.error} data-error hidden>
+      {t("contactForm.messageError")}
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-2" data-field="privacy">
+    <label class="type-body-small flex cursor-pointer items-start gap-3">
+      <input
+        type="checkbox"
+        name="privacy"
+        value="accepted"
+        required
+        class="mt-0.5 size-5 shrink-0 accent-action-default"
+      />
+      <span>
+        {privacyBefore}
+        <a href={pathFor("privacy", locale)} class="underline underline-offset-2 hover:text-action-hover">
+          {t("contactForm.privacyLink")}
+        </a>
+        {privacyAfter}
+      </span>
+    </label>
+    <p id={`${id}-privacy-error`} class={fieldClasses.error} data-error hidden>
+      {t("contactForm.privacyError")}
+    </p>
+  </div>
+
+  <div class="flex flex-col items-stretch gap-4 tablet:items-start">
+    <div class="border-l-2 border-feedback-error pl-4" role="alert" data-error-summary hidden>
+      <p class="type-control text-feedback-error">{t("contactForm.errorTitle")}</p>
+      <p class="type-body-small" data-error-count></p>
+    </div>
+    <button type="submit" class={buttonClasses("primary")} data-submit>
+      {full ? t("contactForm.send") : t("contactForm.submit")}
+    </button>
+    <p class="type-body-small text-text-secondary" role="status" aria-live="polite" data-status></p>
+  </div>
+</form>
+
+<script>
+  import { initContactForms } from "../scripts/contact-form";
+
+  initContactForms();
+</script>

@@ -58,6 +58,7 @@ Verifica la [roadmap](../07-roadmap.md) e il codice corrente prima di iniziare: 
 | Playwright, axe e link rotti | Previsti in T-03.6; non presenti nella CI attuale |
 | Content collection dei progetti | Fatta (T-04.2, T-10.2): 3 progetti professionali del POC e 3 del Workshop MID in IT, EN, ES (D-084, D-104) |
 | Preventivatore | Fatto in bozza (T-08.3 → T-08.6, D-103): l'invio non spedisce nulla finché `PUBLIC_QUOTE_ENDPOINT` non è impostato (T-05.3) e la pagina lo dice al visitatore |
+| Form contatti | Fatto nella Home (corto, D-122) e nella pagina Contatti (completo, con telefono e oggetto, D-123): `src/components/ContactForm.astro`, controlli in `src/lib/contact-form.ts`, comportamento in `src/scripts/contact-form.ts`. Finché `PUBLIC_CONTACT_ENDPOINT` non è impostato (T-05.3) apre il programma di posta del visitatore con il messaggio già scritto |
 | Form Contatti e invio email V.0 | Ancora da sviluppare; la presenza di implementazioni nel POC non le rende disponibili nel nuovo sito |
 
 La scelta futura della lingua segue: scelta ricordata → browser supportato → inglese; gli URL con prefisso restano nella lingua richiesta (D-046). La V.0 userà Cloudflare, Resend e Turnstile secondo [lo stack deciso](../06-stack-tecnologico.md). Non dedurre configurazioni o credenziali attive da queste scelte.

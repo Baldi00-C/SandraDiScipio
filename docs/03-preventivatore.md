@@ -73,7 +73,7 @@ Scopo: raccogliere i dati di un intervento completo, dal progetto alla realizzaz
 | | 11* | Entro quando vorresti finire? | Entro 6 mesi, 6–12 mesi, oltre, nessuna fretta |
 | 4 · Tu e il progetto | 12 | Vuoi aggiungere altro? | Testo libero |
 | | 13 | Allegati | Planimetria, foto dello stato attuale, ispirazioni (D-015) |
-| | 14* | I tuoi dati | Nome*, email*, telefono, contatto preferito* (email, telefono, WhatsApp); telefono obbligatorio se il contatto preferito è telefono o WhatsApp |
+| | 14* | I tuoi dati | Nome*, email*, telefono, contatto preferito* (email, telefono, WhatsApp); telefono obbligatorio se il contatto preferito è telefono o WhatsApp, sempre con il prefisso del paese scelto a lato (D-124) |
 | | 15* | Privacy | Consenso al trattamento dei dati |
 | Riepilogo | — | Scheda completa, ogni voce modificabile | — |
 
