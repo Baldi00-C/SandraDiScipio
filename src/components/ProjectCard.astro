@@ -4,6 +4,7 @@
  * H3 title and one line of details. The whole card is one link.
  * Hover: the photo zooms 4 % and the title turns rose-deep, underlined.
  * Without an image it shows the blush placeholder of the Figma card.
+ * Photos get the rose of the logo, plans stay black and white (D-107).
  */
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
@@ -17,14 +18,16 @@ interface Props {
   details: string;
   image?: ImageMetadata;
   alt?: string;
+  /** Plan or drawing: black and white instead of the rose of the logo (D-107). */
+  drawing?: boolean;
 }
 
-const { href, title, details, image, alt = "" } = Astro.props;
+const { href, title, details, image, alt = "", drawing = false } = Astro.props;
 const Tag = href ? "a" : "div";
 ---
 
 <Tag href={href} class={classes.root}>
-  <div class={classes.media} data-curtain>
+  <div class:list={[classes.media, image && (drawing ? "media-plan" : "media-rose")]} data-curtain>
     {image && (
       <Image
         src={image}

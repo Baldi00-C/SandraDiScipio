@@ -23,7 +23,7 @@ export function buttonClasses(kind: ButtonKind = "primary", size: ButtonSize = "
 /** Project card (D-068): 3:4 photo, zoom 4 % and rose-deep title on hover. */
 export const projectCardClasses = {
   root: "group flex flex-col",
-  media: "aspect-3/4 overflow-hidden bg-background-subtle",
+  media: "relative aspect-3/4 overflow-hidden bg-background-subtle",
   image: "size-full object-cover transition-transform duration-base ease-editorial group-hover:scale-104",
   text: "flex flex-col gap-1 pt-4",
   title:

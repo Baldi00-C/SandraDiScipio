@@ -23,7 +23,7 @@ import SectionHeading from "../../../components/SectionHeading.astro";
 import { locales, pathFor, routes, useTranslations } from "../../../i18n";
 import PageLayout from "../../../layouts/PageLayout.astro";
 import { getProjects, type LocalizedProject } from "../../../lib/project-entries";
-import { nextProject, projectTitle, sectionNumber } from "../../../lib/projects";
+import { isDrawing, nextProject, projectTitle, sectionNumber } from "../../../lib/projects";
 
 export const getStaticPaths = (async () => {
   const paths = await Promise.all(
@@ -201,13 +201,15 @@ const nextImage = next && (next.entry.data.thumbnail ?? next.entry.data.cover);
         data-reveal
       >
         {nextImage && (
-          <Image
-            src={nextImage.src}
-            alt=""
-            widths={[200, 400]}
-            sizes="(min-width: 53.75rem) 180px, 96px"
-            class="aspect-3/4 w-24 shrink-0 object-cover tablet:w-45"
-          />
+          <span class:list={["relative block shrink-0", isDrawing(nextImage.kind) ? "media-plan" : "media-rose"]}>
+            <Image
+              src={nextImage.src}
+              alt=""
+              widths={[200, 400]}
+              sizes="(min-width: 53.75rem) 180px, 96px"
+              class="aspect-3/4 w-24 object-cover tablet:w-45"
+            />
+          </span>
         )}
         <span class="flex flex-col gap-2">
           <span class="type-eyebrow text-text-label uppercase">{t("project.next")}</span>

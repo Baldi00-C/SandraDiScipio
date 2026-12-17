@@ -12,7 +12,6 @@ export const es: UiDictionary = {
   "services.lead":
     "Cada proyecto es diferente y merece un enfoque personalizado. Por eso ofrecemos distintas soluciones, desde una consulta puntual hasta la gestión completa de la obra.",
   "services.number": "Servicio",
-  "services.sampleImage": "Imagen de ejemplo",
   "services.quoteTurnkey": "Pide un presupuesto · Llave en mano",
   "services.quoteDesign": "Pide un presupuesto · Solo proyecto",
   "services.closing": "Un único interlocutor, un proyecto coordinado, un resultado pensado a tu medida.",
@@ -24,39 +23,33 @@ export const es: UiDictionary = {
     "Desde la idea inicial hasta el desarrollo del proyecto, estudiamos soluciones arquitectónicas pensadas para valorizar cada ambiente.",
   "services.s1Items":
     "Asesoramiento proyectual\nMedición y análisis de los espacios\nDistribución y optimización de los ambientes\nPlanos y documentación gráfica\nProyecto arquitectónico y de interiores\nModelado y visualización 3D",
-  "services.s1Alt": "Estudio con escritorio de madera, estantes y lámpara (imagen de ejemplo)",
   "services.s2Title": "Interiorismo",
   "services.s2Text":
     "Diseñamos ambientes que reflejan el estilo y la personalidad de quienes los viven, mediante una cuidadosa selección de materiales, colores, acabados e iluminación.",
   "services.s2Items":
-    "Concepto y moodboard\nEstudio de estilos y paletas cromáticas\nSelección de materiales y revestimientos\nDiseño de muebles a medida\nEstudio de la iluminación\nSelección de complementos y accesorios",
-  "services.s2Alt": "Hornacina en arco con un jarrón de cerámica (imagen de ejemplo)",
+    "Concepto y moodboard\nEstudio de estilos y paletas cromáticas\nSelección de materiales y revestimientos\nDiseño de muebles a medida\nSelección de complementos y accesorios",
   "services.s3Title": "Reformas",
   "services.s3Text":
     "Acompañamos la transformación de los ambientes, coordinando las distintas fases de la obra para garantizar coherencia entre proyecto, plazos y resultado final.",
   "services.s3Items":
-    "Estudio preliminar de la intervención\nDesarrollo del proyecto de reforma\nMediciones y análisis de costes\nSelección de materiales y proveedores\nCoordinación de los trabajos y de los gremios\nAsistencia y supervisión durante la ejecución",
-  "services.s3Alt": "Salón con sofá curvo y puertas en arco (imagen de ejemplo)",
+    "Estudio preliminar de la intervención\nDesarrollo del proyecto de reforma\nSelección de materiales y proveedores\nCoordinación de los trabajos y de los gremios\nAsistencia y supervisión durante la ejecución",
   "services.s4Title": "Amueblamiento y soluciones llave en mano",
   "services.s4Text":
-    "Damos continuidad al proyecto con la selección y el suministro de muebles, colaborando con marcas y empresas especializadas en mobiliario y diseño.",
+    "Damos continuidad a proyectos ya existentes o por desarrollar, mediante la selección y el suministro de muebles, colaborando con marcas y empresas especializadas en mobiliario y diseño.",
   "services.s4Items":
     "Asesoramiento en la elección del mobiliario\nSelección de marcas y proveedores\nPropuestas de mobiliario personalizadas\nBúsqueda y suministro de muebles y complementos\nCoordinación de entregas y montaje\nGestión integral del proyecto hasta su finalización",
-  "services.s4Alt": "Dormitorio con arco de obra y textiles claros (imagen de ejemplo)",
   "about.description":
     "Sandra Di Scipio, arquitecta e interiorista: formada en Caracas y en el Politecnico di Milano; proyectos, reformas y mobiliario.",
   "about.role": "Arquitecta | Interiorista",
   "about.photoAlt": "Retrato de Sandra Di Scipio sentada en el escritorio de su estudio",
   "about.text1":
-    "La pasión por la arquitectura y el diseño de interiores nace del deseo de transformar los espacios en lugares capaces de expresar identidad, emociones y personalidad.",
+    "Mi pasión por la arquitectura y el diseño de interiores se traduce en el diseño de espacios personalizados, donde estética, funcionalidad e identidad se encuentran.",
   "about.text2":
-    "Me licencié en Arquitectura en Caracas, Venezuela, en 2016, y después obtuve una especialización en Diseño de Interiores en el Politecnico di Milano en 2018.",
+    "Me licencié en Arquitectura en Caracas, Venezuela, en 2016, y obtuve una especialización en Diseño de Interiores en el Politecnico di Milano en 2018.",
   "about.text3":
-    "Mi trayectoria profesional me ha permitido desarrollar competencias en el diseño, en la reforma de espacios y en el asesoramiento para la selección de muebles y complementos, colaborando también con importantes marcas del sector del mobiliario de alta gama.",
+    "He adquirido experiencia en estudios de arquitectura en Caracas y Milán y he colaborado con prestigiosas marcas italianas de mobiliario de alta gama, desarrollando competencias en el diseño, la reforma y el asesoramiento en mobiliario.",
   "about.text4":
-    "Creo que cada proyecto debe nacer de la escucha de las necesidades del cliente y desarrollarse mediante soluciones personalizadas, capaces de unir belleza, confort y funcionalidad.",
-  "about.text5":
-    "Mi objetivo es acompañar a cada cliente en un recorrido creativo y proyectual, transformando sus ideas en espacios concretos, armoniosos y atemporales.",
+    "Cada proyecto nace de la escucha de las necesidades del cliente y toma forma mediante soluciones cuidadas en los detalles, capaces de transformar cada ambiente en un espacio único, armonioso y atemporal.",
   "about.studiesLabel": "Formación",
   "about.study1": "Arquitectura\nCaracas, Venezuela",
   "about.study2": "Diseño de Interiores\nPolitecnico di Milano",

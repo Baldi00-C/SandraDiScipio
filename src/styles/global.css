@@ -3,13 +3,14 @@
  * Imported by the base Astro layout and by Storybook (.storybook/preview.ts).
  */
 
-/* Self-hosted fonts, no external CDN (D-032). Weights used by the Figma text styles */
-@import "@fontsource/cormorant-garamond/400.css";
-@import "@fontsource/cormorant-garamond/500.css";
-@import "@fontsource/cormorant-garamond/700.css";
-@import "@fontsource/gothic-a1/400.css";
-@import "@fontsource/gothic-a1/500.css";
-@import "@fontsource/gothic-a1/600.css";
+/* Self-hosted font, no external CDN (D-032): Plus Jakarta Sans, the typeface
+   of the name in the logo (D-105). Latin subset only (IT, EN, ES, D-057).
+   Weights used by the text styles: 200 and 300 headings, 400-600 text */
+@import "@fontsource/plus-jakarta-sans/latin-200.css";
+@import "@fontsource/plus-jakarta-sans/latin-300.css";
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
 
 @import "tailwindcss";
 @import "./tokens.css";
@@ -61,6 +62,35 @@
 
   &[aria-current="page"] {
     text-decoration-line: underline;
+  }
+}
+
+/* Uniform look of project photos and renders (D-107): black and white with
+   a veil of the rose of the logo (blend mode "color" = rose duotone). Put it on
+   the box around the image; the box must be positioned. */
+@utility media-rose {
+  isolation: isolate;
+
+  & img {
+    filter: grayscale(1);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0; /* above the image, under the curtain and the labels */
+    background-color: var(--color-rose);
+    mix-blend-mode: color;
+    opacity: 0.6; /* a veil: rose-grey, never a strong pink */
+    pointer-events: none;
+  }
+}
+
+/* Plans and drawings in black and white (D-107) */
+@utility media-plan {
+  & img {
+    filter: grayscale(1);
   }
 }
 

@@ -2,7 +2,8 @@
 /**
  * Image of the project page with caption (Figma `Figure`). The whole image
  * opens the full-screen viewer (D-073) and shows the small "open" mark at the
- * top right. Drawings (plans, concept boards) are shown whole on white.
+ * top right. Drawings (plans, concept boards) are shown whole on white, in
+ * black and white; photos and renders get the rose of the logo (D-107).
  * `tag` = PRIMA / DOPO label at the top left (D-072).
  * `natural` keeps the image proportions instead of the grid box (moodboard, D-104).
  */
@@ -44,7 +45,7 @@ const full = await getImage({ src: image.src, width: Math.min(image.src.width, 2
     class:list={[
       "group relative block w-full cursor-zoom-in overflow-hidden",
       !natural && mediaAspect(image.kind, span),
-      drawing ? "border border-border-default bg-surface-default" : "bg-background-subtle",
+      drawing ? "media-plan border border-border-default bg-surface-default" : "media-rose bg-background-subtle",
     ]}
   >
     <Image
@@ -56,10 +57,10 @@ const full = await getImage({ src: image.src, width: Math.min(image.src.width, 2
       class:list={[natural ? "h-auto w-full" : "size-full", drawing ? "object-contain" : "object-cover"]}
     />
     <Curtain />
-    {tag && <span class="type-eyebrow absolute top-3 left-3 bg-surface-default px-2 py-1 uppercase">{tag}</span>}
+    {tag && <span class="type-eyebrow absolute top-3 left-3 z-2 bg-surface-default px-2 py-1 uppercase">{tag}</span>}
     <span
       aria-hidden="true"
-      class="absolute top-3 right-3 grid size-8 place-items-center bg-surface-default/92 text-text-primary transition-colors duration-fast group-hover:text-action-hover"
+      class="absolute top-3 right-3 z-2 grid size-8 place-items-center bg-surface-default/92 text-text-primary transition-colors duration-fast group-hover:text-action-hover"
     >
       <svg viewBox="0 0 16 16" fill="none" class="size-4">
         <path

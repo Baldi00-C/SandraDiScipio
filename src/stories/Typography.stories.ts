@@ -36,7 +36,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Headings in Cormorant Garamond, body text in Gothic A1, both self-hosted. Each Figma text style is a `type-*` utility (family, size, line height, letter spacing, weight).",
+          "One self-hosted font, Plus Jakarta Sans, the typeface of the name in the logo (D-105): thin headings, regular body text. Each Figma text style is a `type-*` utility (family, size, line height, letter spacing, weight).",
       },
     },
   },
@@ -52,13 +52,13 @@ export const Families: Story = {
       <div class="grid gap-12 tablet:grid-cols-2">
         <section>
           <p class="type-eyebrow text-text-secondary">FONT/DISPLAY · <code>font-display</code></p>
-          <p class="mt-4 font-display text-[4rem] leading-none">Cormorant Garamond</p>
+          <p class="mt-4 font-display text-[4rem] leading-none font-extralight">Plus Jakarta Sans</p>
           <p class="type-body-small mt-4 text-text-secondary">A refined serif for expressive titles. Weights: 400, 500, 700.</p>
           <p class="mt-4 font-display text-2xl">Aa Bb Cc Dd Ee Ff Gg 0123456789 àèéìòù</p>
         </section>
         <section>
           <p class="type-eyebrow text-text-secondary">FONT/BODY · <code>font-body</code></p>
-          <p class="mt-4 font-body text-[3rem] leading-none">Gothic A1</p>
+          <p class="mt-4 font-body text-[3rem] leading-none">Plus Jakarta Sans</p>
           <p class="type-body-small mt-4 text-text-secondary">A clear sans-serif for everything that helps people act. Weights: 400, 500, 600.</p>
           <p class="mt-4 font-body text-xl">Aa Bb Cc Dd Ee Ff Gg 0123456789 àèéìòù</p>
         </section>
