@@ -103,7 +103,6 @@ export const en: UiDictionary = {
   "contactForm.phonePlaceholder": "333 123 4567",
   "contactForm.phoneHelp": "If you would rather be called back.",
   "contactForm.phonePrefix": "Country prefix",
-  "contactForm.phonePrefixPlaceholder": "Prefix",
   "contactForm.phoneError": "Error: choose the country prefix and write a number of at least 6 digits.",
   "contactForm.subject": "Subject",
   "contactForm.subjectPlaceholder": "Choose the type of request",

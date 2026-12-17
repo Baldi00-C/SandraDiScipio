@@ -104,7 +104,6 @@ export const es: UiDictionary = {
   "contactForm.phonePlaceholder": "612 345 678",
   "contactForm.phoneHelp": "Si prefieres que te llame por teléfono.",
   "contactForm.phonePrefix": "Prefijo del país",
-  "contactForm.phonePrefixPlaceholder": "Prefijo",
   "contactForm.phoneError": "Error: elige el prefijo del país y escribe un número de al menos 6 cifras.",
   "contactForm.subject": "Asunto",
   "contactForm.subjectPlaceholder": "Elige el tipo de solicitud",

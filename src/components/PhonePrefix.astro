@@ -1,34 +1,54 @@
 ---
 /**
- * Country prefix of a phone number (D-124): a menu at the side of the number,
- * with no country chosen at first, so the visitor has to pick one.
+ * Country prefix of a phone number (D-124): a menu at the side of the number.
+ * The country is already chosen: first from the language of the page, then,
+ * in the browser, from where the visitor is (their language settings and
+ * time zone, see src/lib/phone.ts); the visitor can change it.
  */
-import { phoneCountryOptions } from "../lib/phone";
+import { defaultPhoneCountry, phoneCountryOptions } from "../lib/phone";
 import { fieldClasses } from "./classes";
+import SelectChevron from "./SelectChevron.astro";
 
 interface Props {
   id: string;
   locale: string;
   /** Accessible name of the menu, e.g. "Prefisso del paese". */
   label: string;
-  /** First, empty choice, e.g. "Prefisso". */
-  placeholder: string;
 }
 
-const { id, locale, label, placeholder } = Astro.props;
+const { id, locale, label } = Astro.props;
+const preset = defaultPhoneCountry(locale);
 ---
 
-<select
-  id={id}
-  name="phonePrefix"
-  aria-label={label}
-  class:list={[fieldClasses.control, "w-32! shrink-0 cursor-pointer px-3 tablet:w-40!"]}
-  data-phone-prefix
->
-  <option value="" selected disabled>
-    {placeholder}
-  </option>
-  {phoneCountryOptions(locale).map(({ value, label: country }) => (
-    <option value={value}>{country}</option>
-  ))}
-</select>
+<div class:list={[fieldClasses.selectWrap, "w-36 shrink-0 tablet:w-44"]}>
+  <select
+    id={id}
+    name="phonePrefix"
+    aria-label={label}
+    class:list={[fieldClasses.control, fieldClasses.select]}
+    data-phone-prefix
+    data-preset={preset}
+  >
+    {phoneCountryOptions(locale).map(({ value, label: country }) => (
+      <option value={value} selected={value === preset}>
+        {country}
+      </option>
+    ))}
+  </select>
+  <SelectChevron />
+</div>
+
+<script>
+  import { guessPhoneCountry } from "../lib/phone";
+
+  // Where the visitor is: only while the menu still shows the preset of the page
+  document.querySelectorAll<HTMLSelectElement>("[data-phone-prefix]").forEach((select) => {
+    if (select.value !== select.dataset.preset) return;
+    const country = guessPhoneCountry(
+      navigator.languages,
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+      select.dataset.preset ?? ""
+    );
+    if (country) select.value = country;
+  });
+</script>

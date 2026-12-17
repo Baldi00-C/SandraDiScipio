@@ -275,7 +275,6 @@ export const quoteIt = {
     phoneOptional: "Telefono (facoltativo)",
     phonePlaceholder: "333 123 4567",
     phonePrefix: "Prefisso del paese",
-    phonePrefixPlaceholder: "Prefisso",
     phoneHelp: "Obbligatorio se preferisci telefono o WhatsApp.",
     preferred: "Come preferisci essere ricontattato?",
     privacy: "Ho letto l’{link} e acconsento al trattamento dei dati.",

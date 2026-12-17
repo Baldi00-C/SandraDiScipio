@@ -105,7 +105,6 @@ export const it = {
   "contactForm.phonePlaceholder": "333 123 4567",
   "contactForm.phoneHelp": "Se preferisci essere ricontattato al telefono.",
   "contactForm.phonePrefix": "Prefisso del paese",
-  "contactForm.phonePrefixPlaceholder": "Prefisso",
   "contactForm.phoneError": "Errore: scegli il prefisso del paese e scrivi un numero di almeno 6 cifre.",
   "contactForm.subject": "Oggetto",
   "contactForm.subjectPlaceholder": "Scegli il tipo di richiesta",

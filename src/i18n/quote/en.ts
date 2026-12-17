@@ -264,7 +264,6 @@ export const quoteEn: QuoteDictionary = {
     phoneOptional: "Phone (optional)",
     phonePlaceholder: "333 123 4567",
     phonePrefix: "Country prefix",
-    phonePrefixPlaceholder: "Prefix",
     phoneHelp: "Required if you prefer phone or WhatsApp.",
     preferred: "How would you like me to contact you?",
     privacy: "I have read the {link} and consent to the processing of my data.",

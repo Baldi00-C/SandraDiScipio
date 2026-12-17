@@ -80,6 +80,10 @@ export const fieldClasses = {
     "type-control min-h-34 w-full resize-y rounded-square border border-border-default bg-surface-default px-4 py-3 text-text-primary transition-colors duration-fast ease-editorial placeholder:text-text-secondary focus-visible:border-focus-ring focus-visible:shadow-[inset_0_0_0_1px_var(--color-focus-ring)] focus-visible:outline-none aria-invalid:border-feedback-error",
   help: "type-caption text-text-secondary",
   error: "type-caption text-feedback-error",
+  /** Menu: same box and text inset as the text fields, its own chevron 16 px from the right. */
+  selectWrap: "relative",
+  select: "cursor-pointer appearance-none truncate pr-10",
+  selectIcon: "pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-text-primary",
 };
 
 /**

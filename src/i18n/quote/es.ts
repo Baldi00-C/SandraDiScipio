@@ -269,7 +269,6 @@ export const quoteEs: QuoteDictionary = {
     phoneOptional: "Teléfono (opcional)",
     phonePlaceholder: "612 345 678",
     phonePrefix: "Prefijo del país",
-    phonePrefixPlaceholder: "Prefijo",
     phoneHelp: "Obligatorio si prefieres teléfono o WhatsApp.",
     preferred: "¿Cómo prefieres que te contacte?",
     privacy: "He leído la {link} y doy mi consentimiento al tratamiento de los datos.",

@@ -14,6 +14,7 @@ import type { UiKey } from "../i18n/ui/it";
 import { contactSubjects, type ContactSubject } from "../lib/contact-form";
 import { buttonClasses, fieldClasses } from "./classes";
 import PhonePrefix from "./PhonePrefix.astro";
+import SelectChevron from "./SelectChevron.astro";
 
 interface Props {
   locale: Locale;
@@ -109,12 +110,7 @@ const textFields: {
       </label>
       <div class="flex gap-2">
         {field.type === "tel" && (
-          <PhonePrefix
-            id={`${id}-phonePrefix`}
-            locale={locale}
-            label={t("contactForm.phonePrefix")}
-            placeholder={t("contactForm.phonePrefixPlaceholder")}
-          />
+          <PhonePrefix id={`${id}-phonePrefix`} locale={locale} label={t("contactForm.phonePrefix")} />
         )}
         <input
           id={`${id}-${field.name}`}
@@ -145,21 +141,24 @@ const textFields: {
         <label for={`${id}-subject`} class={fieldClasses.label}>
           {t("contactForm.subject")}
         </label>
-        <select
-          id={`${id}-subject`}
-          name="subject"
-          required
-          aria-describedby={`${id}-subject-help`}
-          class:list={[fieldClasses.control, "cursor-pointer"]}
-          data-subject-select
-        >
-          <option value="" selected disabled>
-            {t("contactForm.subjectPlaceholder")}
-          </option>
-          {contactSubjects.map((subject) => (
-            <option value={subject}>{t(subjectLabels[subject])}</option>
-          ))}
-        </select>
+        <div class={fieldClasses.selectWrap}>
+          <select
+            id={`${id}-subject`}
+            name="subject"
+            required
+            aria-describedby={`${id}-subject-help`}
+            class:list={[fieldClasses.control, fieldClasses.select]}
+            data-subject-select
+          >
+            <option value="" selected disabled>
+              {t("contactForm.subjectPlaceholder")}
+            </option>
+            {contactSubjects.map((subject) => (
+              <option value={subject}>{t(subjectLabels[subject])}</option>
+            ))}
+          </select>
+          <SelectChevron />
+        </div>
         <p id={`${id}-subject-help`} class={fieldClasses.help} data-help>
           {t("contactForm.subjectHelp")}
         </p>

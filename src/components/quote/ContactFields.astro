@@ -81,12 +81,7 @@ const inputs: {
       </label>
       <div class="flex gap-2 tablet:max-w-md">
         {input.name === "phone" && (
-          <PhonePrefix
-            id={`${id}-phonePrefix`}
-            locale={locale}
-            label={text.contact.phonePrefix}
-            placeholder={text.contact.phonePrefixPlaceholder}
-          />
+          <PhonePrefix id={`${id}-phonePrefix`} locale={locale} label={text.contact.phonePrefix} />
         )}
         <input
           id={`${id}-${input.name}`}
