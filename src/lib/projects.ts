@@ -120,14 +120,24 @@ export function mediaAspect(kind: ProjectImageKind, span: 4 | 6 | 8 | 12): strin
   return span === 4 ? "aspect-7/8 tablet:aspect-[377/584]" : "aspect-7/8";
 }
 
+/** Width weights of the moodboard rows (D-120), repeated in this order. */
+const moodboardWeights = [
+  [1.6, 1, 1.25],
+  [1, 1.35, 1.7],
+  [1.25, 1.7, 1],
+] as const;
+
 /**
- * Size of a card in the moodboard of the projects list (D-115): in every
- * group of six, the first and the fourth are large (two columns by two rows
- * on desktop), the fourth placed on the right, so large and small alternate.
+ * Rows of the moodboard of the projects list (D-120): three cards per row,
+ * each with a width weight, so large and small alternate. On hover the card
+ * grows and the others in its row make room. A last row with fewer cards
+ * keeps the first weights of its pattern.
  */
-export function moodboardTile(index: number): { size: "large" | "small"; className: string } {
-  const position = index % 6;
-  if (position === 0) return { size: "large", className: "tablet:col-span-2 tablet:row-span-2" };
-  if (position === 3) return { size: "large", className: "tablet:col-span-2 tablet:col-start-2 tablet:row-span-2" };
-  return { size: "small", className: "" };
+export function moodboardRows<T>(items: readonly T[]): { item: T; weight: number }[][] {
+  const rows: { item: T; weight: number }[][] = [];
+  for (let start = 0; start < items.length; start += 3) {
+    const weights = moodboardWeights[rows.length % moodboardWeights.length];
+    rows.push(items.slice(start, start + 3).map((item, index) => ({ item, weight: weights[index] })));
+  }
+  return rows;
 }

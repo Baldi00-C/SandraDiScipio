@@ -235,6 +235,35 @@ html:not(.js) .quote-nav {
   opacity: 0;
 }
 
+/* Projects moodboard (D-120): rows of three cards with width weights (--g).
+   On hover the card grows to 2.1 times its weight and the others in the row
+   make room, 600 ms; the other cards dim a little. Only with a pointer that
+   can hover, from the tablet size up; on mobile the cards stack */
+@media (min-width: 53.75rem) {
+  .moodboard-item {
+    flex: var(--g) 1 0;
+    transition:
+      flex-grow 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 400ms var(--ease-editorial);
+  }
+}
+
+@media (min-width: 53.75rem) and (hover: hover) {
+  .moodboard-row:hover .moodboard-item:hover {
+    flex-grow: calc(var(--g) * 2.1);
+  }
+
+  .moodboard:hover .moodboard-item:not(:hover) {
+    filter: saturate(0.75) brightness(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moodboard-item {
+    transition: none;
+  }
+}
+
 /* Outlined letters: a line of a large heading drawn only by its contour (D-117) */
 @utility text-outline {
   color: transparent;
