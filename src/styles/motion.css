@@ -12,11 +12,8 @@
   --ease-curtain: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-/* Curtain strips and the pointer light are decoration only: hidden unless
-   they can animate */
-.curtain,
-.light-photo,
-.light-glow {
+/* Curtain strips are decoration only: hidden unless they can animate */
+.curtain {
   display: none;
 }
 
@@ -116,42 +113,36 @@
   }
 }
 
-/* 09 / Pointer-following light: a brightened copy of the photo seen through a
-   ~300 px round mask and a ~380 px warm glow follow the pointer; 700 ms fade.
-   Only for a fine pointer that can hover */
+/* 09 / Pointer light that reveals (D-118): in the Home circle the photo sits
+   under a light veil; a ~340 px round light follows the pointer and shows
+   the photo as it is; 700 ms fade. Only for a fine pointer that can hover:
+   elsewhere the photo is shown without the veil */
+.hero-veil,
+.hero-reveal {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  html.js .light-photo,
-  html.js .light-glow {
-    position: absolute;
-    inset: 0;
+  html.js .hero-veil {
+    display: block;
+    background-color: rgb(252 247 247 / 0.82);
+    pointer-events: none;
+  }
+
+  html.js .hero-reveal {
     display: block;
     pointer-events: none;
     opacity: 0;
     transition: opacity 700ms var(--ease-editorial);
-  }
-
-  html.js .light-photo {
-    filter: brightness(1.35) saturate(1.05);
     mask-image: radial-gradient(
-      circle 150px at var(--lx, 50%) var(--ly, 50%),
+      circle 170px at var(--lx, 50%) var(--ly, 50%),
       #000 0%,
-      rgb(0 0 0 / 0.6) 45%,
+      rgb(0 0 0 / 0.85) 50%,
       transparent 100%
     );
   }
 
-  html.js .light-glow {
-    background: radial-gradient(
-      circle 190px at var(--lx, 50%) var(--ly, 50%),
-      rgb(255 222 190 / 0.22),
-      rgb(186 132 132 / 0.08) 55%,
-      transparent 100%
-    );
-    mix-blend-mode: screen;
-  }
-
-  html.js .light-on .light-photo,
-  html.js .light-on .light-glow {
+  html.js .light-on .hero-reveal {
     opacity: 1;
   }
 }

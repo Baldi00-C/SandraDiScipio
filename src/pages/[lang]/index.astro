@@ -1,6 +1,6 @@
 ---
 /**
- * Home (T-09.3, Figma `01 · Home`, D-090, D-109, D-117): hero, introduction with
+ * Home (T-09.3, Figma `01 · Home`, D-090, D-109, D-117, D-118): hero, introduction with
  * the links to services and quote, contacts. Featured projects and services
  * removed with Sandra's corrections (T-15.4). Hero and introduction use
  * abstract free photos in the rose of the logo from Unsplash, approved by
@@ -33,68 +33,84 @@ const quickContacts = [
 ];
 const eyebrow = "type-eyebrow uppercase";
 const lines = (text: string) => text.split("\n");
+// Hero title (D-118): the last word of the first line is set very large
+const heroLine1 = t("home.heroLine1");
+const heroSplit = heroLine1.lastIndexOf(" ");
+const heroLead = heroLine1.slice(0, heroSplit);
+const heroBig = heroLine1.slice(heroSplit + 1);
 ---
 
 <PageLayout title={t("home.title")} description={t("home.description")} locale={locale} route="home">
-  <!-- Hero -->
-  <section
-    class="relative isolate flex min-h-[38rem] items-center overflow-hidden text-text-primary tablet:min-h-[51.5rem]"
-    data-pointer-light
-  >
-    <div class="hero-settle absolute inset-0 -z-10">
-      <Image
-        src={heroImage}
-        alt={t("home.heroAlt")}
-        widths={[640, 1024, 1440, 1920]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="size-full object-cover"
-      />
-    </div>
-    <!-- Light wash behind the text (D-117): the photo keeps its own colours, sky turned rose -->
-    <div class="absolute inset-0 -z-10 bg-linear-to-r from-paper/55 via-paper/25 via-45% to-transparent to-70%"></div>
-    <!-- 09 / Pointer-following light (D-091): brightened copy of the photo + warm glow -->
-    <div aria-hidden="true" class="absolute inset-0 -z-10">
-      <div class="hero-settle light-photo absolute inset-0">
-        <Image
-          src={heroImage}
-          alt=""
-          widths={[640, 1024, 1440, 1920]}
-          sizes="100vw"
-          loading="eager"
-          class="size-full object-cover"
-        />
+  <!-- Hero (D-118): Swiss layout, the photo in a circle. With a fine pointer
+       the photo sits under a light veil and the pointer light reveals it. -->
+  <section class="relative isolate overflow-hidden">
+    <div class="container-site relative flex min-h-[38rem] flex-col gap-8 py-10 tablet:min-h-[51.5rem] tablet:py-16">
+      <div class="hero-fade flex items-center justify-between gap-6 border-b border-ink pb-3" style="--delay: 150ms">
+        <p class={eyebrow}>{t("home.heroEyebrow")}</p>
+        <span aria-hidden="true" class="type-eyebrow hidden tablet:block">
+          01
+        </span>
       </div>
-      <div class="light-glow"></div>
-    </div>
-    <div class="container-site flex flex-col gap-8 py-16 tablet:py-24">
-      <p class:list={[eyebrow, "hero-fade"]} style="--delay: 150ms">
-        {t("home.heroEyebrow")}
-      </p>
-      <h1 class="type-h1 uppercase tablet:type-display-hero">
-        <span class="hero-line">
-          <span style="--delay: 300ms">{t("home.heroLine1")}</span>
+
+      <!-- Photo in a circle, with the rose block over its edge -->
+      <div class="relative order-2 aspect-square w-[82%] self-end tablet:absolute tablet:top-1/2 tablet:right-0 tablet:order-none tablet:w-[min(48%,42rem)] tablet:-translate-y-1/2">
+        <div class="hero-circle relative size-full overflow-hidden rounded-full" data-pointer-light>
+          <div class="hero-settle absolute inset-0">
+            <Image
+              src={heroImage}
+              alt={t("home.heroAlt")}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 53.75rem) 48vw, 82vw"
+              loading="eager"
+              fetchpriority="high"
+              class="size-full object-cover object-[60%_50%]"
+            />
+          </div>
+          <div aria-hidden="true" class="hero-veil absolute inset-0"></div>
+          <div aria-hidden="true" class="hero-reveal absolute inset-0">
+            <Image
+              src={heroImage}
+              alt=""
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 53.75rem) 48vw, 82vw"
+              loading="eager"
+              class="size-full object-cover object-[60%_50%]"
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        aria-hidden="true"
+        class="absolute right-0 bottom-0 hidden h-[37%] w-[22%] bg-rose mix-blend-multiply tablet:block"
+      ></div>
+
+      <h1 class="relative order-1 flex flex-col tablet:order-none">
+        <span class="hero-line type-h2 font-normal!">
+          <span style="--delay: 300ms">{heroLead}</span>
         </span>
-        <span class="hero-line tablet:pl-[16%]">
-          <span class="text-outline" style="--delay: 500ms">
-            {t("home.heroLine2")}
-          </span>
+        <span class="hero-line text-[clamp(4rem,12vw,13rem)] leading-[0.9] font-bold tracking-[-0.05em] uppercase">
+          <span style="--delay: 450ms">{heroBig}</span>
         </span>
-        <span class="hero-line tablet:pl-[8.5%]">
-          <span style="--delay: 700ms">
+        <span class="hero-line type-h2 mt-4 font-normal!">
+          <span style="--delay: 600ms">{t("home.heroLine2")}</span>
+        </span>
+        <span class="hero-line text-[clamp(3rem,6.5vw,6rem)] leading-none tracking-[-0.03em]">
+          <span style="--delay: 750ms">
             <Emphasis text={t("home.heroLine3")} />
           </span>
         </span>
       </h1>
-      <div class="flex max-w-[30rem] flex-col gap-10 tablet:ml-[16%]">
-        <p class="type-body-large hero-fade" style="--delay: 1100ms">
+
+      <div class="relative order-3 mt-auto flex max-w-[22rem] flex-col gap-8 tablet:order-none">
+        <p class="type-body hero-fade" style="--delay: 1100ms">
           {t("home.heroLead")}
         </p>
+      </div>
+      <div class="relative order-4 border-t border-ink pt-4 tablet:order-none tablet:w-[calc(100%-24%)]">
         <a
           style="--delay: 1300ms"
           href={pathFor("quote", locale)}
-          class="hero-fade type-link inline-flex items-center gap-3 self-start border-b border-ink pt-3 pb-2 uppercase transition-colors duration-fast ease-editorial hover:border-rose-deep hover:text-rose-deep"
+          class="hero-fade type-link inline-flex items-center gap-3 uppercase transition-colors duration-fast ease-editorial hover:text-rose-deep"
         >
           {t("cta.quote")}{" "}
           <span aria-hidden="true" class="motion-arrow">

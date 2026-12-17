@@ -30,8 +30,8 @@ if (reduced || hidden || !("IntersectionObserver" in window)) {
 }
 
 /**
- * 09 / Pointer-following light over `[data-pointer-light]` (Home hero): the
- * light follows the pointer with 12 % interpolation per frame and fades out
+ * 09 / Pointer-following light over `[data-pointer-light]` (Home hero circle,
+ * D-118: it reveals the photo under the light veil): the light follows the pointer with 12 % interpolation per frame and fades out
  * when the pointer leaves. Fine hovering pointers only.
  */
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
