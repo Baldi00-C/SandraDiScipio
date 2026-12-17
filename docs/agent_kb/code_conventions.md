@@ -39,7 +39,7 @@ Usa la configurazione strict di Astro e le regole di [ESLint](../../eslint.confi
 ## Multilingua (D-025, D-046, D-051)
 
 - Testi dell'interfaccia in `src/i18n/ui/<lingua>.ts`, con le stesse chiavi in tutte le lingue.
-- Parole chiave in grassetto nei titoli: nel testo del dizionario si segnano con `**parola**` e si mostrano con `src/components/Emphasis.astro` (D-110); usare il segno nelle stesse parole in IT, EN ed ES.
+- Parole chiave dei titoli in corsivo grassetto rosa: nel testo del dizionario si segnano con `**parola**` e si mostrano con `src/components/Emphasis.astro` (classe `emphasis`, D-110, D-111); su fondo scuro impostare `--emphasis-color`; usare il segno nelle stesse parole in IT, EN ed ES.
 - Eccezione: i testi del preventivatore, molti e annidati per domanda, sono in `src/i18n/quote/<lingua>.ts` con il tipo `QuoteDictionary` che impone le stesse chiavi (D-103).
 - Slug in `src/i18n/routes.ts`; costruisci i link interni delle pagine con `pathFor()`.
 - Prefisso anche per l'inglese e barra finale negli URL. Canonical e hreflang assoluti dalla configurazione `SITE_URL`.

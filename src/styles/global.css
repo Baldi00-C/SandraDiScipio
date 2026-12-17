@@ -6,12 +6,11 @@
 /* Self-hosted font, no external CDN (D-032): Plus Jakarta Sans, the typeface
    of the name in the logo (D-105). Latin subset only (IT, EN, ES, D-057).
    Weights used by the text styles: 200 and 300 headings, 400-600 text */
-@import "@fontsource/plus-jakarta-sans/latin-200.css";
-@import "@fontsource/plus-jakarta-sans/latin-300.css";
 @import "@fontsource/plus-jakarta-sans/latin-400.css";
 @import "@fontsource/plus-jakarta-sans/latin-500.css";
 @import "@fontsource/plus-jakarta-sans/latin-600.css";
 @import "@fontsource/plus-jakarta-sans/latin-700.css";
+@import "@fontsource/plus-jakarta-sans/latin-700-italic.css";
 
 @import "tailwindcss";
 @import "./tokens.css";
@@ -192,4 +191,12 @@ html:not(.js) .quote-nav {
   html[data-quote-path]:has(.quote-bar:not([hidden])) .whatsapp-float {
     bottom: 5.5rem;
   }
+}
+
+/* Key words of a heading (D-111): bold italic in the deep rose of the logo.
+   A dark section sets --emphasis-color to a light rose */
+@utility emphasis {
+  font-weight: 700;
+  font-style: italic;
+  color: var(--emphasis-color, var(--color-rose-deep));
 }

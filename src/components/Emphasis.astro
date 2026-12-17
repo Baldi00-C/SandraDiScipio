@@ -1,7 +1,7 @@
 ---
 /**
- * Renders a heading text with its key words in bold (D-110): light display
- * weights with **marked** words in 700. See `src/lib/emphasis.ts`.
+ * Renders a heading text with its **marked** key words in bold italic rose
+ * (D-110, D-111). See `src/lib/emphasis.ts`.
  */
 import { emphasisParts } from "../lib/emphasis";
 
@@ -12,4 +12,4 @@ interface Props {
 const parts = emphasisParts(Astro.props.text);
 ---
 
-{parts.map((part) => (part.strong ? <strong class="font-bold">{part.text}</strong> : part.text))}
+{parts.map((part) => (part.strong ? <strong class="emphasis">{part.text}</strong> : part.text))}
