@@ -1,0 +1,133 @@
+---
+/**
+ * Contact form (Figma `01 · Home`, D-069, D-122): name, email, message, the
+ * privacy consent and "Richiedi una consulenza". Labels always visible, help
+ * under each field, replaced by the error. Sending: see src/lib/contact-form.ts.
+ */
+import { contact } from "../data/contact";
+import { pathFor, useTranslations, type Locale } from "../i18n";
+import { buttonClasses, fieldClasses } from "./classes";
+
+interface Props {
+  locale: Locale;
+  id: string;
+}
+
+const { locale, id } = Astro.props;
+const t = useTranslations(locale);
+const [privacyBefore, privacyAfter] = t("contactForm.privacy").split("{link}");
+const fields = [
+  {
+    name: "name",
+    type: "text",
+    autocomplete: "name",
+    label: t("contactForm.name"),
+    placeholder: t("contactForm.namePlaceholder"),
+    help: t("contactForm.nameHelp"),
+    error: t("contactForm.nameError"),
+  },
+  {
+    name: "email",
+    type: "email",
+    autocomplete: "email",
+    label: t("contactForm.email"),
+    placeholder: t("contactForm.emailPlaceholder"),
+    help: t("contactForm.emailHelp"),
+    error: t("contactForm.emailError"),
+  },
+] as const;
+---
+
+<form
+  class="flex flex-col gap-6"
+  novalidate
+  data-contact-form
+  data-to={contact.email}
+  data-subject={t("contactForm.mailSubject")}
+  data-sending={t("contactForm.sending")}
+  data-sent={t("contactForm.sent")}
+  data-failed={t("contactForm.failed").replace("{email}", contact.email)}
+  data-mail-opened={t("contactForm.mailOpened")}
+>
+  {fields.map((field) => (
+    <div class={fieldClasses.root} data-field={field.name}>
+      <label for={`${id}-${field.name}`} class={fieldClasses.label}>
+        {field.label}
+      </label>
+      <input
+        id={`${id}-${field.name}`}
+        name={field.name}
+        type={field.type}
+        autocomplete={field.autocomplete}
+        placeholder={field.placeholder}
+        maxlength={200}
+        required
+        aria-describedby={`${id}-${field.name}-help`}
+        class={fieldClasses.control}
+      />
+      <p id={`${id}-${field.name}-help`} class={fieldClasses.help} data-help>
+        {field.help}
+      </p>
+      <p id={`${id}-${field.name}-error`} class={fieldClasses.error} data-error hidden>
+        {field.error}
+      </p>
+    </div>
+  ))}
+
+  <div class={fieldClasses.root} data-field="message">
+    <label for={`${id}-message`} class={fieldClasses.label}>
+      {t("contactForm.message")}
+    </label>
+    <textarea
+      id={`${id}-message`}
+      name="message"
+      rows="5"
+      maxlength={4000}
+      required
+      placeholder={t("contactForm.messagePlaceholder")}
+      aria-describedby={`${id}-message-help`}
+      class={fieldClasses.textarea}
+    ></textarea>
+    <p id={`${id}-message-help`} class={fieldClasses.help} data-help>
+      {t("contactForm.messageHelp")}
+    </p>
+    <p id={`${id}-message-error`} class={fieldClasses.error} data-error hidden>
+      {t("contactForm.messageError")}
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-2" data-field="privacy">
+    <label class="type-body-small flex cursor-pointer items-start gap-3">
+      <input
+        type="checkbox"
+        name="privacy"
+        value="accepted"
+        required
+        class="mt-0.5 size-5 shrink-0 accent-action-default"
+      />
+      <span>
+        {privacyBefore}
+        <a href={pathFor("privacy", locale)} class="underline underline-offset-2 hover:text-action-hover">
+          {t("contactForm.privacyLink")}
+        </a>
+        {privacyAfter}
+      </span>
+    </label>
+    <p id={`${id}-privacy-error`} class={fieldClasses.error} data-error hidden>
+      {t("contactForm.privacyError")}
+    </p>
+  </div>
+
+  <div class="flex flex-col items-start gap-4">
+    <button type="submit" class={buttonClasses("primary")} data-submit>
+      {t("contactForm.submit")}
+    </button>
+    <p class="type-body-small text-text-secondary" role="status" aria-live="polite" data-status></p>
+  </div>
+</form>
+
+<script>
+  import { initContactForms } from "../scripts/contact-form";
+
+  initContactForms();
+</script>

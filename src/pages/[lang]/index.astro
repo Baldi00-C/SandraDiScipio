@@ -12,7 +12,7 @@ import { Image } from "astro:assets";
 import heroImage from "../../assets/home/hero-rose-curves.jpg";
 import introMainImage from "../../assets/home/intro-pink-plaster.jpg";
 import introDetailImage from "../../assets/home/intro-rose-leaf-shadows.jpg";
-import Button from "../../components/Button.astro";
+import ContactForm from "../../components/ContactForm.astro";
 import Curtain from "../../components/Curtain.astro";
 import EditorialLink from "../../components/EditorialLink.astro";
 import Emphasis from "../../components/Emphasis.astro";
@@ -185,10 +185,11 @@ const heroBig = heroLine1.slice(heroSplit + 1);
     </div>
   </section>
 
-  <!-- Contacts (D-090: links instead of the form until T-05.3) -->
+  <!-- Contacts (Figma `01 · Home`, D-122): title, lead and direct contacts
+       on the left, the contact form on the right -->
   <section aria-labelledby="home-contact" class="bg-background-subtle py-section">
     <div class="container-site grid gap-12 tablet:grid-cols-12 tablet:gap-gutter">
-      <div class="flex flex-col gap-8 tablet:col-span-6" data-reveal>
+      <div class="flex flex-col gap-8 tablet:col-span-5" data-reveal>
         <p class:list={[eyebrow, "text-text-label"]}>{t("home.contactEyebrow")}</p>
         <h2 id="home-contact" class="type-display-large">
           {lines(t("home.contactTitle")).map((line) => (
@@ -198,34 +199,23 @@ const heroBig = heroLine1.slice(heroSplit + 1);
           ))}
         </h2>
         <p class="type-body max-w-[33rem]">{t("home.contactLead")}</p>
-      </div>
-      <div
-        class="flex flex-col justify-center gap-8 tablet:col-span-5 tablet:col-start-8"
-        data-reveal
-        style="--reveal-delay: 100ms"
-      >
-        <ul class="flex flex-col border-t border-border-default">
+        <ul class="flex flex-col gap-2">
           {quickContacts.map(({ label, href, external }) => (
-            <li class="border-b border-border-default">
+            <li>
               <a
                 href={href}
-                class="type-h3 flex min-h-16 items-center justify-between gap-4 py-4 transition-colors duration-fast ease-editorial hover:text-action-hover"
+                class="link-underline type-body text-text-secondary"
                 {...(external ? { target: "_blank", rel: "noopener" } : {})}
               >
-                <span>
-                  {label}
-                  {external && <span class="sr-only"> ({newTab})</span>}
-                </span>
-                <span aria-hidden="true" class="type-link">
-                  →
-                </span>
+                {label}
+                {external && <span class="sr-only"> ({newTab})</span>}
               </a>
             </li>
           ))}
         </ul>
-        <Button href={pathFor("contact", locale)} block>
-          {t("home.contactButton")}
-        </Button>
+      </div>
+      <div class="tablet:col-span-6 tablet:col-start-7" data-reveal style="--reveal-delay: 100ms">
+        <ContactForm locale={locale} id="home-contact-form" />
       </div>
     </div>
   </section>
