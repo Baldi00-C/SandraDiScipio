@@ -9,6 +9,7 @@ import {
   nextProject,
   parseProjectId,
   projectDetails,
+  projectTitle,
   sectionNumber,
   sortProjects,
   type ProjectSummary,
@@ -19,7 +20,6 @@ const project = (overrides: Partial<ProjectSummary>): ProjectSummary => ({
   group: "professional",
   order: 1,
   title: "Villa",
-  year: "2020",
   ...overrides,
 });
 
@@ -51,36 +51,46 @@ describe("nextProject", () => {
   const projects = [
     project({ slug: "one", order: 1 }),
     project({ slug: "two", order: 2 }),
-    project({ slug: "three", order: 3 }),
-    project({ slug: "uni", group: "university", order: 1 }),
+    project({ slug: "uni", group: "university", order: 3 }),
   ];
 
-  it("returns the following project of the same group", () => {
+  it("returns the following project of the single list, whatever its group", () => {
     expect(nextProject(projects, projects[0])?.slug).toBe("two");
+    expect(nextProject(projects, projects[1])?.slug).toBe("uni");
   });
 
   it("starts again from the first after the last one", () => {
     expect(nextProject(projects, projects[2])?.slug).toBe("one");
   });
 
-  it("returns nothing when the group has a single project", () => {
-    expect(nextProject(projects, projects[3])).toBeUndefined();
+  it("returns nothing when there is a single project", () => {
+    expect(nextProject([projects[0]], projects[0])).toBeUndefined();
+  });
+});
+
+describe("projectTitle", () => {
+  it("joins name and place with a dash", () => {
+    expect(projectTitle({ title: "Villa privata", location: "Oltrepò Pavese (PV), Italia" })).toBe(
+      "Villa privata – Oltrepò Pavese (PV), Italia"
+    );
+  });
+
+  it("keeps the name alone without a place", () => {
+    expect(projectTitle({ title: "Villa privata" })).toBe("Villa privata");
   });
 });
 
 describe("projectDetails", () => {
-  it("shows type, place and year of a professional project", () => {
-    expect(
-      projectDetails({ group: "professional", type: "Interior design", location: "Caracas, Venezuela", year: "2019" })
-    ).toBe("Interior design · Caracas, Venezuela, 2019");
+  it("shows the type of work of a professional project, without year", () => {
+    expect(projectDetails({ group: "professional", type: "Interior design" })).toBe("Interior design");
   });
 
-  it("shows course and year of a university project", () => {
-    expect(projectDetails({ group: "university", course: "[Corso]", year: "[anno]" })).toBe("[Corso] · [anno]");
+  it("shows the course of a university project", () => {
+    expect(projectDetails({ group: "university", course: "Workshop MID" })).toBe("Workshop MID");
   });
 
-  it("skips missing details", () => {
-    expect(projectDetails({ group: "professional", year: "2024" })).toBe("2024");
+  it("is empty without details", () => {
+    expect(projectDetails({ group: "professional" })).toBe("");
   });
 });
 
@@ -128,7 +138,7 @@ describe("projects collection files", () => {
   const sharedLines = (locale: string, file: string) =>
     readFileSync(join(root, locale, file), "utf8")
       .split("\n")
-      .filter((line) => /^\s*(group|order|placeholder|year|kind):|src:/.test(line));
+      .filter((line) => /^\s*(group|order|placeholder|teamwork|kind):|src:/.test(line));
 
   it("has the same projects in every locale (D-021, D-084)", () => {
     for (const locale of locales) {
@@ -136,10 +146,9 @@ describe("projects collection files", () => {
     }
   });
 
-  it("keeps group, order, year and images identical across translations", () => {
+  it("keeps group, order and images identical across translations", () => {
     for (const file of slugsOf("it")) {
       for (const locale of locales) {
-        if (file.includes("universitario")) continue; // placeholder: year is a translated "[anno]"
         expect(sharedLines(locale, file), `${locale}/${file}`).toEqual(sharedLines("it", file));
       }
     }

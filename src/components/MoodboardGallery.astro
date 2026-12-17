@@ -1,0 +1,26 @@
+---
+/**
+ * Boards of a workshop project laid out as a moodboard (D-104): images keep
+ * their proportions and flow in columns (1 on mobile, 2 on tablet, 3 on
+ * desktop), each one opening the full-screen viewer.
+ */
+import type { ComponentProps } from "astro/types";
+
+import type { Locale } from "../i18n";
+import ProjectFigure from "./ProjectFigure.astro";
+
+interface Props {
+  images: ComponentProps<typeof ProjectFigure>["image"][];
+  locale: Locale;
+}
+
+const { images, locale } = Astro.props;
+---
+
+<div class="columns-1 gap-gutter tablet:columns-2 desktop:columns-3">
+  {images.map((image, index) => (
+    <div class="mb-8 break-inside-avoid" data-reveal style={`--reveal-delay: ${(index % 3) * 100}ms`}>
+      <ProjectFigure image={image} span={4} locale={locale} natural />
+    </div>
+  ))}
+</div>

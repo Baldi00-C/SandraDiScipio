@@ -1,6 +1,6 @@
 ---
 title: Contesto operativo e mappa del codice
-ultimo_aggiornamento: 2026-11-27
+ultimo_aggiornamento: 2026-12-17
 ---
 
 # Contesto e codice
@@ -17,8 +17,8 @@ Sandra è la PO; le decisioni quotidiane si prendono con l'utente. Non inventare
 | --- | --- |
 | `src/pages/` | Pagine Astro; `/` porta alla lingua del visitatore (D-046) |
 | `src/pages/[lang]/index.astro` | Home (T-09.3, D-090): immagini di esempio in `src/assets/home/`, progetti in evidenza con `src/lib/home.ts` e `src/scripts/home-slider.ts` |
-| `src/pages/[lang]/[projects]/index.astro` | Elenco dei progetti (T-04.3, D-086) |
-| `src/pages/[lang]/[projects]/[project].astro` | Scheda progetto con visore delle immagini (T-04.4, D-087); `src/scripts/image-viewer.ts` e `src/lib/viewer.ts` |
+| `src/pages/[lang]/[projects]/index.astro` | Elenco dei progetti in una sola griglia (T-04.3, D-086, D-104) |
+| `src/pages/[lang]/[projects]/[project].astro` | Scheda progetto con visore delle immagini (T-04.4, D-087); `src/scripts/image-viewer.ts` e `src/lib/viewer.ts`. Tavole dei progetti del workshop a moodboard con `src/components/MoodboardGallery.astro` (D-104) |
 | `src/pages/[lang]/[about]/index.astro` | Pagina Chi sono (T-06.2, D-093): foto in `src/assets/about/`, testi `about.*` dai dizionari |
 | `src/pages/[lang]/[services]/index.astro` | Pagina Servizi (T-07.2, D-094); servizi e percorso del preventivatore in `src/data/services.ts` |
 | `src/pages/[lang]/[contact]/index.astro` | Pagina Contatti con recapiti (T-05.2, D-088) |
@@ -27,7 +27,7 @@ Sandra è la PO; le decisioni quotidiane si prendono con l'utente. Non inventare
 | `src/i18n/config.ts` | Lingue supportate e fallback inglese |
 | `src/i18n/routes.ts` | Chiavi delle pagine, slug tradotti, voci del menu (`mainNav`), segnaposto, `pathFor()` e `alternatesFor()` |
 | `src/i18n/labels.ts` | Testo che dà il nome a ogni pagina (menu, footer, titolo) |
-| `src/content.config.ts`, `src/content/projects/<lingua>/` | Content collection dei progetti: un file per progetto e per lingua, stesso slug (D-084). Foto in `src/assets/projects/<slug>/` |
+| `src/content.config.ts`, `src/content/projects/<lingua>/` | Content collection dei progetti: un file per progetto e per lingua, stesso slug (D-084). Foto in `src/assets/projects/<slug>/`. 3 professionali e 3 del Workshop MID, una sola lista, titolo "Nome – Luogo", niente anno (D-104) |
 | `src/lib/projects.ts`, `src/lib/project-entries.ts` | Funzioni dei progetti (ordine, progetto successivo, riga di dettagli, impaginazione delle gallerie) e lettura della collection per lingua |
 | `src/data/contact.ts` | Email, telefono, link WhatsApp con messaggio già scritto (D-076), partita IVA |
 | `src/i18n/ui/` | Dizionari dell'interfaccia; italiano come riferimento delle chiavi |
@@ -56,7 +56,7 @@ Verifica la [roadmap](../07-roadmap.md) e il codice corrente prima di iniziare: 
 | Design system e Storybook | Token e prime storie presenti (T-03.8); completamento design mobile ancora in F1 |
 | Cloudflare e anteprime PR | Stack deciso, adapter/deploy ancora da configurare (T-03.4) |
 | Playwright, axe e link rotti | Previsti in T-03.6; non presenti nella CI attuale |
-| Content collection dei progetti | Fatta (T-04.2): 3 progetti professionali del POC in IT, EN, ES e un universitario segnaposto (D-084, D-085) |
+| Content collection dei progetti | Fatta (T-04.2, T-10.2): 3 progetti professionali del POC e 3 del Workshop MID in IT, EN, ES (D-084, D-104) |
 | Preventivatore | Fatto in bozza (T-08.3 → T-08.6, D-103): l'invio non spedisce nulla finché `PUBLIC_QUOTE_ENDPOINT` non è impostato (T-05.3) e la pagina lo dice al visitatore |
 | Form Contatti e invio email V.0 | Ancora da sviluppare; la presenza di implementazioni nel POC non le rende disponibili nel nuovo sito |
 

@@ -20,8 +20,8 @@ export async function getProjects(locale: Locale): Promise<LocalizedProject[]> {
   const projects = entries
     .map((entry): LocalizedProject => {
       const { locale: entryLocale, slug } = parseProjectId(entry.id);
-      const { group, order, title, type, location, year, course } = entry.data;
-      return { locale: entryLocale, slug, group, order, title, type, location, year, course, entry };
+      const { group, order, title, type, location, course } = entry.data;
+      return { locale: entryLocale, slug, group, order, title, type, location, course, entry };
     })
     .filter((project) => project.locale === locale);
   return sortProjects(projects);

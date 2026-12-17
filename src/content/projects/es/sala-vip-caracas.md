@@ -1,11 +1,10 @@
 ---
 group: professional
 order: 3
-title: Sala VIP, aeropuerto de Caracas
+title: Sala VIP
 lead: Una sala aeroportuaria de unos 170 m², con zonas de descanso, piano bar, sala de reuniones y un área dedicada a los niños.
 type: Interiorismo
-location: Caracas, Venezuela
-year: "2019"
+location: Aeropuerto de Caracas, Venezuela
 area: unos 172 m²
 cover:
   src: ../../../assets/projects/sala-vip-caracas/sala-vip-caracas-concept-board.jpg

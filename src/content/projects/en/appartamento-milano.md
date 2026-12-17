@@ -1,11 +1,10 @@
 ---
 group: professional
 order: 2
-title: Apartment at the Magazzini Bracchi
+title: Private apartment
 lead: A new layout that makes the most of every corner of the home, with a clean design and warm touches.
 type: Full renovation
-location: Milan
-year: "2024"
+location: Milan (MI), Italy
 cover:
   src: ../../../assets/projects/appartamento-milano/appartamento-milano-render-soggiorno.jpg
   alt: Render of the living room with a brick wall, a black-framed glass partition and a ceiling-high metal bookcase
