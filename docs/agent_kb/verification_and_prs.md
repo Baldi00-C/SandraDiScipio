@@ -1,6 +1,6 @@
 ---
 title: Verifiche e pull request
-ultimo_aggiornamento: 2026-11-21
+ultimo_aggiornamento: 2026-12-29
 ---
 
 # Verifiche e pull request
@@ -31,7 +31,7 @@ Husky esegue lint-staged prima dei commit; la CI resta necessaria perché copre 
 - Un task = una PR, con `Closes #n` per la issue corretta; aggiorna lo stato pertinente nella roadmap nella stessa PR (D-047).
 - Commit convenzionali e riferimento al requisito/task quando esiste (D-036). Non inventare numeri di issue.
 - La protezione di `main` richiede `Checks` verde e branch aggiornato; non aggirarla. L'utente gestisce il merge secondo il flusso attuale.
-- Le anteprime Cloudflare fanno parte del flusso previsto; finché T-03.4 non è configurato, non promettere un URL di anteprima automatico.
+- Ogni PR riceve un'anteprima Cloudflare con Workers Builds (D-089): prima di indicarne l'URL, verifica che la build sia riuscita.
 
 Dopo aver ricevuto l'elenco, l'utente ha autorizzato la prima PR e l'aggiunta delle skill (D-080). Prima delle PR applica `pr-reviewer`: una sola passata mirata, riusando i risultati validi dei controlli; nessuna orchestrazione multi-modello. Una review della stessa sessione è un'auto-review, non una review indipendente. Per le feature usa `feature-developer`, con test del comportamento e storie per gli elementi visivi riusabili.
 
