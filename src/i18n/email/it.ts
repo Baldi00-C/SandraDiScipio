@@ -4,6 +4,8 @@
  */
 export const emailIt = {
   request: {
+    eyebrow: "Dal sito",
+    reply: "Rispondi a {name}",
     contactSubject: "Nuova richiesta di contatto da {name}",
     quoteSubject: "Nuova richiesta di preventivo da {name} · {path}",
     contactTitle: "Nuova richiesta di contatto",
@@ -11,6 +13,7 @@ export const emailIt = {
     intro: "{name} ha scritto dal sito. Rispondi a questa email per scrivere direttamente a {email}.",
   },
   copy: {
+    eyebrow: "Copia del tuo messaggio",
     contactSubject: "Ho ricevuto il tuo messaggio",
     quoteSubject: "Ho ricevuto la tua richiesta di preventivo",
     title: "Grazie, {name}.",
@@ -22,7 +25,6 @@ export const emailIt = {
     ignore: "Se non hai scritto tu questa richiesta, ignora pure questa email.",
   },
   contactSection: "La richiesta",
-  path: "Percorso",
 };
 
 type Widen<T> = T extends string ? string : { readonly [K in keyof T]: Widen<T[K]> };
