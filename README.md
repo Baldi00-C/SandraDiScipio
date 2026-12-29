@@ -122,7 +122,7 @@ Form contatti e preventivatore spediscono le email dal Worker (T-05.3, T-05.4, D
    | `FORMS_FROM_EMAIL` | Mittente, se diverso da `Sandra Di Scipio <noreply@sandradiscipio.com>` | No |
 
 4. Rilanciare la build dell'anteprima e aprire `/api/forms/` sul suo indirizzo: deve rispondere `"ready":true`.
-5. Provare i due moduli, il preventivatore anche con 5 file per 20 MB in tutto. Se la richiesta con gli allegati si ferma con l'errore 1102, il tempo CPU del piano gratuito non basta e serve il piano Workers a pagamento (5 $/mese, D-026).
+5. Provare i due moduli, il preventivatore anche con 5 file per 20 MB in tutto. Il 2026-12-29 la prova con 20 MB è riuscita sul piano gratuito, ma con 128 ms di CPU contro i 10 previsti: Cloudflare può tollerarlo una volta e non un'altra. Se la richiesta con gli allegati si ferma con l'errore 1102, il tempo CPU del piano gratuito non basta e serve il piano Workers a pagamento (5 $/mese, D-026).
 
 Le prove si fanno da un browser normale: nei browser guidati da un programma, come quello interno di Claude, Turnstile non dà mai il via libera. L'aspetto delle email è in `src/server/email-template.ts`, i testi in `src/i18n/email/` (D-126).
 
