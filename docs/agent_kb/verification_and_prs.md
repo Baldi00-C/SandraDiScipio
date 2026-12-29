@@ -37,7 +37,7 @@ Dopo aver ricevuto l'elenco, l'utente ha autorizzato la prima PR e l'aggiunta de
 
 ## Dati e configurazione
 
-Resend e Turnstile useranno segreti nell'ambiente Cloudflare, mai nel repository (D-036). I dati dei form e gli allegati devono rispettare requisiti, limiti e validazioni client/server già decisi. Non usare informazioni personali reali come fixture dei test.
+Resend e Turnstile usano segreti del Worker su Cloudflare, mai nel repository (D-036, D-125); in locale stanno in `.dev.vars`, escluso da Git, da copiare da `.dev.vars.example`. I test in `src/server/forms.test.ts` simulano Turnstile e Resend: non inviano email. I dati dei form e gli allegati devono rispettare requisiti, limiti e validazioni client/server già decisi. Non usare informazioni personali reali come fixture dei test.
 
 ## Evidenza delle verifiche
 

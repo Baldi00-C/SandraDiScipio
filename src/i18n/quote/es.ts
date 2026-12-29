@@ -320,15 +320,20 @@ export const quoteEs: QuoteDictionary = {
     sending: "Enviando…",
     sendErrorTitle: "Solicitud no enviada",
     sendErrorText: "Algo no ha funcionado. Inténtalo de nuevo en un momento o escríbeme por WhatsApp.",
+    sendUnavailableText:
+      "El envío online aún no está activo, así que la solicitud no se ha enviado. Tus respuestas se quedan aquí hasta que cierres la página: mientras tanto, escríbeme por WhatsApp.",
+    sendRateLimitedText:
+      "Ha habido demasiados envíos en poco tiempo. Inténtalo de nuevo en un minuto o escríbeme por WhatsApp.",
+    protected: "Formulario protegido contra el spam con Cloudflare Turnstile.",
     announce: "{step}: {title}",
   },
   sent: {
     eyebrow: "Solicitud enviada",
     title: "Gracias, {name}. Tu proyecto está en buenas manos.",
     text: "Una copia de la ficha está de camino a {email}. Estudiaré tu proyecto y te contactaré {channel} para hablarlo juntos.",
+    textWithoutCopy:
+      "He recibido tu ficha, pero no he podido enviarte la copia a {email}. Estudiaré tu proyecto y te contactaré {channel} para hablarlo juntos.",
     channels: { email: "por email", phone: "por teléfono", whatsapp: "por WhatsApp" },
-    draftTitle: "Vista previa del sitio",
-    draftText: "El envío de emails aún no está activo: esta solicitud no se ha enviado.",
     projects: "Ver los proyectos",
     home: "Volver al inicio",
   },

@@ -70,7 +70,7 @@ Il POC, archiviato in `poc/` (D-050) (Astro 5 + Tailwind 4 + Resend + adapter No
 
 - Cloudflare Workers con asset statici e adapter ufficiale `@astrojs/cloudflare`.
 - Motivo principale: accetta richieste fino a 100 MB, quindi gli allegati arrivano all'endpoint senza storage intermedio. Vercel (4,5 MB) e Netlify (circa 6 MB) avrebbero richiesto soluzioni in più.
-- Rischio noto: il piano gratuito ha un limite di tempo CPU per richiesta. Se l'invio con allegati lo supera, si passa al piano Workers a pagamento (5 $/mese). Da verificare in sviluppo con allegati da 20 MB.
+- Rischio noto: il piano gratuito ha un limite di tempo CPU per richiesta. Se l'invio con allegati lo supera, si passa al piano Workers a pagamento (5 $/mese). In locale, nel runtime di Cloudflare, una richiesta con 20 MB richiede circa 45-65 ms in tutto, contro i 10 ms di CPU del piano gratuito: il piano a pagamento sarà probabilmente necessario. Lo conferma la prova su Cloudflare (T-08.6).
 - Deploy con Workers Builds (→ D-089): `main` va in produzione, ogni PR ha la sua anteprima. Configurazione in `wrangler.jsonc`, passaggi su Cloudflare nel README.
 - Fino a M2 il sito non è indicizzabile: `X-Robots-Tag: noindex` e `robots.txt` che blocca tutto (D-034, D-089).
 
@@ -105,7 +105,7 @@ Il POC, archiviato in `poc/` (D-050) (Astro 5 + Tailwind 4 + Resend + adapter No
 ### Anti-spam (D-030)
 
 - Cloudflare Turnstile su form contatti e questionari, verificato sul server.
-- Campo honeypot nascosto e limite di invii per indirizzo IP.
+- Campo honeypot nascosto e limite di 5 invii al minuto per indirizzo IP e per indirizzo che riceve la copia (→ D-125).
 
 ### Privacy, cookie, analytics (D-031, D-032, D-033)
 

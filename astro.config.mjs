@@ -10,7 +10,7 @@ const SITE_URL = process.env.SITE_URL ?? "https://sandradiscipio.com";
 export default defineConfig({
   site: SITE_URL,
   // Cloudflare Workers with static assets (D-026). Pages stay prerendered;
-  // only future form endpoints will run on the Worker.
+  // only the form endpoints in src/pages/api/ run on the Worker (T-05.3).
   adapter: cloudflare({
     // Optimise images at build time: no Cloudflare Images binding needed.
     imageService: "compile",

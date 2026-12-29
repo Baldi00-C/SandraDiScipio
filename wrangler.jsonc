@@ -1,4 +1,5 @@
 // Cloudflare Worker configuration (D-026, T-03.4).
+// Secrets of the forms live on Cloudflare, never here: see the README (T-05.3).
 // The Astro adapter fills in `main` and the `ASSETS` binding at build time.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -6,4 +7,6 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Form submissions per IP and per recipient of the copy (D-030, T-05.4)
+  "ratelimits": [{ "name": "FORM_RATE_LIMITER", "namespace_id": "5400", "simple": { "limit": 5, "period": 60 } }],
 }

@@ -95,9 +95,16 @@ export const it = {
   "contactForm.privacyError": "Errore: per inviare serve il consenso al trattamento dei dati.",
   "contactForm.submit": "Richiedi una consulenza",
   "contactForm.sending": "Invio in corso…",
-  "contactForm.sent": "Grazie! Il messaggio è arrivato: ti risponderemo al più presto.",
+  "contactForm.sent":
+    "Grazie! Il messaggio è arrivato e una copia è in arrivo nella tua casella: ti risponderemo al più presto.",
+  "contactForm.sentWithoutCopy":
+    "Grazie! Il messaggio è arrivato, ma non è stato possibile mandarti la copia via email: ti risponderemo al più presto.",
+  "contactForm.rateLimited":
+    "Il messaggio non è partito: ci sono stati troppi invii in poco tempo. Riprova tra un minuto oppure scrivici a {email}.",
   "contactForm.failed": "Il messaggio non è partito. Riprova oppure scrivici a {email}.",
-  "contactForm.mailOpened": "Si è aperto il tuo programma di posta con il messaggio già scritto: invialo da lì.",
+  "contactForm.mailOpened":
+    "Il messaggio non è ancora partito: invialo dal tuo programma di posta, che si apre con il testo già scritto. Se non si apre, scrivici a {email}.",
+  "contactForm.protected": "Modulo protetto dallo spam con Cloudflare Turnstile.",
   "contactForm.mailSubject": "Richiesta di consulenza da {name}",
   "contactForm.title": "Richiedi una consulenza",
   "contactForm.lead": "Lascia i tuoi dati: ti rispondo il prima possibile.",

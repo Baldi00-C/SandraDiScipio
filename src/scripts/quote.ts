@@ -5,17 +5,27 @@
  * kept for the browser session and the "request sent" screen.
  * The `#turnkey` and `#design` anchors open a path; an empty hash shows the choice.
  */
+import { isValidEmail } from "../lib/email-address";
+import { honeypotField, sendForm, type FormOutcome } from "../lib/form-api";
 import { fullPhone, isValidPhone } from "../lib/phone";
-import { fill, isPhoneRequired, linkLabel, normalizeLink, pathFromHash, type QuotePath } from "../lib/quote";
-import { submitQuote } from "../lib/quote-submit";
+import {
+  fill,
+  isPhoneRequired,
+  linkLabel,
+  maxReferenceLinks,
+  normalizeLink,
+  pathFromHash,
+  type QuotePath,
+} from "../lib/quote";
 import { createUploads, type FilesText } from "./quote-files";
+import { getTurnstileToken } from "./turnstile";
 
 interface FlowText {
   locale: string;
   pathName: string;
   chapters: string[];
   ui: Record<string, string>;
-  sent: { title: string; text: string; channels: Record<string, string> };
+  sent: { title: string; text: string; textWithoutCopy: string; channels: Record<string, string> };
   files: FilesText;
   moodboard: Record<string, string>;
 }
@@ -348,7 +358,7 @@ function createFlow(section: HTMLElement): Flow | null {
         // Once written, the number needs its country prefix (D-124)
         valid = value ? isValidPhone(prefix, value) : !isPhoneRequired(preference);
       } else if (kind === "email") {
-        valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        valid = isValidEmail(value);
       } else if (kind === "number") {
         valid = value ? (control as HTMLInputElement).validity.valid : !required;
       } else if (required) {
@@ -428,7 +438,8 @@ function createFlow(section: HTMLElement): Flow | null {
     try {
       const values: [string, string][] = [];
       new FormData(form).forEach((value, name) => {
-        if (typeof value === "string" && !["path", "locale", "privacy"].includes(name)) values.push([name, value]);
+        if (typeof value === "string" && !["path", "locale", "privacy", honeypotField].includes(name))
+          values.push([name, value]);
       });
       sessionStorage.setItem(storageKey, JSON.stringify({ step: current, values }));
     } catch {
@@ -490,7 +501,7 @@ function createFlow(section: HTMLElement): Flow | null {
     const existing = Array.from(linkList.querySelectorAll<HTMLInputElement>("[data-link-value]")).map(
       (input) => input.value
     );
-    if (existing.includes(href) || existing.length >= 10) return true;
+    if (existing.includes(href) || existing.length >= maxReferenceLinks) return true;
     const item = linkTemplate.content.firstElementChild?.cloneNode(true) as HTMLElement;
     const label = linkLabel(href);
     const anchor = item.querySelector<HTMLAnchorElement>("[data-link-label]")!;
@@ -645,7 +656,7 @@ function createFlow(section: HTMLElement): Flow | null {
 
   /* ---------- Sending ---------- */
 
-  const showSent = (dryRun: boolean) => {
+  const showSent = (copySent: boolean) => {
     if (!sent) return;
     const name = form.querySelector<HTMLInputElement>('input[name="name"]')?.value.trim() ?? "";
     const email = form.querySelector<HTMLInputElement>('input[name="email"]')?.value.trim() ?? "";
@@ -654,10 +665,11 @@ function createFlow(section: HTMLElement): Flow | null {
     const body = sent.querySelector<HTMLElement>("[data-sent-text]");
     if (title) title.textContent = fill(text.sent.title, { name: name.split(" ")[0] ?? name });
     if (body) {
-      body.textContent = fill(text.sent.text, { email, channel: text.sent.channels[preference] ?? "" });
+      body.textContent = fill(copySent ? text.sent.text : text.sent.textWithoutCopy, {
+        email,
+        channel: text.sent.channels[preference] ?? "",
+      });
     }
-    const draft = sent.querySelector<HTMLElement>("[data-sent-draft]");
-    if (draft) draft.hidden = !dryRun;
     const mood = sent.querySelector<HTMLElement>("[data-sent-mood]");
     const images = collect()
       .flatMap((chapter) => chapter.images)
@@ -680,6 +692,12 @@ function createFlow(section: HTMLElement): Flow | null {
     sent.hidden = false;
     scrollToTop();
     sent.focus({ preventScroll: true });
+  };
+
+  /** Why the request did not leave; the answers stay in the form. */
+  const errorTexts: Partial<Record<FormOutcome, string | undefined>> = {
+    unavailable: ui.sendUnavailableText,
+    rateLimited: ui.sendRateLimitedText,
   };
 
   form.addEventListener("submit", async (event) => {
@@ -713,17 +731,22 @@ function createFlow(section: HTMLElement): Flow | null {
 
     const data = new FormData(form);
     for (const { name, file } of uploads.entries()) data.append(name, file, file.name);
-    const result = await submitQuote(data);
+    const turnstile = form.querySelector<HTMLElement>("[data-turnstile]")!;
+    const outcome = await sendForm("quote", data, (siteKey) =>
+      getTurnstileToken(turnstile, siteKey, "quote", text.locale)
+    );
 
     if (button) {
       button.disabled = false;
       button.removeAttribute("aria-busy");
       button.textContent = label;
     }
-    if (result.ok) {
+    if (outcome === "sent" || outcome === "sentWithoutCopy") {
       clearSaved();
-      showSent(result.dryRun);
+      showSent(outcome === "sent");
     } else if (error) {
+      const errorText = error.querySelector<HTMLElement>("[data-send-error-text]");
+      if (errorText) errorText.textContent = errorTexts[outcome] ?? ui.sendErrorText ?? "";
       error.hidden = false;
       error.focus();
     }

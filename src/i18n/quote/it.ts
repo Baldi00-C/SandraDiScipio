@@ -326,15 +326,19 @@ export const quoteIt = {
     sending: "Invio in corso…",
     sendErrorTitle: "Richiesta non inviata",
     sendErrorText: "Qualcosa non ha funzionato. Riprova tra poco oppure scrivimi su WhatsApp.",
+    sendUnavailableText:
+      "L’invio online non è ancora attivo, quindi la richiesta non è partita. Le tue risposte restano qui finché non chiudi la pagina: nel frattempo scrivimi su WhatsApp.",
+    sendRateLimitedText: "Ci sono stati troppi invii in poco tempo. Riprova tra un minuto oppure scrivimi su WhatsApp.",
+    protected: "Modulo protetto dallo spam con Cloudflare Turnstile.",
     announce: "{step}: {title}",
   },
   sent: {
     eyebrow: "Richiesta inviata",
     title: "Grazie, {name}. Il tuo progetto è in buone mani.",
     text: "Una copia della scheda è in arrivo all’indirizzo {email}. Studierò il tuo progetto e ti ricontatterò {channel} per parlarne insieme.",
+    textWithoutCopy:
+      "Ho ricevuto la scheda, ma non sono riuscita a mandarti la copia all’indirizzo {email}. Studierò il tuo progetto e ti ricontatterò {channel} per parlarne insieme.",
     channels: { email: "via email", phone: "al telefono", whatsapp: "su WhatsApp" },
-    draftTitle: "Anteprima del sito",
-    draftText: "L’invio delle email non è ancora attivo: questa richiesta non è stata spedita.",
     projects: "Guarda i progetti",
     home: "Torna alla home",
   },

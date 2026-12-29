@@ -1,0 +1,8 @@
+# Local settings of the form endpoints (T-05.3): copy to `.dev.vars`, which Git ignores.
+# Turnstile keys that always pass, published by Cloudflare for tests.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Without a Resend key the forms say that sending is not active.
+RESEND_API_KEY=
+# Resend test inbox: nobody receives the requests written while developing.
+FORMS_TO_EMAIL=delivered@resend.dev
