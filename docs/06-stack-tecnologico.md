@@ -1,7 +1,7 @@
 ---
 title: Stack tecnologico (V.0)
 stato: DECISO (con punti rimandati indicati)
-ultimo_aggiornamento: 2026-12-17
+ultimo_aggiornamento: 2026-12-29
 ---
 
 # Stack tecnologico
@@ -23,7 +23,7 @@ Il POC, archiviato in `poc/` (D-050) (Astro 5 + Tailwind 4 + Resend + adapter No
 | Hosting | Cloudflare (Workers + asset statici), piano gratuito | DECISO | D-026 |
 | Email dai form | Resend | DECISO | D-027 |
 | Allegati | Max 5 file, 20 MB in tutto | DECISO | D-015 |
-| Dominio | `sandradiscipio.com` su Cloudflare Registrar | DECISO, da acquistare | D-028 |
+| Dominio | `sandradiscipio.com` su Cloudflare Registrar | DECISO, registrato il 2026-12-21 | D-028 |
 | Email sul dominio | `info@sandradiscipio.com` inoltrata alla Gmail di Sandra | DECISO | D-029 |
 | Anti-spam | Cloudflare Turnstile + honeypot + limite di invii | DECISO | D-030 |
 | Analytics | Cloudflare Web Analytics (senza cookie) | DECISO | D-031 |
@@ -97,7 +97,7 @@ Il POC, archiviato in `poc/` (D-050) (Astro 5 + Tailwind 4 + Resend + adapter No
 
 ### Dominio ed email sul dominio (D-028, D-029)
 
-- `sandradiscipio.com`, libero al 2026-11-21, da acquistare su Cloudflare Registrar prima della pubblicazione.
+- `sandradiscipio.com`, registrato il 2026-12-21 su Cloudflare Registrar, nell'account di Sandra. Si collega al sito in T-14.1.
 - Il DNS su Cloudflare serve anche per: verifica del dominio in Resend, Email Routing.
 - `info@sandradiscipio.com` inoltrato alla Gmail di Sandra con Cloudflare Email Routing (gratuito). Una casella vera a pagamento si può valutare più avanti.
 - Email e numero definitivi da mostrare sul sito: ancora APERTO (REQ-CONT-6).
@@ -168,7 +168,7 @@ branch di funzionalità ──► pull request ──► controlli GitHub Action
 
 ## Prima della pubblicazione
 
-1. Acquistare `sandradiscipio.com` (D-028).
+1. Acquistare `sandradiscipio.com` (D-028): fatto il 2026-12-21.
 2. Verificare il dominio in Resend e attivare Email Routing (D-027, D-029).
 3. Attivare Iubenda e collegare le policy (D-033).
 4. Confermare email e numero di Sandra (REQ-CONT-6).

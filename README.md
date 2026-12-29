@@ -68,6 +68,8 @@ Prima di ogni commit Husky esegue ESLint e Prettier sui file modificati. Su GitH
 
 Il sito gira su Cloudflare Workers con asset statici (D-026, D-089). Il deploy lo fa **Workers Builds**, l'integrazione Git di Cloudflare: nessun token Cloudflare nel repository né in GitHub.
 
+Indirizzo attuale: **<https://sandra-di-scipio.discipiosandra.workers.dev>** (online dal 2026-12-29). Il Worker `sandra-di-scipio` e il dominio `sandradiscipio.com` sono nell'account Cloudflare di Sandra; il dominio si collega in T-14.1.
+
 | Evento | Risultato |
 | --- | --- |
 | Push su `main` (PR unita) | Produzione: `npx wrangler deploy` |
@@ -81,9 +83,11 @@ Provare in locale con il runtime di Cloudflare:
 npm run build && npm run preview
 ```
 
-### Configurazione su Cloudflare (una volta sola, la fa il titolare dell'account)
+### Configurazione su Cloudflare (fatta il 2026-12-29)
 
-1. Cloudflare → **Workers & Pages** → **Create** → **Import a repository** → collegare GitHub e scegliere `Baldi00-C/SandraDiScipio`.
+Serve solo per rifarla da zero, sempre nell'account che possiede il dominio.
+
+1. Cloudflare → **Workers & Pages** → **Create application** → **Connect GitHub** e scegliere `Baldi00-C/SandraDiScipio`.
 2. Nome del progetto: `sandra-di-scipio` (deve essere uguale a `name` in `wrangler.jsonc`).
 3. Impostazioni di build:
 
@@ -91,12 +95,14 @@ npm run build && npm run preview
    | --- | --- |
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` |
-   | Non-production branch deploy command | `npx wrangler versions upload` |
-   | Root directory | `/` |
+   | Preview command | `npx wrangler versions upload` (Cloudflare propone `npx wrangler preview`, in beta) |
+   | Path | `/` |
    | Production branch | `main` |
-   | Builds for non-production branches | attivo |
+   | Enable Preview builds | attivo |
+   | Protect with Cloudflare Access | non attivo |
+   | API token | creato da Cloudflare per le build, resta su Cloudflare |
 
-4. Variabili di build: `SITE_URL` = indirizzo `*.workers.dev` del Worker (es. `https://sandra-di-scipio.<sottodominio>.workers.dev`), poi `sandradiscipio.com` in T-14.1.
+4. Variabili di build (**Advanced settings**): `SITE_URL` = `https://sandra-di-scipio.discipiosandra.workers.dev`, poi `https://sandradiscipio.com` in T-14.1.
 5. Nelle impostazioni del Worker lasciare attivi **workers.dev** e **Preview URLs**.
 
 ## POC archiviato

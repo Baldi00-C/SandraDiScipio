@@ -1,6 +1,6 @@
 ---
 title: Registro delle decisioni
-ultimo_aggiornamento: 2026-12-17
+ultimo_aggiornamento: 2026-12-29
 ---
 
 # Registro delle decisioni
@@ -42,7 +42,7 @@ Regola: prima di fare una domanda all'utente, controlla qui che la risposta non 
 | D-025 | 2026-11-21 | Indirizzi multilingua | Prefisso per tutte le lingue (`/it/`, `/en/`, `/es/`) con slug tradotti; la radice `/` porta alla lingua del browser; hreflang tra le versioni | DECISO | Fallback e memoria della scelta: D-046 |
 | D-026 | 2026-11-21 | Hosting | Cloudflare (Workers con asset statici, adapter ufficiale Astro), piano gratuito | DECISO | Accetta invii fino a 100 MB (allegati). Se l'elaborazione degli allegati supera i limiti di CPU del piano gratuito, si passa al piano da 5 $/mese |
 | D-027 | 2026-11-21 | Servizio email | Resend: email a Sandra e copia all'utente, modelli nel codice, uno per lingua; invio dal dominio verificato | DECISO | Piano gratuito: 3.000 email/mese, 100/giorno, max 40 MB per email |
-| D-028 | 2026-11-21 | Dominio | `sandradiscipio.com`, da registrare su Cloudflare Registrar; DNS su Cloudflare | DECISO | Al 2026-11-21 risulta libero, non ancora acquistato. Da comprare prima della pubblicazione |
+| D-028 | 2026-11-21 | Dominio | `sandradiscipio.com`, da registrare su Cloudflare Registrar; DNS su Cloudflare | DECISO | Registrato il 2026-12-21 su Cloudflare Registrar, nell'account di Sandra (T-12.1) |
 | D-029 | 2026-11-21 | Indirizzo email sul dominio | `info@sandradiscipio.com` con inoltro gratuito (Cloudflare Email Routing) alla Gmail di Sandra | DECISO | Casella vera a pagamento valutabile in futuro. Email e numero definitivi restano da confermare (REQ-CONT-6) |
 | D-030 | 2026-11-21 | Anti-spam | Cloudflare Turnstile + campo honeypot + limite di invii per indirizzo | DECISO | Niente reCAPTCHA (cookie di Google, GDPR) |
 | D-031 | 2026-11-21 | Analytics | Cloudflare Web Analytics, senza cookie | DECISO | |

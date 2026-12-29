@@ -1,6 +1,6 @@
 ---
 title: Contesto operativo e mappa del codice
-ultimo_aggiornamento: 2026-12-17
+ultimo_aggiornamento: 2026-12-29
 ---
 
 # Contesto e codice
@@ -54,7 +54,7 @@ Verifica la [roadmap](../07-roadmap.md) e il codice corrente prima di iniziare: 
 | Multilingua | Home, dizionari, selettore e hreflang presenti; `routes` contiene solo `home` |
 | Selezione automatica della lingua | Ancora da implementare: T-03.3; `/` contiene un selettore provvisorio |
 | Design system e Storybook | Token e prime storie presenti (T-03.8); completamento design mobile ancora in F1 |
-| Cloudflare e anteprime PR | Stack deciso, adapter/deploy ancora da configurare (T-03.4) |
+| Cloudflare e anteprime PR | Attivi con Workers Builds (T-03.4, D-089); dominio da collegare in T-14.1 |
 | Playwright, axe e link rotti | Previsti in T-03.6; non presenti nella CI attuale |
 | Content collection dei progetti | Fatta (T-04.2, T-10.2): 3 progetti professionali del POC e 3 del Workshop MID in IT, EN, ES (D-084, D-104) |
 | Preventivatore | Fatto in bozza (T-08.3 → T-08.6, D-103): l'invio non spedisce nulla finché `PUBLIC_QUOTE_ENDPOINT` non è impostato (T-05.3) e la pagina lo dice al visitatore |
