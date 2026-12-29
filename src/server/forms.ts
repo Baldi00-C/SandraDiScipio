@@ -15,7 +15,7 @@ import {
   type FormResponse,
 } from "../lib/form-api";
 import { parseContact } from "./contact-request";
-import { copyEmail, requestEmail, sendEmail, type EmailAddresses } from "./email";
+import { copyEmail, requestEmail, sendEmail, type EmailSettings } from "./email";
 import { parseQuote } from "./quote-request";
 
 /** Worker settings: secrets on Cloudflare, `.dev.vars` on a computer. */
@@ -61,7 +61,7 @@ const failure = (error: FormError, fields?: string[]) =>
 function settingsOf(env: FormEnv) {
   const { RESEND_API_KEY, TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY, FORM_RATE_LIMITER } = env;
   if (!RESEND_API_KEY || !TURNSTILE_SITE_KEY || !TURNSTILE_SECRET_KEY || !FORM_RATE_LIMITER) return null;
-  const addresses: EmailAddresses = {
+  const addresses: Omit<EmailSettings, "siteUrl"> = {
     from: env.FORMS_FROM_EMAIL || defaultSender,
     sandra: env.FORMS_TO_EMAIL || contact.email,
   };
@@ -133,7 +133,8 @@ export async function handleForm(
   const recipient = parsed.request.email.toLowerCase();
   if (!(await settings.limiter.limit({ key: `to:${recipient}` })).success) return failure("rate_limited");
 
-  const { addresses, resendKey } = settings;
+  const { resendKey } = settings;
+  const addresses = { ...settings.addresses, siteUrl: new URL(request.url).origin };
   if (!(await sendEmail(requestEmail(parsed.request, addresses), resendKey, fetcher))) return failure("send_failed");
   const copySent = await sendEmail(copyEmail(parsed.request, addresses), resendKey, fetcher);
   return json({ ok: true, copySent });

@@ -2,6 +2,8 @@ import type { EmailDictionary } from "./it";
 
 export const emailEn: EmailDictionary = {
   request: {
+    eyebrow: "From the website",
+    reply: "Reply to {name}",
     contactSubject: "New contact request from {name}",
     quoteSubject: "New quote request from {name} · {path}",
     contactTitle: "New contact request",
@@ -9,6 +11,7 @@ export const emailEn: EmailDictionary = {
     intro: "{name} wrote from the website. Reply to this email to write directly to {email}.",
   },
   copy: {
+    eyebrow: "Copy of your message",
     contactSubject: "I have received your message",
     quoteSubject: "I have received your quote request",
     title: "Thank you, {name}.",
@@ -19,5 +22,4 @@ export const emailEn: EmailDictionary = {
     ignore: "If you did not send this request, you can ignore this email.",
   },
   contactSection: "The request",
-  path: "Path",
 };

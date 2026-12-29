@@ -124,6 +124,8 @@ Form contatti e preventivatore spediscono le email dal Worker (T-05.3, T-05.4, D
 4. Rilanciare la build dell'anteprima e aprire `/api/forms/` sul suo indirizzo: deve rispondere `"ready":true`.
 5. Provare i due moduli, il preventivatore anche con 5 file per 20 MB in tutto. Se la richiesta con gli allegati si ferma con l'errore 1102, il tempo CPU del piano gratuito non basta e serve il piano Workers a pagamento (5 $/mese, D-026).
 
+Le prove si fanno da un browser normale: nei browser guidati da un programma, come quello interno di Claude, Turnstile non dà mai il via libera. L'aspetto delle email è in `src/server/email-template.ts`, i testi in `src/i18n/email/` (D-126).
+
 I segreti valgono per produzione e anteprime. Durante le prove impostare `FORMS_TO_EMAIL` sulla propria casella, poi toglierlo.
 
 In locale: copiare `.dev.vars.example` in `.dev.vars` (escluso da Git), che usa le chiavi di prova pubbliche di Turnstile.

@@ -163,7 +163,23 @@ describe("contact form", () => {
     });
     expect(emails[0]!.subject).toBe("Nuova richiesta di contatto da Anna Bcc: x@example.com");
     expect(emails[0]!.html).toContain("&lt;img src=&quot;x&quot;&gt;");
-    expect(emails[0]!.html).not.toContain("<img");
+    expect(emails[0]!.html).not.toContain('<img src="x"');
+  });
+
+  it("has the logo of the site that got the request, a reply button and Sandra's contacts in the copy", async () => {
+    const { emails } = await send("contact", contactValues);
+    emails.forEach(({ html }) => expect(html).toContain('src="https://example.com/email/logo.png"'));
+    expect(emails[0]!.html).toContain("mailto:anna@example.com?subject=Re%3A%20Nuova");
+    expect(emails[0]!.html).toContain("Rispondi a Anna Verdi");
+    expect(emails[1]!.html).toContain("https://wa.me/");
+    expect(emails[1]!.html).not.toContain("Rispondi a Anna Verdi");
+  });
+
+  it("links only the lines that are a web address", async () => {
+    const message = 'https://example.org/a?b=1&c="2"\njavascript:alert(1)';
+    const { emails } = await send("contact", { ...contactValues, message });
+    expect(emails[0]!.html).toContain('href="https://example.org/a?b=1&amp;c=&quot;2&quot;"');
+    expect(emails[0]!.html).not.toContain('href="javascript');
   });
 
   it("names the wrong fields and sends nothing", async () => {
