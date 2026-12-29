@@ -94,9 +94,16 @@ export const es: UiDictionary = {
   "contactForm.privacyError": "Error: para enviar hace falta el consentimiento al tratamiento de los datos.",
   "contactForm.submit": "Solicita una consulta",
   "contactForm.sending": "Enviando…",
-  "contactForm.sent": "¡Gracias! El mensaje ha llegado: te responderemos lo antes posible.",
+  "contactForm.sent":
+    "¡Gracias! El mensaje ha llegado y una copia está de camino a tu correo: te responderemos lo antes posible.",
+  "contactForm.sentWithoutCopy":
+    "¡Gracias! El mensaje ha llegado, pero no hemos podido enviarte la copia por email: te responderemos lo antes posible.",
+  "contactForm.rateLimited":
+    "El mensaje no se ha enviado: ha habido demasiados envíos en poco tiempo. Inténtalo de nuevo en un minuto o escríbenos a {email}.",
   "contactForm.failed": "El mensaje no se ha enviado. Inténtalo de nuevo o escríbenos a {email}.",
-  "contactForm.mailOpened": "Se ha abierto tu programa de correo con el mensaje ya escrito: envíalo desde allí.",
+  "contactForm.mailOpened":
+    "El mensaje aún no se ha enviado: envíalo desde tu programa de correo, que se abre con el texto ya escrito. Si no se abre, escríbenos a {email}.",
+  "contactForm.protected": "Formulario protegido contra el spam con Cloudflare Turnstile.",
   "contactForm.mailSubject": "Solicitud de consulta de {name}",
   "contactForm.title": "Solicita una consulta",
   "contactForm.lead": "Déjame tus datos: te respondo lo antes posible.",

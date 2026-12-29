@@ -51,6 +51,21 @@ export function isAcceptedFile(file: Pick<FileLike, "name" | "type">): boolean {
 }
 
 /**
+ * Real format of a file from its first bytes, or null when it is none of the
+ * accepted ones. The name alone proves nothing, so the server checks this too.
+ */
+export function detectFileType(head: Uint8Array): string | null {
+  const text = String.fromCharCode(...head.subarray(0, 1024));
+  if (text.startsWith("\xff\xd8\xff")) return "image/jpeg";
+  if (text.startsWith("\x89PNG\r\n\x1a\n")) return "image/png";
+  if (text.startsWith("RIFF") && text.slice(8, 12) === "WEBP") return "image/webp";
+  if (text.slice(4, 8) === "ftyp" && /^(hei[cxms]|hev[cxms]|mif1|msf1)$/.test(text.slice(8, 12))) return "image/heic";
+  // Some programs write a few bytes before the PDF header
+  if (text.includes("%PDF-")) return "application/pdf";
+  return null;
+}
+
+/**
  * Adds files to those already chosen in the form, in order, keeping the
  * limits: a file is refused for its format, for the count or for the total size.
  */

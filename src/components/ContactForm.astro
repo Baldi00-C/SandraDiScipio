@@ -10,9 +10,10 @@
  */
 import { contact } from "../data/contact";
 import { pathFor, useTranslations, type Locale } from "../i18n";
-import type { UiKey } from "../i18n/ui/it";
-import { contactSubjects, type ContactSubject } from "../lib/contact-form";
+import { contactSubjectLabels, contactSubjects } from "../lib/contact-form";
+import { honeypotField } from "../lib/form-api";
 import { buttonClasses, fieldClasses } from "./classes";
+import Honeypot from "./Honeypot.astro";
 import PhonePrefix from "./PhonePrefix.astro";
 import SelectChevron from "./SelectChevron.astro";
 
@@ -26,12 +27,6 @@ interface Props {
 const { locale, id, full = false } = Astro.props;
 const t = useTranslations(locale);
 const [privacyBefore, privacyAfter] = t("contactForm.privacy").split("{link}");
-const subjectLabels: Record<ContactSubject, UiKey> = {
-  renovation: "contactForm.subjectRenovation",
-  interior: "contactForm.subjectInterior",
-  architecture: "contactForm.subjectArchitecture",
-  other: "contactForm.subjectOtherOption",
-};
 const textFields: {
   name: string;
   type: "text" | "email" | "tel";
@@ -90,10 +85,14 @@ const textFields: {
   data-sending={t("contactForm.sending")}
   data-sent={t("contactForm.sent")}
   data-failed={t("contactForm.failed").replace("{email}", contact.email)}
-  data-mail-opened={t("contactForm.mailOpened")}
+  data-sent-without-copy={t("contactForm.sentWithoutCopy")}
+  data-rate-limited={t("contactForm.rateLimited").replace("{email}", contact.email)}
+  data-mail-opened={t("contactForm.mailOpened").replace("{email}", contact.email)}
   data-error-one={t("contactForm.errorCountOne")}
   data-error-many={t("contactForm.errorCountMany")}
 >
+  <input type="hidden" name="locale" value={locale} />
+  <Honeypot name={honeypotField} />
   {full && (
     <div class="flex flex-col gap-2">
       <h2 id={`${id}-title`} class="type-h2">
@@ -154,7 +153,7 @@ const textFields: {
               {t("contactForm.subjectPlaceholder")}
             </option>
             {contactSubjects.map((subject) => (
-              <option value={subject}>{t(subjectLabels[subject])}</option>
+              <option value={subject}>{t(contactSubjectLabels[subject])}</option>
             ))}
           </select>
           <SelectChevron />
@@ -238,10 +237,12 @@ const textFields: {
       <p class="type-control text-feedback-error">{t("contactForm.errorTitle")}</p>
       <p class="type-body-small" data-error-count></p>
     </div>
+    <div class="empty:hidden" data-turnstile></div>
     <button type="submit" class={buttonClasses("primary")} data-submit>
       {full ? t("contactForm.send") : t("contactForm.submit")}
     </button>
     <p class="type-body-small text-text-secondary" role="status" aria-live="polite" data-status></p>
+    <p class="type-caption text-text-secondary">{t("contactForm.protected")}</p>
   </div>
 </form>
 

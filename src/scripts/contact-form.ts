@@ -1,12 +1,12 @@
 /**
  * Contact form behaviour (D-122): checks the fields on send, shows each error
  * in place of the help text and moves the focus to the first wrong field.
- * With `PUBLIC_CONTACT_ENDPOINT` the form is posted there; without it the
+ * The Worker sends the emails (T-05.3); while sending is not configured the
  * visitor's email app opens with the message already written.
  */
 import { contactMailtoHref, invalidContactFields, type ContactField } from "../lib/contact-form";
-
-const endpoint: string = (import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined) ?? "";
+import { sendForm } from "../lib/form-api";
+import { getTurnstileToken } from "./turnstile";
 
 function showErrors(form: HTMLFormElement, invalid: ContactField[]): void {
   form.querySelectorAll<HTMLElement>("[data-field]").forEach((field) => {
@@ -70,25 +70,35 @@ function initForm(form: HTMLFormElement): void {
       return;
     }
 
-    if (!endpoint) {
-      const mailSubject = (form.dataset.subject ?? "").replace("{name}", values.name.trim());
-      window.location.href = contactMailtoHref(form.dataset.to ?? "", mailSubject, values);
-      if (status) status.textContent = form.dataset.mailOpened ?? "";
-      return;
-    }
-
     if (submit) submit.disabled = true;
     if (status) status.textContent = form.dataset.sending ?? "";
-    try {
-      const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!response.ok) throw new Error(String(response.status));
-      form.reset();
-      if (status) status.textContent = form.dataset.sent ?? "";
-    } catch {
-      if (status) status.textContent = form.dataset.failed ?? "";
-    } finally {
-      if (submit) submit.disabled = false;
+    const turnstile = form.querySelector<HTMLElement>("[data-turnstile]")!;
+    const language = String(data.get("locale") ?? "auto");
+    const outcome = await sendForm("contact", data, (siteKey) =>
+      getTurnstileToken(turnstile, siteKey, "contact", language)
+    );
+    if (submit) submit.disabled = false;
+
+    if (outcome === "unavailable") {
+      const mailSubject = (form.dataset.subject ?? "").replace("{name}", values.name.trim());
+      window.location.href = contactMailtoHref(form.dataset.to ?? "", mailSubject, values);
     }
+    if (outcome === "sent" || outcome === "sentWithoutCopy") {
+      // The prefix was chosen from where the visitor is (D-124): keep it
+      const prefix = form.querySelector<HTMLSelectElement>("[data-phone-prefix]");
+      const country = prefix?.value ?? "";
+      form.reset();
+      if (prefix) prefix.value = country;
+      if (subjectOther) subjectOther.hidden = true;
+    }
+    const messages = {
+      sent: form.dataset.sent,
+      sentWithoutCopy: form.dataset.sentWithoutCopy,
+      unavailable: form.dataset.mailOpened,
+      rateLimited: form.dataset.rateLimited,
+      failed: form.dataset.failed,
+    };
+    if (status) status.textContent = messages[outcome] ?? "";
   });
 }
 

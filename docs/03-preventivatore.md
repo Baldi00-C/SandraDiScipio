@@ -1,7 +1,7 @@
 ---
 title: Preventivatore — flusso e bozze dei questionari
 stato: flusso DECISO; domande APPROVATE dall'utente (T-08.1), da validare con Sandra
-ultimo_aggiornamento: 2026-12-17
+ultimo_aggiornamento: 2026-12-29
 ---
 
 # Preventivatore
@@ -96,4 +96,4 @@ Scopo: capire a fondo i desideri di chi vuole solo il progetto digitale (render,
 
 - Pagina: `src/pages/[lang]/[quote]/index.astro`; ancore `#turnkey` (Chiavi in mano) e `#design` (Solo progetto).
 - Domande: `src/lib/quote.ts`; testi IT/EN/ES: `src/i18n/quote/` (EN ed ES tradotti dall'AI, da rivedere secondo D-007).
-- Invio: `src/lib/quote-submit.ts` manda un `multipart/form-data` all'endpoint di T-05.3 (`PUBLIC_QUOTE_ENDPOINT`). Campi: `path`, `locale`, una voce per risposta (ripetuta per le scelte multiple e i link `referenceLinks`), `privacy=accepted`, file in `attachments` e `referenceFiles`. Senza endpoint non parte nulla e la conferma mostra "Anteprima del sito".
+- Invio (D-125): `src/lib/form-api.ts` manda un `multipart/form-data` a `/api/quote/`; il Worker controlla di nuovo le risposte (`src/server/quote-request.ts`) e spedisce le email (`src/server/email.ts`). Campi: `path`, `locale`, una voce per risposta (ripetuta per le scelte multiple e i link `referenceLinks`), `privacy=accepted`, file in `attachments` e `referenceFiles`, più il codice di Turnstile e l'honeypot vuoto. Se l'invio non è configurato non parte nulla: la pagina resta sul riepilogo con "Richiesta non inviata" e tiene le risposte.

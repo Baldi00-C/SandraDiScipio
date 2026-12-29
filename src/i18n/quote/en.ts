@@ -315,15 +315,20 @@ export const quoteEn: QuoteDictionary = {
     sending: "Sending…",
     sendErrorTitle: "Request not sent",
     sendErrorText: "Something went wrong. Please try again shortly or message me on WhatsApp.",
+    sendUnavailableText:
+      "Online sending is not active yet, so your request has not left. Your answers stay here until you close the page: in the meantime, message me on WhatsApp.",
+    sendRateLimitedText:
+      "There have been too many attempts in a short time. Try again in a minute or message me on WhatsApp.",
+    protected: "This form is protected from spam by Cloudflare Turnstile.",
     announce: "{step}: {title}",
   },
   sent: {
     eyebrow: "Request sent",
     title: "Thank you, {name}. Your project is in good hands.",
     text: "A copy of the sheet is on its way to {email}. I will study your project and get back to you {channel} to talk it over.",
+    textWithoutCopy:
+      "I have received your sheet, but I could not send the copy to {email}. I will study your project and get back to you {channel} to talk it over.",
     channels: { email: "by email", phone: "by phone", whatsapp: "on WhatsApp" },
-    draftTitle: "Website preview",
-    draftText: "Email sending is not active yet: this request has not been sent.",
     projects: "See the projects",
     home: "Back to the home page",
   },

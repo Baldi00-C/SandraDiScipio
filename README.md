@@ -25,7 +25,7 @@ Knowledge base operativa: [docs/agent_kb/](docs/agent_kb/README.md), con mappa d
 | Requisiti business V.0 | Chiusi |
 | Stack tecnologico | Deciso |
 | Design (mockup Figma) | Base comune fatta (F1): stile (T-02.2), elementi globali (T-02.3) e componenti comuni (T-02.4: pulsanti, card progetto, campi dei form, messaggi). Mockup delle pagine (F3) fatti: Progetti (T-04.1), Contatti (T-05.1), Home (T-09.2, con immagini di esempio), Chi sono (T-06.1), Servizi (T-07.1) e Preventivatore (T-08.2: scheda progetto con moodboard) |
-| Sviluppo V.0 | In corso: setup tecnico (F2). Elementi globali (header, menu, footer, WhatsApp) e pagine segnaposto nelle tre lingue fatti (T-03.7). Deploy su Cloudflare con anteprime delle PR fatto (T-03.4). Progetti in bozza fatti: content collection (T-04.2), elenco (T-04.3) e scheda con visore delle immagini (T-04.4); con le correzioni di Sandra (S-15) una sola lista, titoli con il luogo, niente anno e i 3 progetti del Workshop MID (T-15.1, T-10.2). Contatti: pagina con recapiti (T-05.2), form in arrivo (T-05.3). Home in bozza (T-09.3), resa più essenziale con le correzioni di Sandra (T-15.4). Chi sono con foto e testi veri (T-06.2, testi aggiornati in T-15.2). Servizi (T-07.2, testi aggiornati in T-15.2). Stile aggiornato con le correzioni di Sandra (T-15.3): font del logo, palette nero e rosa, velatura rosa sulle foto dei progetti, icone dei servizi; apertura della Home più rosa, titoli in grassetto con parole chiave in corsivo grassetto rosa, icone dei servizi Material Symbols di Google Fonts (T-15.6); schede progetto con foto ritoccate senza velatura e tipografia editoriale, elenco Progetti a moodboard (T-15.7); apertura della Home in stile Swiss sulla foto intera che sfuma al bianco, aperta dalla luce del mouse; menù fisso in alto; moodboard dei Progetti che si allarga al passaggio; form contatti nella Home e nella pagina Contatti, prefisso del paese nei campi telefono (T-15.8). Preventivatore (T-08.3 → T-08.6): scelta del percorso, Chiavi in mano e Solo progetto con scheda progetto, moodboard (con la foto della propria moodboard, T-15.5) e allegati; invio da collegare con T-05.3 |
+| Sviluppo V.0 | In corso: setup tecnico (F2). Elementi globali (header, menu, footer, WhatsApp) e pagine segnaposto nelle tre lingue fatti (T-03.7). Deploy su Cloudflare con anteprime delle PR fatto (T-03.4). Progetti in bozza fatti: content collection (T-04.2), elenco (T-04.3) e scheda con visore delle immagini (T-04.4); con le correzioni di Sandra (S-15) una sola lista, titoli con il luogo, niente anno e i 3 progetti del Workshop MID (T-15.1, T-10.2). Contatti: pagina con recapiti (T-05.2), form (T-15.8). Home in bozza (T-09.3), resa più essenziale con le correzioni di Sandra (T-15.4). Chi sono con foto e testi veri (T-06.2, testi aggiornati in T-15.2). Servizi (T-07.2, testi aggiornati in T-15.2). Stile aggiornato con le correzioni di Sandra (T-15.3): font del logo, palette nero e rosa, velatura rosa sulle foto dei progetti, icone dei servizi; apertura della Home più rosa, titoli in grassetto con parole chiave in corsivo grassetto rosa, icone dei servizi Material Symbols di Google Fonts (T-15.6); schede progetto con foto ritoccate senza velatura e tipografia editoriale, elenco Progetti a moodboard (T-15.7); apertura della Home in stile Swiss sulla foto intera che sfuma al bianco, aperta dalla luce del mouse; menù fisso in alto; moodboard dei Progetti che si allarga al passaggio; form contatti nella Home e nella pagina Contatti, prefisso del paese nei campi telefono (T-15.8). Preventivatore (T-08.3 → T-08.6): scelta del percorso, Chiavi in mano e Solo progetto con scheda progetto, moodboard (con la foto della propria moodboard, T-15.5) e allegati. Invio dei moduli nel codice (T-05.3, T-05.4): endpoint sul Worker, email con Resend, Turnstile, honeypot e limite di invii; si attiva con i segreti su Cloudflare |
 
 ## Stack deciso
 
@@ -104,6 +104,29 @@ Serve solo per rifarla da zero, sempre nell'account che possiede il dominio.
 
 4. Variabili di build (**Advanced settings**): `SITE_URL` = `https://sandra-di-scipio.discipiosandra.workers.dev`, poi `https://sandradiscipio.com` in T-14.1.
 5. Nelle impostazioni del Worker lasciare attivi **workers.dev** e **Preview URLs**.
+
+### Attivare l'invio dei moduli
+
+Form contatti e preventivatore spediscono le email dal Worker (T-05.3, T-05.4, D-125). Finché manca uno dei tre segreti obbligatori non parte nulla e la pagina lo dice al visitatore. Account, chiavi e segreti li crea l'utente: non vanno mai nel repository né in chat.
+
+1. **Resend** (<https://resend.com>): creare l'account, aggiungere il dominio `sandradiscipio.com` e copiare i record DNS indicati nella zona DNS del dominio su Cloudflare. Servono solo a spedire: non collegano il dominio al sito (T-14.1). Quando il dominio risulta verificato, creare una chiave API con il solo permesso di invio.
+2. **Turnstile** (Cloudflare → **Turnstile** → **Add widget**): modalità **Managed**, hostname `discipiosandra.workers.dev` (vale anche per le anteprime) e `sandradiscipio.com`.
+3. **Segreti** (Cloudflare → Worker `sandra-di-scipio` → **Settings** → **Variables and Secrets**), tutti di tipo **Secret**, poi **Deploy**:
+
+   | Nome | Valore | Obbligatorio |
+   | --- | --- | --- |
+   | `RESEND_API_KEY` | Chiave API di Resend | Sì |
+   | `TURNSTILE_SITE_KEY` | Site key del widget | Sì |
+   | `TURNSTILE_SECRET_KEY` | Secret key del widget | Sì |
+   | `FORMS_TO_EMAIL` | Casella che riceve le richieste, se diversa da quella pubblica in `src/data/contact.ts`; utile per le prove | No |
+   | `FORMS_FROM_EMAIL` | Mittente, se diverso da `Sandra Di Scipio <noreply@sandradiscipio.com>` | No |
+
+4. Rilanciare la build dell'anteprima e aprire `/api/forms/` sul suo indirizzo: deve rispondere `"ready":true`.
+5. Provare i due moduli, il preventivatore anche con 5 file per 20 MB in tutto. Se la richiesta con gli allegati si ferma con l'errore 1102, il tempo CPU del piano gratuito non basta e serve il piano Workers a pagamento (5 $/mese, D-026).
+
+I segreti valgono per produzione e anteprime. Durante le prove impostare `FORMS_TO_EMAIL` sulla propria casella, poi toglierlo.
+
+In locale: copiare `.dev.vars.example` in `.dev.vars` (escluso da Git), che usa le chiavi di prova pubbliche di Turnstile.
 
 ## POC archiviato
 

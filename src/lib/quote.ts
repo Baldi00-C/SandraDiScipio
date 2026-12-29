@@ -226,6 +226,9 @@ export const moodboardOptions = {
   materials: ["wood", "stone", "brick", "metal", "naturalFabrics", "resin"],
 } as const;
 
+/** Most reference links a request can carry. */
+export const maxReferenceLinks = 10;
+
 /** Contact preferences: the phone becomes required for phone and WhatsApp (D-097). */
 export const contactPreferences = ["email", "phone", "whatsapp"] as const;
 export type ContactPreference = (typeof contactPreferences)[number];

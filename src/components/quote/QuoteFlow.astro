@@ -9,8 +9,10 @@
  */
 import { pathFor, type Locale } from "../../i18n";
 import type { QuoteDictionary } from "../../i18n/quote";
+import { honeypotField } from "../../lib/form-api";
 import { fill, questionnaires, type QuotePath } from "../../lib/quote";
 import { buttonClasses, editorialLinkClasses, fieldClasses } from "../classes";
+import Honeypot from "../Honeypot.astro";
 import ContactFields from "./ContactFields.astro";
 import FileUpload from "./FileUpload.astro";
 import Moodboard from "./Moodboard.astro";
@@ -77,6 +79,7 @@ const scriptText = {
     >
       <input type="hidden" name="path" value={path} />
       <input type="hidden" name="locale" value={locale} />
+      <Honeypot name={honeypotField} />
       {screens.map((screen, index) => {
         const screenText = text.screens[screen.id as keyof typeof text.screens];
         const sole = screen.fields.length === 1;
@@ -209,13 +212,21 @@ const scriptText = {
               </label>
               <p id={`${path}-privacy-error`} class={fieldClasses.error} data-error hidden></p>
             </div>
-            <div class="border-l-2 border-feedback-error bg-background-subtle p-4" role="alert" data-send-error hidden>
+            <div class="empty:hidden" data-turnstile></div>
+            <div
+              class="border-l-2 border-feedback-error bg-background-subtle p-4"
+              role="alert"
+              tabindex="-1"
+              data-send-error
+              hidden
+            >
               <p class="type-control text-feedback-error">{ui.sendErrorTitle}</p>
-              <p class="type-body-small">{ui.sendErrorText}</p>
+              <p class="type-body-small" data-send-error-text></p>
             </div>
             <button type="submit" class={buttonClasses("primary", "default", true)} data-send>
               {ui.send}
             </button>
+            <p class="type-caption text-text-secondary">{ui.protected}</p>
             <noscript>
               <p class="type-body-small">{text.choice.noscript}</p>
             </noscript>
@@ -265,10 +276,6 @@ const scriptText = {
         <p class="type-eyebrow text-feedback-success uppercase">{text.sent.eyebrow}</p>
         <p class="type-display-large" data-sent-title></p>
         <p class="type-body-large text-text-secondary" data-sent-text></p>
-        <div class="border-l-2 border-border-strong bg-background-subtle p-4" data-sent-draft hidden>
-          <p class="type-control">{text.sent.draftTitle}</p>
-          <p class="type-body-small">{text.sent.draftText}</p>
-        </div>
         <div class="flex flex-wrap items-center gap-8 pt-2">
           <a href={pathFor("projects", locale)} class={buttonClasses("secondary")}>
             {text.sent.projects}

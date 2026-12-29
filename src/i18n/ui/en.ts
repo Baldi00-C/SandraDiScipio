@@ -93,9 +93,16 @@ export const en: UiDictionary = {
   "contactForm.privacyError": "Error: your consent to the processing of data is needed to send.",
   "contactForm.submit": "Request a consultation",
   "contactForm.sending": "Sending…",
-  "contactForm.sent": "Thank you! Your message has arrived: we will reply as soon as possible.",
+  "contactForm.sent":
+    "Thank you! Your message has arrived and a copy is on its way to your inbox: we will reply as soon as possible.",
+  "contactForm.sentWithoutCopy":
+    "Thank you! Your message has arrived, but we could not email you the copy: we will reply as soon as possible.",
+  "contactForm.rateLimited":
+    "The message was not sent: too many attempts in a short time. Try again in a minute or write to us at {email}.",
   "contactForm.failed": "The message was not sent. Try again or write to us at {email}.",
-  "contactForm.mailOpened": "Your email app has opened with the message already written: send it from there.",
+  "contactForm.mailOpened":
+    "The message has not been sent yet: send it from your email app, which opens with the text already written. If it does not open, write to us at {email}.",
+  "contactForm.protected": "This form is protected from spam by Cloudflare Turnstile.",
   "contactForm.mailSubject": "Consultation request from {name}",
   "contactForm.title": "Request a consultation",
   "contactForm.lead": "Leave your details: I will reply as soon as possible.",

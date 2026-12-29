@@ -1,0 +1,15 @@
+---
+/**
+ * Honeypot (D-030, T-05.4): a field hidden from people, screen readers and the
+ * keyboard. Only bots fill it, and the Worker refuses what they send.
+ */
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<div class="absolute -left-[9999px] size-px overflow-hidden" aria-hidden="true">
+  <input type="text" name={name} value="" tabindex="-1" autocomplete="off" data-honeypot />
+</div>
