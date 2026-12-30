@@ -172,6 +172,15 @@ const quickContacts = [
                     </svg>
                   </summary>
                   <ul class="mobile-projects-list mt-1 mb-4 flex flex-col border-l border-border-default pl-5">
+                    <li>
+                      <a
+                        href={pathFor("projects", locale)}
+                        aria-current={key === route && !subpath ? "page" : undefined}
+                        class="link-underline type-body inline-flex min-h-11 items-center py-2 font-semibold!"
+                      >
+                        {t("project.back")}
+                      </a>
+                    </li>
                     {projects.map(({ title, location, href, current }) => (
                       <li>
                         <a
@@ -184,15 +193,6 @@ const quickContacts = [
                         </a>
                       </li>
                     ))}
-                    <li>
-                      <a
-                        href={pathFor("projects", locale)}
-                        aria-current={key === route && !subpath ? "page" : undefined}
-                        class="link-underline type-body inline-flex min-h-11 items-center py-2 font-semibold!"
-                      >
-                        {t("project.back")}
-                      </a>
-                    </li>
                   </ul>
                 </details>
               ) : (
