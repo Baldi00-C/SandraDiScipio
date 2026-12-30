@@ -1,6 +1,6 @@
 ---
 title: Contesto operativo e mappa del codice
-ultimo_aggiornamento: 2026-12-29
+ultimo_aggiornamento: 2026-12-30
 ---
 
 # Contesto e codice
@@ -19,7 +19,7 @@ Sandra è la PO; le decisioni quotidiane si prendono con l'utente. Non inventare
 | `src/pages/[lang]/index.astro` | Home (T-09.3, D-090, T-15.4): apertura, «Ogni spazio ha una storia» con link a preventivatore e servizi, contatti. Foto libere da Unsplash in `src/assets/home/` (D-108); progetti in evidenza e servizi tolti (D-109); apertura con velo sfumato rosa (D-110) |
 | `src/pages/[lang]/[projects]/index.astro` | Elenco dei progetti in una sola griglia (T-04.3, D-086, D-104) |
 | `src/pages/[lang]/[projects]/[project].astro` | Scheda progetto con visore delle immagini (T-04.4, D-087); `src/scripts/image-viewer.ts` e `src/lib/viewer.ts`. Tavole dei progetti del workshop a moodboard con `src/components/MoodboardGallery.astro` (D-104) |
-| `src/pages/[lang]/[about]/index.astro` | Pagina Chi sono (T-06.2, D-093): foto in `src/assets/about/`, testi `about.*` dai dizionari |
+| `src/pages/[lang]/[about]/index.astro` | Pagina Chi sono (T-06.2, D-093, D-129): foto in `src/assets/about/`, testi `about.*` dai dizionari; esperienze lavorative e dettagli degli studi sono segnaposto tra parentesi quadre |
 | `src/pages/[lang]/[services]/index.astro` | Pagina Servizi (T-07.2, D-094); servizi e percorso del preventivatore in `src/data/services.ts` |
 | `src/pages/[lang]/[contact]/index.astro` | Pagina Contatti con recapiti (T-05.2, D-088) |
 | `src/pages/[lang]/[quote]/index.astro` | Preventivatore (S-08, D-095 → D-103): scelta del percorso e i due questionari `#turnkey` e `#design` in `src/components/quote/` (un `<form>` per percorso, scheda progetto, riepilogo, conferma). Domande in `src/lib/quote.ts`, testi in `src/i18n/quote/`, comportamento in `src/scripts/quote.ts`, allegati in `src/lib/attachments.ts` e `src/scripts/quote-files.ts`, invio in `src/lib/form-api.ts` (D-125) |
