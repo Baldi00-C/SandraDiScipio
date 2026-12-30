@@ -101,6 +101,14 @@
     animation: hero-settle 14000ms ease-out both;
   }
 
+  /* 13 / Projects list (D-133): while a card fades in, its photo settles from
+     110 % to 100 % in 1.8 s with an easy ease, one card after the other. The
+     hover zoom uses the separate `scale` property, so the two never clash */
+  html.js .is-revealed .project-card-large img {
+    animation: photo-settle 1800ms var(--ease-curtain) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
   /* 12 / Editorial arrows move 8 px over 400 ms on hover */
   .motion-arrow {
     display: inline-block;
@@ -159,7 +167,8 @@ html.motion-off .curtain > span {
 
 html.motion-off body,
 html.motion-off .hero-line > span,
-html.motion-off .hero-fade {
+html.motion-off .hero-fade,
+html.motion-off .project-card-large img {
   animation: none !important;
 }
 
@@ -179,6 +188,12 @@ html.motion-off .hero-fade {
 @keyframes hero-settle {
   from {
     transform: scale(1.12);
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    transform: scale(1.1);
   }
 }
 
