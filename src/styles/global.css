@@ -228,7 +228,10 @@ html:not(.js) .quote-nav {
 .project-card-large .media-rose img {
   transition:
     filter 500ms var(--ease-editorial) 200ms,
-    transform var(--duration-reveal) var(--ease-editorial);
+    scale var(--duration-reveal) var(--ease-editorial);
+}
+.project-card-large .media-plan img {
+  transition: scale var(--duration-reveal) var(--ease-editorial);
 }
 .project-card-large .media-rose::after {
   transition: opacity 500ms var(--ease-editorial);
@@ -239,7 +242,7 @@ html:not(.js) .quote-nav {
     filter: none;
     transition:
       filter 500ms var(--ease-editorial),
-      transform var(--duration-reveal) var(--ease-editorial);
+      scale var(--duration-reveal) var(--ease-editorial);
   }
   .project-card-large:is(:hover, :focus-visible) .media-rose::after {
     opacity: 0;
