@@ -8,17 +8,9 @@
    ========================================================================== */
 
 @theme {
-  /* 03 / Photo curtain reveal */
-  --ease-curtain: cubic-bezier(0.7, 0, 0.2, 1);
-  /* Symmetric "easy ease": soft start and soft landing (D-128) */
-  --ease-easy: cubic-bezier(0.33, 0, 0.67, 1);
-}
-
-/* Home photos: quicker curtain with an easy ease (D-128) */
-.curtain-quick {
-  --curtain-duration: 850ms;
-  --curtain-step: 60ms;
-  --curtain-ease: var(--ease-easy);
+  /* 03 / Photo curtain reveal: symmetric "easy ease", soft start and soft
+     landing (D-128) */
+  --ease-curtain: cubic-bezier(0.33, 0, 0.67, 1);
 }
 
 /* Curtain strips are decoration only: hidden unless they can animate */
@@ -60,8 +52,8 @@
   }
 
   /* 03 / Photo curtain reveal: 7 vertical strips in the surrounding surface
-     color retract upward, 80 ms apart, 1.1 s; the image itself never fades.
-     `.curtain-quick` on an ancestor overrides pace and easing */
+     color retract upward, 60 ms apart, 850 ms (D-128); the image itself
+     never fades */
   html.js .curtain {
     position: absolute;
     inset: 0;
@@ -75,8 +67,8 @@
     margin-right: -1px; /* no hairline gaps between strips */
     background-color: var(--curtain-color, var(--color-background-canvas));
     transform-origin: top;
-    transition: transform var(--curtain-duration, var(--duration-reveal)) var(--curtain-ease, var(--ease-curtain));
-    transition-delay: calc(var(--reveal-delay, 0ms) + var(--strip) * var(--curtain-step, 80ms));
+    transition: transform 850ms var(--ease-curtain);
+    transition-delay: calc(var(--reveal-delay, 0ms) + var(--strip) * 60ms);
   }
 
   html.js .is-revealed > .curtain > span,
