@@ -5,10 +5,13 @@
  *   switcher, 80 px high.
  * - Below: compact logo, language dropdown and menu button, 68 px high. The
  *   menu opens full screen in a modal <dialog> (Esc, × or a link close it).
+ * - Projects (D-134): on desktop the item opens a horizontal band with every
+ *   project; in the mobile menu it unfolds the same list.
  * - Stays fixed at the top of the window while the page scrolls (D-119).
  */
 import { contact, emailHref, phoneHref, whatsappHref } from "../data/contact";
 import { mainNav, pathFor, routeLabels, useTranslations, type Locale, type RouteKey } from "../i18n";
+import { getProjects } from "../lib/project-entries";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import Logo from "./Logo.astro";
 
@@ -22,6 +25,12 @@ interface Props {
 const { locale, route, subpath } = Astro.props;
 const t = useTranslations(locale);
 const homeHref = pathFor("home", locale);
+const projects = (await getProjects(locale)).map(({ slug, title, location }) => ({
+  title,
+  location,
+  href: pathFor("projects", locale, slug),
+  current: route === "projects" && slug === subpath,
+}));
 const newTab = t("contact.newTab");
 const quickContacts = [
   { label: t("contact.whatsapp"), href: whatsappHref(t("whatsapp.message")), external: true },
@@ -40,14 +49,55 @@ const quickContacts = [
       <nav aria-label={t("nav.main")}>
         <ul class="flex items-center gap-1">
           {mainNav.map((key) => (
-            <li>
+            <li
+              class:list={["flex h-header items-center", key === "projects" && "projects-menu"]}
+              data-projects-menu={key === "projects" ? "" : undefined}
+            >
               <a
                 href={pathFor(key, locale)}
                 aria-current={key === route ? "page" : undefined}
-                class="link-underline type-control inline-flex min-h-10 items-center px-2"
+                class:list={[
+                  "link-underline type-control inline-flex min-h-10 items-center pl-2",
+                  key === "projects" ? "pr-0.5" : "pr-2",
+                ]}
               >
                 {t(routeLabels[key])}
               </a>
+              {key === "projects" && (
+                <>
+                  <button
+                    type="button"
+                    class="inline-flex h-10 w-6 items-center justify-center hover:text-action-hover"
+                    aria-expanded="false"
+                    aria-controls="projects-menu-panel"
+                    data-projects-toggle
+                  >
+                    <span class="sr-only">{t("nav.showProjects")}</span>
+                    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="projects-menu-arrow size-3">
+                      <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.25" />
+                    </svg>
+                  </button>
+                  <div
+                    id="projects-menu-panel"
+                    class="projects-menu-panel border-b border-border-default bg-background-canvas"
+                  >
+                    <ul class="container-site flex gap-gutter py-6">
+                      {projects.map(({ title, location, href, current }) => (
+                        <li class="min-w-0 flex-1">
+                          <a
+                            href={href}
+                            aria-current={current ? "page" : undefined}
+                            class="group flex h-full flex-col gap-1 border-t border-border-default pt-3 transition-colors duration-fast ease-editorial hover:border-action-hover hover:text-action-hover aria-[current=page]:border-action-hover aria-[current=page]:text-action-hover"
+                          >
+                            <span class="type-control font-semibold!">{title}</span>
+                            <span class="type-body-small text-text-secondary">{location}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </>
+              )}
             </li>
           ))}
         </ul>
@@ -107,14 +157,54 @@ const quickContacts = [
         <ul class="flex flex-col gap-1">
           {mainNav.map((key) => (
             <li>
-              <a
-                href={pathFor(key, locale)}
-                aria-current={key === route ? "page" : undefined}
-                class="group type-h2 inline-flex items-center gap-3 py-2 hover:text-action-hover aria-[current=page]:text-action-hover"
-              >
-                <span aria-hidden="true" class="hidden h-px w-6 bg-action-hover group-aria-[current=page]:block" />
-                {t(routeLabels[key])}
-              </a>
+              {key === "projects" ? (
+                <details class="mobile-projects">
+                  <summary
+                    class:list={[
+                      "type-h2 inline-flex cursor-pointer list-none items-center gap-3 py-2 hover:text-action-hover",
+                      key === route && "text-action-hover",
+                    ]}
+                  >
+                    {key === route && <span aria-hidden="true" class="h-px w-6 bg-action-hover" />}
+                    {t(routeLabels[key])}
+                    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false" class="mobile-projects-arrow size-5">
+                      <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="0.9" />
+                    </svg>
+                  </summary>
+                  <ul class="mobile-projects-list mt-1 mb-4 flex flex-col border-l border-border-default pl-5">
+                    {projects.map(({ title, location, href, current }) => (
+                      <li>
+                        <a
+                          href={href}
+                          aria-current={current ? "page" : undefined}
+                          class="flex min-h-11 flex-col justify-center py-2 hover:text-action-hover aria-[current=page]:text-action-hover"
+                        >
+                          <span class="type-body font-semibold!">{title}</span>
+                          <span class="type-body-small text-text-secondary">{location}</span>
+                        </a>
+                      </li>
+                    ))}
+                    <li>
+                      <a
+                        href={pathFor("projects", locale)}
+                        aria-current={key === route && !subpath ? "page" : undefined}
+                        class="link-underline type-body inline-flex min-h-11 items-center py-2 font-semibold!"
+                      >
+                        {t("project.back")}
+                      </a>
+                    </li>
+                  </ul>
+                </details>
+              ) : (
+                <a
+                  href={pathFor(key, locale)}
+                  aria-current={key === route ? "page" : undefined}
+                  class="group type-h2 inline-flex items-center gap-3 py-2 hover:text-action-hover aria-[current=page]:text-action-hover"
+                >
+                  <span aria-hidden="true" class="hidden h-px w-6 bg-action-hover group-aria-[current=page]:block" />
+                  {t(routeLabels[key])}
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -144,7 +234,9 @@ const quickContacts = [
 </header>
 
 <script>
+  import { setupProjectsMenu } from "../scripts/projects-menu";
   import { setupSiteMenu } from "../scripts/site-menu";
 
   setupSiteMenu(document);
+  setupProjectsMenu(document);
 </script>

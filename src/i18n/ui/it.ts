@@ -149,6 +149,7 @@ export const it = {
   "nav.about": "Chi sono",
   "nav.services": "Servizi",
   "nav.projects": "Progetti",
+  "nav.showProjects": "Mostra i progetti",
   "nav.quote": "Preventivatore",
   "nav.contact": "Contatti",
   "nav.skip": "Vai al contenuto",

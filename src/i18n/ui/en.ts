@@ -147,6 +147,7 @@ export const en: UiDictionary = {
   "nav.about": "About",
   "nav.services": "Services",
   "nav.projects": "Projects",
+  "nav.showProjects": "Show the projects",
   "nav.quote": "Quote",
   "nav.contact": "Contact",
   "nav.skip": "Skip to content",

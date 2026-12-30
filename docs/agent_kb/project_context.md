@@ -33,7 +33,7 @@ Sandra è la PO; le decisioni quotidiane si prendono con l'utente. Non inventare
 | `src/data/contact.ts` | Email, telefono, link WhatsApp con messaggio già scritto (D-076), partita IVA |
 | `src/i18n/ui/` | Dizionari dell'interfaccia; italiano come riferimento delle chiavi |
 | `src/components/classes.ts` | Classi Tailwind di `Button`, `ProjectCard`, `SectionHeading`, `ContactCta`, campi dei form e risposte del preventivatore, condivise con le storie (D-086, D-095) |
-| `src/components/` | Header con menu mobile, selettore lingua, footer, pulsante WhatsApp, logo SVG (`src/assets/brand/`) e metadati canonical/hreflang (D-082) |
+| `src/components/` | Header con menu mobile e tendina dei progetti (D-134, `src/scripts/projects-menu.ts`), selettore lingua, footer, pulsante WhatsApp, logo SVG (`src/assets/brand/`) e metadati canonical/hreflang (D-082) |
 | `src/layouts/BaseLayout.astro` | Struttura HTML comune e lingua della pagina |
 | `src/layouts/PageLayout.astro` | Layout di ogni pagina: header, contenuto, footer e pulsante WhatsApp |
 | `src/scripts/` | Memoria della lingua scelta e apertura/chiusura del menu mobile |
