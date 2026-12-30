@@ -76,6 +76,14 @@
     transform: scaleY(0);
   }
 
+  /* 05 / Parallax of the project page (D-130): the photo is 10 % larger than
+     its frame and drifts by up to 4.5 % of its height; --parallax goes from
+     -1 (entering from below) to 1 (leaving at the top), set in motion.ts */
+  html.js [data-parallax] img {
+    transform: translateY(calc(var(--parallax, 0) * 4.5%)) scale(1.1);
+    will-change: transform;
+  }
+
   /* 01 / Hero typography: lines rise from 110 % below at 300 / 500 / 700 ms
      (1.2 s); lead and link fade up 24 px at 1.1 and 1.3 s (1 s). Home only */
   html.js .hero-line > span {
