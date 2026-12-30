@@ -125,6 +125,16 @@
     transform: translateX(-8px);
   }
 
+  .group:hover .motion-arrow-down,
+  a:hover > .motion-arrow-down {
+    transform: translateY(4px);
+  }
+
+  /* About page: the link to studies and experience scrolls softly (D-138) */
+  html:has(#about-experience) {
+    scroll-behavior: smooth;
+  }
+
   /* 10 / Continuous accents: WhatsApp halo, 100 % → 145 %, fading, 2.8 s */
   .whatsapp-halo {
     animation: halo 2.8s ease-out infinite;

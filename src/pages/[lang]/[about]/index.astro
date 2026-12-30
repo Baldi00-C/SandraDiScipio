@@ -14,6 +14,7 @@ import EditorialLink from "../../../components/EditorialLink.astro";
 import Emphasis from "../../../components/Emphasis.astro";
 import { locales, pathFor, routes, useTranslations, type Locale } from "../../../i18n";
 import PageLayout from "../../../layouts/PageLayout.astro";
+import { plainText } from "../../../lib/emphasis";
 
 export const getStaticPaths = (() =>
   locales.map((lang) => ({ params: { lang, about: routes.about[lang] } }))) satisfies GetStaticPaths;
@@ -97,8 +98,12 @@ const path: { id: string; label: string; steps: Step[] }[] = [
     aria-label={t("nav.about")}
     class="container-site grid gap-12 pt-10 pb-section tablet:grid-cols-12 tablet:gap-gutter tablet:pt-16"
   >
-    <div class="tablet:col-span-5">
-      <div class="relative aspect-[498/660] overflow-hidden" data-curtain>
+    <!-- The photo stays beside the text while studies and experience scroll (D-138) -->
+    <div class="tablet:sticky tablet:top-[calc(var(--spacing-header)+1.5rem)] tablet:col-span-5 tablet:self-start">
+      <div
+        class="relative aspect-[498/660] w-full overflow-hidden tablet:max-h-[calc(100svh-var(--spacing-header)-3rem)]"
+        data-curtain
+      >
         <Image
           src={portrait}
           alt={t("about.photoAlt")}
@@ -116,40 +121,41 @@ const path: { id: string; label: string; steps: Step[] }[] = [
           <Emphasis text={paragraph} />
         </p>
       ))}
-      <div class="pt-4" data-reveal>
+      <div class="flex flex-wrap gap-x-10 gap-y-4 pt-4" data-reveal>
         <EditorialLink href={pathFor("contact", locale)}>{t("about.contactLink")}</EditorialLink>
+        <EditorialLink href="#about-experience" arrow="down">
+          {plainText(t("about.pathTitle"))}
+        </EditorialLink>
       </div>
-    </div>
-  </section>
 
-  <!-- Studies and work experience (D-129) -->
-  <section aria-labelledby="about-path" class="container-site flex flex-col gap-10 pb-section tablet:gap-16">
-    <h2 id="about-path" class="type-h1" data-reveal>
-      <Emphasis text={t("about.pathTitle")} />
-    </h2>
-    <div class="flex flex-col gap-12 tablet:gap-16">
-      {path.map(({ id, label, steps }) => (
-        <div class="flex flex-col gap-4">
-          <h3 id={id} class="type-eyebrow text-text-label uppercase" data-reveal>
-            {label}
-          </h3>
-          <ol aria-labelledby={id} class="grid tablet:grid-cols-2 tablet:gap-x-gutter">
-            {steps.map(({ years, title, place, text }) => (
-              <li
-                class="grid gap-3 border-t border-border-default py-8 mobile:grid-cols-[9rem_1fr] mobile:gap-gutter"
-                data-reveal
-              >
-                <p class="type-h3 text-rose-deep">{years}</p>
-                <div class="flex flex-col gap-2">
-                  <h4 class="type-h3">{title}</h4>
-                  <p class="type-body font-semibold!">{place}</p>
-                  {text && <p class="type-body text-text-secondary">{text}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
+      <!-- Studies and work experience (D-129, D-138) -->
+      <section id="about-experience" aria-labelledby="about-path" class="flex flex-col gap-8 pt-10 tablet:pt-8">
+        <h2 id="about-path" class="type-h2" data-reveal>
+          <Emphasis text={t("about.pathTitle")} />
+        </h2>
+        {path.map(({ id, label, steps }) => (
+          <div class="flex flex-col gap-4">
+            <h3 id={id} class="type-eyebrow text-text-label uppercase" data-reveal>
+              {label}
+            </h3>
+            <ol aria-labelledby={id}>
+              {steps.map(({ years, title, place, text }) => (
+                <li
+                  class="grid gap-2 border-t border-border-default py-6 mobile:grid-cols-[8.5rem_1fr] mobile:gap-gutter"
+                  data-reveal
+                >
+                  <p class="type-h3 text-rose-deep">{years}</p>
+                  <div class="flex flex-col gap-1">
+                    <h4 class="type-h3">{title}</h4>
+                    <p class="type-body font-semibold!">{place}</p>
+                    {text && <p class="type-body text-text-secondary">{text}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </section>
     </div>
   </section>
 
