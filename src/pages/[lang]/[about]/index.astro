@@ -2,8 +2,7 @@
 /**
  * About page (T-06.2, Figma `02 · Chi sono`, D-093): name and role, Sandra's
  * portrait, her text from "SITO WEB.docx" (REQ-CHI-1), studies and work
- * experience (REQ-CHI-2, D-129) and the invitation to get in touch. Texts in
- * square brackets are placeholders: Sandra provides the real ones.
+ * experience (REQ-CHI-2, D-129, D-135) and the invitation to get in touch.
  */
 import type { GetStaticPaths } from "astro";
 import { Image } from "astro:assets";
@@ -23,13 +22,22 @@ const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 
 const paragraphs = [t("about.text1"), t("about.text2"), t("about.text3"), t("about.text4")];
-const path = [
+// From Sandra's CV (D-135), most recent first
+interface Step {
+  years: string;
+  title: string;
+  place: string;
+  text?: string;
+}
+
+const milan = t("about.milan");
+const path: { id: string; label: string; steps: Step[] }[] = [
   {
     id: "about-studies",
     label: t("about.studiesLabel"),
     steps: [
-      { year: "2016", title: t("about.study1Title"), place: t("about.study1Place"), text: t("about.study1Text") },
-      { year: "2018", title: t("about.study2Title"), place: t("about.study2Place"), text: t("about.study2Text") },
+      { years: "2018", title: t("about.master"), place: "SPD, Politecnico di Milano" },
+      { years: "2016", title: t("about.degree"), place: `${t("about.uni")}, Caracas` },
     ],
   },
   {
@@ -37,16 +45,30 @@ const path = [
     label: t("about.workLabel"),
     steps: [
       {
-        year: t("about.work1Year"),
-        title: t("about.work1Title"),
-        place: t("about.work1Place"),
-        text: t("about.work1Text"),
+        years: `2026 – ${t("about.present")}`,
+        title: t("about.roleBoth"),
+        place: t("about.freelance"),
+        text: t("about.workFreelance"),
       },
       {
-        year: t("about.work2Year"),
-        title: t("about.work2Title"),
-        place: t("about.work2Place"),
-        text: t("about.work2Text"),
+        years: "2023 – 2026",
+        title: t("about.roleBoth"),
+        place: `Salvioni Spa / Baxter Cinema, ${milan}`,
+        text: t("about.workSales"),
+      },
+      {
+        years: "2018 – 2023",
+        title: t("about.roleBoth"),
+        place: "Baby and Garden 2 Srl / Biscarini Milano",
+        text: t("about.workSales"),
+      },
+      { years: "2017 – 2018", title: t("about.roleBoth"), place: `Studio Marco Piva, ${milan}` },
+      { years: "2016 – 2017", title: t("about.roleArchitect"), place: "Studio Giaccof Design, Caracas" },
+      {
+        years: "2015 – 2016",
+        title: t("about.roleAssistant"),
+        place: "Inversiones Dosave, C.A., Caracas",
+        text: t("about.workMicrosoft"),
       },
     ],
   },
@@ -105,23 +127,23 @@ const path = [
     <h2 id="about-path" class="type-h1" data-reveal>
       <Emphasis text={t("about.pathTitle")} />
     </h2>
-    <div class="grid gap-12 tablet:grid-cols-2 tablet:gap-gutter">
+    <div class="flex flex-col gap-12 tablet:gap-16">
       {path.map(({ id, label, steps }) => (
         <div class="flex flex-col gap-4">
           <h3 id={id} class="type-eyebrow text-text-label uppercase" data-reveal>
             {label}
           </h3>
-          <ol aria-labelledby={id}>
-            {steps.map(({ year, title, place, text }) => (
+          <ol aria-labelledby={id} class="grid tablet:grid-cols-2 tablet:gap-x-gutter">
+            {steps.map(({ years, title, place, text }) => (
               <li
-                class="grid gap-3 border-t border-border-default py-8 mobile:grid-cols-[6rem_1fr] mobile:gap-gutter"
+                class="grid gap-3 border-t border-border-default py-8 mobile:grid-cols-[9rem_1fr] mobile:gap-gutter"
                 data-reveal
               >
-                <p class="type-h3 text-rose-deep">{year}</p>
+                <p class="type-h3 text-rose-deep">{years}</p>
                 <div class="flex flex-col gap-2">
                   <h4 class="type-h3">{title}</h4>
                   <p class="type-body font-semibold!">{place}</p>
-                  <p class="type-body text-text-secondary">{text}</p>
+                  {text && <p class="type-body text-text-secondary">{text}</p>}
                 </div>
               </li>
             ))}
