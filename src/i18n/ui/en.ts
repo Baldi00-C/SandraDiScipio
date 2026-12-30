@@ -45,7 +45,7 @@ export const en: UiDictionary = {
   "about.text1":
     "My passion for architecture and interior design translates into the design of **tailored spaces**, where aesthetics, functionality and identity meet.",
   "about.text2":
-    "I graduated in **Architecture in Caracas**, Venezuela, in 2016, and completed a specialisation in Interior Design at the **Politecnico di Milano** in 2018.",
+    "I graduated in **Architecture in Caracas**, Venezuela, in 2016, and completed a specialisation in Interior Design at the **Politecnico di Milano** in 2017.",
   "about.text3":
     "I gained experience in architecture studios in Caracas and Milan and worked with **prestigious Italian high-end furniture brands**, developing skills in design, renovation and furnishing advice.",
   "about.text4":

@@ -47,7 +47,7 @@ export const it = {
   "about.text1":
     "La mia passione per l’architettura e l’interior design si traduce nella progettazione di **spazi personalizzati**, dove estetica, funzionalità e identità si incontrano.",
   "about.text2":
-    "Mi sono laureata in **Architettura a Caracas**, in Venezuela, nel 2016, e ho conseguito una specializzazione in Interior Design presso il **Politecnico di Milano** nel 2018.",
+    "Mi sono laureata in **Architettura a Caracas**, in Venezuela, nel 2016, e ho conseguito una specializzazione in Interior Design presso il **Politecnico di Milano** nel 2017.",
   "about.text3":
     "Ho maturato esperienza presso studi di architettura a Caracas e Milano e collaborato con **prestigiosi brand italiani** dell’arredamento di alta gamma, sviluppando competenze nella progettazione, nella ristrutturazione e nella consulenza d’arredo.",
   "about.text4":

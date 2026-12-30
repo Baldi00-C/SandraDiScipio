@@ -45,7 +45,7 @@ export const es: UiDictionary = {
   "about.text1":
     "Mi pasión por la arquitectura y el diseño de interiores se traduce en el diseño de **espacios personalizados**, donde estética, funcionalidad e identidad se encuentran.",
   "about.text2":
-    "Me licencié en **Arquitectura en Caracas**, Venezuela, en 2016, y obtuve una especialización en Diseño de Interiores en el **Politecnico di Milano** en 2018.",
+    "Me licencié en **Arquitectura en Caracas**, Venezuela, en 2016, y obtuve una especialización en Diseño de Interiores en el **Politecnico di Milano** en 2017.",
   "about.text3":
     "He adquirido experiencia en estudios de arquitectura en Caracas y Milán y he colaborado con **prestigiosas marcas italianas** de mobiliario de alta gama, desarrollando competencias en el diseño, la reforma y el asesoramiento en mobiliario.",
   "about.text4":
