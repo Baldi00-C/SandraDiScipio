@@ -24,6 +24,8 @@ export interface QuoteField {
   otherOption?: string;
   /** Options that clear the others when chosen ("Tutto", "Nessuno", "Non so"). */
   exclusive?: readonly string[];
+  /** Options an exclusive one leaves chosen: "Tutto" goes together with "Altro" (D-136). */
+  exclusiveKeeps?: readonly string[];
   /** Ready-made openings for a free text (D-098). */
   prompts?: readonly string[];
   min?: number;
@@ -67,7 +69,23 @@ const rooms: QuoteField = {
   ],
   otherOption: "other",
   exclusive: ["whole"],
+  exclusiveKeeps: ["other"],
 };
+
+/**
+ * Which of the `others` already chosen have to be cleared when `chosen` is
+ * ticked: an exclusive option clears the rest and the rest clears it, except
+ * for the options in `keeps`, which go together with anything.
+ */
+export function optionsToClear(
+  chosen: string,
+  others: readonly string[],
+  exclusive: readonly string[],
+  keeps: readonly string[] = []
+): string[] {
+  if (keeps.includes(chosen)) return [];
+  return others.filter((other) => !keeps.includes(other) && (exclusive.includes(chosen) || exclusive.includes(other)));
+}
 
 const moodboard: QuoteField = { name: "moodboard", kind: "moodboard" };
 const contact: QuoteField = { name: "contact", kind: "contact", required: true };
