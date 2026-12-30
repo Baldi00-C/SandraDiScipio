@@ -45,6 +45,7 @@ const dataAttributes = {
   "data-error-message": errorMessage,
   ...(required ? { "data-required": "" } : {}),
   ...(field.exclusive ? { "data-exclusive": field.exclusive.join(" ") } : {}),
+  ...(field.exclusiveKeeps ? { "data-exclusive-keeps": field.exclusiveKeeps.join(" ") } : {}),
 };
 
 const inputType = kind === "single" ? "radio" : "checkbox";

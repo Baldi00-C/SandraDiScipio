@@ -1,8 +1,8 @@
 ---
 /**
  * About page (T-06.2, Figma `02 · Chi sono`, D-093): name and role, Sandra's
- * portrait, her text from "SITO WEB.docx" (REQ-CHI-1), the two study steps
- * (REQ-CHI-2) and the invitation to get in touch.
+ * portrait, her text from "SITO WEB.docx" (REQ-CHI-1), studies and work
+ * experience (REQ-CHI-2, D-129, D-135) and the invitation to get in touch.
  */
 import type { GetStaticPaths } from "astro";
 import { Image } from "astro:assets";
@@ -11,8 +11,10 @@ import portrait from "../../../assets/about/sandra-di-scipio.jpg";
 import ContactCta from "../../../components/ContactCta.astro";
 import Curtain from "../../../components/Curtain.astro";
 import EditorialLink from "../../../components/EditorialLink.astro";
+import Emphasis from "../../../components/Emphasis.astro";
 import { locales, pathFor, routes, useTranslations, type Locale } from "../../../i18n";
 import PageLayout from "../../../layouts/PageLayout.astro";
+import { plainText } from "../../../lib/emphasis";
 
 export const getStaticPaths = (() =>
   locales.map((lang) => ({ params: { lang, about: routes.about[lang] } }))) satisfies GetStaticPaths;
@@ -21,9 +23,56 @@ const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 
 const paragraphs = [t("about.text1"), t("about.text2"), t("about.text3"), t("about.text4")];
-const studies = [
-  { year: "2016", lines: t("about.study1").split("\n") },
-  { year: "2018", lines: t("about.study2").split("\n") },
+// From Sandra's CV (D-135), most recent first
+interface Step {
+  years: string;
+  title: string;
+  place: string;
+  text?: string;
+}
+
+const milan = t("about.milan");
+const path: { id: string; label: string; steps: Step[] }[] = [
+  {
+    id: "about-studies",
+    label: t("about.studiesLabel"),
+    steps: [
+      { years: "2017", title: t("about.master"), place: "SPD, Politecnico di Milano" },
+      { years: "2016", title: t("about.degree"), place: `${t("about.uni")}, Caracas` },
+    ],
+  },
+  {
+    id: "about-work",
+    label: t("about.workLabel"),
+    steps: [
+      {
+        years: `2026 – ${t("about.present")}`,
+        title: t("about.roleBoth"),
+        place: t("about.freelance"),
+        text: t("about.workFreelance"),
+      },
+      {
+        years: "2023 – 2026",
+        title: t("about.roleBoth"),
+        place: `Salvioni Spa / Baxter Cinema, ${milan}`,
+        text: t("about.workSales"),
+      },
+      {
+        years: "2018 – 2023",
+        title: t("about.roleBoth"),
+        place: "Baby and Garden 2 Srl / Biscarini Milano",
+        text: t("about.workSales"),
+      },
+      { years: "2017 – 2018", title: t("about.roleBoth"), place: `Studio Marco Piva, ${milan}` },
+      { years: "2016 – 2017", title: t("about.roleArchitect"), place: "Studio Giaccof Design, Caracas" },
+      {
+        years: "2015 – 2016",
+        title: t("about.roleAssistant"),
+        place: "Inversiones Dosave, C.A., Caracas",
+        text: t("about.workMicrosoft"),
+      },
+    ],
+  },
 ];
 ---
 
@@ -49,8 +98,12 @@ const studies = [
     aria-label={t("nav.about")}
     class="container-site grid gap-12 pt-10 pb-section tablet:grid-cols-12 tablet:gap-gutter tablet:pt-16"
   >
-    <div class="flex flex-col gap-12 tablet:col-span-5">
-      <div class="relative aspect-[498/660] overflow-hidden" data-curtain>
+    <!-- The photo stays beside the text while studies and experience scroll (D-138) -->
+    <div class="tablet:sticky tablet:top-[calc(var(--spacing-header)+1.5rem)] tablet:col-span-5 tablet:self-start">
+      <div
+        class="relative aspect-[498/660] w-full overflow-hidden tablet:max-h-[calc(100svh-var(--spacing-header)-3rem)]"
+        data-curtain
+      >
         <Image
           src={portrait}
           alt={t("about.photoAlt")}
@@ -61,34 +114,48 @@ const studies = [
         />
         <Curtain />
       </div>
-      <div>
-        <h2 class="sr-only">{t("about.studiesLabel")}</h2>
-        <ol class="grid grid-cols-2 gap-gutter">
-          {studies.map(({ year, lines }) => (
-            <li class="flex flex-col gap-3" data-reveal>
-              <p class="type-h2">{year}</p>
-              <p class="type-body-small text-text-secondary">
-                {lines.map((line, index) => (
-                  <>
-                    {index > 0 && <br />}
-                    {line}
-                  </>
-                ))}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
     </div>
     <div class="flex flex-col gap-6 tablet:col-span-6 tablet:col-start-7">
       {paragraphs.map((paragraph, index) => (
         <p class="type-body" data-reveal style={`--reveal-delay: ${Math.min(index, 2) * 100}ms`}>
-          {paragraph}
+          <Emphasis text={paragraph} />
         </p>
       ))}
-      <div class="pt-4" data-reveal>
+      <div class="flex flex-wrap gap-x-10 gap-y-4 pt-4" data-reveal>
         <EditorialLink href={pathFor("contact", locale)}>{t("about.contactLink")}</EditorialLink>
+        <EditorialLink href="#about-experience" arrow="down">
+          {plainText(t("about.pathTitle"))}
+        </EditorialLink>
       </div>
+
+      <!-- Studies and work experience (D-129, D-138) -->
+      <section id="about-experience" aria-labelledby="about-path" class="flex flex-col gap-8 pt-10 tablet:pt-8">
+        <h2 id="about-path" class="type-h2" data-reveal>
+          <Emphasis text={t("about.pathTitle")} />
+        </h2>
+        {path.map(({ id, label, steps }) => (
+          <div class="flex flex-col gap-4">
+            <h3 id={id} class="type-eyebrow text-text-label uppercase" data-reveal>
+              {label}
+            </h3>
+            <ol aria-labelledby={id}>
+              {steps.map(({ years, title, place, text }) => (
+                <li
+                  class="grid gap-2 border-t border-border-default py-6 mobile:grid-cols-[8.5rem_1fr] mobile:gap-gutter"
+                  data-reveal
+                >
+                  <p class="type-h3 text-rose-deep">{years}</p>
+                  <div class="flex flex-col gap-1">
+                    <h4 class="type-h3">{title}</h4>
+                    <p class="type-body font-semibold!">{place}</p>
+                    {text && <p class="type-body text-text-secondary">{text}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </section>
     </div>
   </section>
 

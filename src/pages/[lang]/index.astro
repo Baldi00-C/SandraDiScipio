@@ -1,6 +1,6 @@
 ---
 /**
- * Home (T-09.3, Figma `01 · Home`, D-090, D-109, D-117, D-118): hero, introduction with
+ * Home (T-09.3, Figma `01 · Home`, D-090, D-109, D-117, D-118, D-127): hero, introduction with
  * the links to services and quote, contacts. Featured projects and services
  * removed with Sandra's corrections (T-15.4). Hero and introduction use
  * abstract free photos in the rose of the logo from Unsplash, approved by
@@ -79,10 +79,6 @@ const heroBig = heroLine1.slice(heroSplit + 1);
           </div>
         </div>
       </div>
-      <div
-        aria-hidden="true"
-        class="absolute right-0 bottom-0 hidden h-[30%] w-[18%] bg-rose mix-blend-multiply tablet:block"
-      ></div>
     </div>
     <div class="container-site relative flex flex-col gap-8 pt-10 pb-[calc(75vw-10rem)] tablet:min-h-[51.5rem] tablet:pt-16 tablet:pb-16">
       <div class="hero-fade flex items-center justify-between gap-6 border-b border-ink pb-3" style="--delay: 150ms">
@@ -114,7 +110,7 @@ const heroBig = heroLine1.slice(heroSplit + 1);
           {t("home.heroLead")}
         </p>
       </div>
-      <div class="relative border-t border-ink pt-4 tablet:w-[calc(100%-22%)]">
+      <div class="relative border-t border-ink pt-4">
         <a
           style="--delay: 1300ms"
           href={pathFor("quote", locale)}
@@ -149,7 +145,7 @@ const heroBig = heroLine1.slice(heroSplit + 1);
         <div
           class="absolute right-0 bottom-0 aspect-[260/300] w-[48%] overflow-hidden border-8 border-background-canvas"
           data-curtain
-          style="--reveal-delay: 200ms"
+          style="--reveal-delay: 150ms"
         >
           <Image
             src={introDetailImage}

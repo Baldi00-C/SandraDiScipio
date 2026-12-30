@@ -13,7 +13,6 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
 import { projectCardClasses as classes } from "./classes";
-import Curtain from "./Curtain.astro";
 
 interface Props {
   href?: string;
@@ -34,7 +33,7 @@ const Tag = href ? "a" : "div";
 ---
 
 <Tag href={href} class={root}>
-  <div class:list={[media, image && (drawing ? "media-plan" : "media-rose")]} data-curtain>
+  <div class:list={[media, image && (drawing ? "media-plan" : "media-rose")]}>
     {image && (
       <Image
         src={image}
@@ -44,7 +43,6 @@ const Tag = href ? "a" : "div";
         class={imageClass}
       />
     )}
-    {image && <Curtain />}
   </div>
   <div class={classes.text}>
     <h3 class:list={[classes.title, size === "large" && classes.titleLarge]}>{title}</h3>

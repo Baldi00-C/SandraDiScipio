@@ -14,6 +14,7 @@ import {
   linkLabel,
   maxReferenceLinks,
   normalizeLink,
+  optionsToClear,
   pathFromHash,
   type QuotePath,
 } from "../lib/quote";
@@ -591,9 +592,18 @@ function createFlow(section: HTMLElement): Flow | null {
     const field = input.closest<HTMLElement>("[data-field]");
     const exclusive = field?.dataset.exclusive?.split(" ");
     if (field && exclusive && input.type === "checkbox" && input.checked) {
-      const chosenExclusive = exclusive.includes(input.value);
-      field.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((other) => {
-        if (other !== input && (chosenExclusive || exclusive.includes(other.value))) other.checked = false;
+      const others = [...field.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked')].filter(
+        (other) => other !== input
+      );
+      const keeps = field.dataset.exclusiveKeeps?.split(" ");
+      const cleared = optionsToClear(
+        input.value,
+        others.map((other) => other.value),
+        exclusive,
+        keeps
+      );
+      others.forEach((other) => {
+        if (cleared.includes(other.value)) other.checked = false;
       });
     }
     if (input.name === "preferredContact") updatePhoneLabel();

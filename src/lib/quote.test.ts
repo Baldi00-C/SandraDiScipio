@@ -14,6 +14,7 @@ import {
   isPhoneRequired,
   linkLabel,
   normalizeLink,
+  optionsToClear,
   pathFromHash,
   questionnaires,
   stepCount,
@@ -65,6 +66,30 @@ describe("questionnaires", () => {
       const chapters = questionnaires[path].screens.map((screen) => screen.chapter);
       expect(chapters).toEqual([...chapters].sort((a, b) => a - b));
     }
+  });
+});
+
+describe("optionsToClear", () => {
+  const rooms = allFields("turnkey").find((field) => field.name === "rooms");
+  const clear = (chosen: string, others: string[]) =>
+    optionsToClear(chosen, others, rooms?.exclusive ?? [], rooms?.exclusiveKeeps);
+
+  it("keeps Tutto and Altro together, in any order (D-136)", () => {
+    expect(clear("other", ["whole"])).toEqual([]);
+    expect(clear("whole", ["other"])).toEqual([]);
+  });
+
+  it("still swaps Tutto with the single rooms", () => {
+    expect(clear("whole", ["kitchen", "other", "living"])).toEqual(["kitchen", "living"]);
+    expect(clear("kitchen", ["whole", "other"])).toEqual(["whole"]);
+  });
+
+  it("keeps single rooms together", () => {
+    expect(clear("kitchen", ["living", "other"])).toEqual([]);
+  });
+
+  it("clears everything for an exclusive option without exceptions", () => {
+    expect(optionsToClear("none", ["electrical", "unknown"], ["none", "unknown"])).toEqual(["electrical", "unknown"]);
   });
 });
 

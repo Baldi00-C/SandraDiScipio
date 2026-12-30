@@ -8,8 +8,9 @@
    ========================================================================== */
 
 @theme {
-  /* 03 / Photo curtain reveal */
-  --ease-curtain: cubic-bezier(0.7, 0, 0.2, 1);
+  /* 03 / Photo curtain reveal: symmetric "easy ease", soft start and soft
+     landing (D-128) */
+  --ease-curtain: cubic-bezier(0.33, 0, 0.67, 1);
 }
 
 /* Curtain strips are decoration only: hidden unless they can animate */
@@ -51,7 +52,8 @@
   }
 
   /* 03 / Photo curtain reveal: 7 vertical strips in the surrounding surface
-     color retract upward, 80 ms apart, 1.1 s; the image itself never fades */
+     color retract upward, 60 ms apart, 850 ms (D-128); the image itself
+     never fades */
   html.js .curtain {
     position: absolute;
     inset: 0;
@@ -65,13 +67,21 @@
     margin-right: -1px; /* no hairline gaps between strips */
     background-color: var(--curtain-color, var(--color-background-canvas));
     transform-origin: top;
-    transition: transform var(--duration-reveal) var(--ease-curtain);
-    transition-delay: calc(var(--reveal-delay, 0ms) + var(--strip) * 80ms);
+    transition: transform 850ms var(--ease-curtain);
+    transition-delay: calc(var(--reveal-delay, 0ms) + var(--strip) * 60ms);
   }
 
   html.js .is-revealed > .curtain > span,
   html.js .is-revealed .curtain > span {
     transform: scaleY(0);
+  }
+
+  /* 05 / Parallax of the project page (D-130): the photo is 10 % larger than
+     its frame and drifts by up to 4.5 % of its height; --parallax goes from
+     -1 (entering from below) to 1 (leaving at the top), set in motion.ts */
+  html.js [data-parallax] img {
+    transform: translateY(calc(var(--parallax, 0) * 4.5%)) scale(1.1);
+    will-change: transform;
   }
 
   /* 01 / Hero typography: lines rise from 110 % below at 300 / 500 / 700 ms
@@ -91,6 +101,14 @@
     animation: hero-settle 14000ms ease-out both;
   }
 
+  /* 13 / Projects list (D-133): while a card fades in, its photo settles from
+     110 % to 100 % in 1.8 s with an easy ease, one card after the other. The
+     hover zoom uses the separate `scale` property, so the two never clash */
+  html.js .is-revealed .project-card-large img {
+    animation: photo-settle 1800ms var(--ease-curtain) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
   /* 12 / Editorial arrows move 8 px over 400 ms on hover */
   .motion-arrow {
     display: inline-block;
@@ -105,6 +123,16 @@
   .group:hover .motion-arrow-back,
   a:hover > .motion-arrow-back {
     transform: translateX(-8px);
+  }
+
+  .group:hover .motion-arrow-down,
+  a:hover > .motion-arrow-down {
+    transform: translateY(4px);
+  }
+
+  /* About page: the link to studies and experience scrolls softly (D-138) */
+  html:has(#about-experience) {
+    scroll-behavior: smooth;
   }
 
   /* 10 / Continuous accents: WhatsApp halo, 100 % → 145 %, fading, 2.8 s */
@@ -149,7 +177,8 @@ html.motion-off .curtain > span {
 
 html.motion-off body,
 html.motion-off .hero-line > span,
-html.motion-off .hero-fade {
+html.motion-off .hero-fade,
+html.motion-off .project-card-large img {
   animation: none !important;
 }
 
@@ -169,6 +198,12 @@ html.motion-off .hero-fade {
 @keyframes hero-settle {
   from {
     transform: scale(1.12);
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    transform: scale(1.1);
   }
 }
 

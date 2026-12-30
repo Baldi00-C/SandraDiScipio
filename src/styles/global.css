@@ -126,6 +126,51 @@ html {
   .site-menu::backdrop {
     background-color: var(--color-background-canvas);
   }
+
+  /* Projects band of the desktop menu (D-134): as wide as the page, right
+     under the header (its containing block); `data-open` set in
+     projects-menu.ts */
+  .projects-menu-panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast) var(--ease-editorial),
+      translate var(--duration-base) var(--ease-editorial),
+      visibility 0s var(--duration-fast);
+  }
+
+  .projects-menu[data-open] .projects-menu-panel {
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+    transition-delay: 0s;
+  }
+
+  .projects-menu-arrow,
+  .mobile-projects-arrow {
+    transition: rotate var(--duration-fast) var(--ease-editorial);
+  }
+
+  .projects-menu[data-open] .projects-menu-arrow,
+  .mobile-projects[open] .mobile-projects-arrow {
+    rotate: 180deg;
+  }
+
+  .mobile-projects summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .projects-menu:not([data-open]) .projects-menu-panel {
+      translate: 0 -8px;
+    }
+
+    .mobile-projects[open] .mobile-projects-list {
+      animation: fade-up-24 var(--duration-base) var(--ease-editorial) both;
+    }
+  }
   /* Full-screen image viewer (D-073), a modal <dialog> on ink 96 % */
   .image-viewer {
     width: 100%;
@@ -228,7 +273,10 @@ html:not(.js) .quote-nav {
 .project-card-large .media-rose img {
   transition:
     filter 500ms var(--ease-editorial) 200ms,
-    transform var(--duration-reveal) var(--ease-editorial);
+    scale var(--duration-reveal) var(--ease-editorial);
+}
+.project-card-large .media-plan img {
+  transition: scale var(--duration-reveal) var(--ease-editorial);
 }
 .project-card-large .media-rose::after {
   transition: opacity 500ms var(--ease-editorial);
@@ -239,7 +287,7 @@ html:not(.js) .quote-nav {
     filter: none;
     transition:
       filter 500ms var(--ease-editorial),
-      transform var(--duration-reveal) var(--ease-editorial);
+      scale var(--duration-reveal) var(--ease-editorial);
   }
   .project-card-large:is(:hover, :focus-visible) .media-rose::after {
     opacity: 0;

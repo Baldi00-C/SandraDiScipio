@@ -58,7 +58,7 @@ const images = { turnkey: turnkeyImage, design: designImage };
           const item = text.paths[path];
           return (
             <li
-              class="flex flex-col border border-border-default bg-surface-default"
+              class="relative flex flex-col border border-border-default bg-surface-default hover:border-border-strong"
               data-reveal
               style={`--reveal-delay: ${index * 100}ms`}
             >
@@ -91,9 +91,10 @@ const images = { turnkey: turnkeyImage, design: designImage };
                 </ul>
                 <div class="mt-auto flex flex-col gap-4 pt-4 tablet:flex-row tablet:items-center tablet:justify-between">
                   <p class="type-caption text-text-secondary">{item.duration}</p>
+                  {/* The link covers the whole card (D-137) */}
                   <a
                     href={`#${path}`}
-                    class={buttonClasses("primary", "default", true)}
+                    class={`${buttonClasses("primary", "default", true)} after:absolute after:inset-0 after:z-2`}
                     data-quote-start={path}
                     aria-label={`${text.choice.start}: ${item.name}`}
                   >
